@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNREPRESENTED // Never Fold Media — Odessa, Midland &amp; Texas Pro Se Command Center</title>
+  <meta name="description" content="Geo-personalized Texas pro se legal command center for Odessa, Midland, the Permian Basin, and major Texas metros. Local court portals, TRCP 99(b) &amp; Art. 17.151 deadline clocks, TDCJ BP-03.91 mailroom screener, Case Locker, and Texas PIA bodycam preservation." />
+
+  <!-- STREET DOCKET TYPOGRAPHY LOCK: Bebas Neue + Outfit + Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — SOVEREIGN OBSIDIAN & BURNISHED BRASS + ARCHIVAL LIGHT
+       ========================================================================== */
+    :root,
+    html[data-theme="obsidian"] {
+      --bg: #0A0D12;
+      --surface: #121720;
+      --surface-2: #18202C;
+      --border: #263142;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --brass: #D4AF37;
+      --brass-hover: #E5C150;
+      --brass-soft: rgba(212, 175, 55, 0.13);
+      --jade: #10B981;
+      --jade-soft: rgba(16, 185, 129, 0.13);
+      --crimson: #F43F5E;
+      --crimson-soft: rgba(244, 63, 94, 0.13);
+      --glass: rgba(10, 13, 18, 0.90);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius: 12px;
+      --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+      --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F3EE;
+      --surface: #FFFFFF;
+      --surface-2: #ECE8DF;
+      --border: #D6D0C4;
+      --text: #0F172A;
+      --muted: #475569;
+      --brass: #9A7B1C;
+      --brass-hover: #7D6213;
+      --brass-soft: rgba(154, 123, 28, 0.11);
+      --jade: #047857;
+      --jade-soft: rgba(4, 120, 87, 0.11);
+      --crimson: #BE123C;
+      --crimson-soft: rgba(190, 18, 60, 0.10);
+      --glass: rgba(245, 243, 238, 0.94);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       2. BUTTONS, BADGES, CARDS & INPUTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 15px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--brass); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-brass { background: var(--brass); border-color: var(--brass); color: #0A0D12; font-weight: 700; }
+    .btn-brass:hover:not(:disabled) { background: var(--brass-hover); border-color: var(--brass-hover); color: #0A0D12; }
+
+    .btn-jade { background: var(--jade); border-color: var(--jade); color: #042218; font-weight: 700; }
+    .btn-jade:hover:not(:disabled) { opacity: 0.92; }
+
+    .btn-crimson { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+    .btn-crimson:hover:not(:disabled) { background: var(--crimson); color: #FFFFFF; }
+
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; min-height: 36px; border-radius: 8px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-brass { border-color: rgba(212, 175, 55, 0.42); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-brass { background: var(--brass-soft); color: var(--brass); border: 1px solid rgba(212, 175, 55, 0.35); }
+    .badge-jade { background: var(--jade-soft); color: var(--jade); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-crimson { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-muted { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+    /* 16px inputs prevent iOS Safari auto-zoom */
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"],
+    input[type="date"], input[type="number"], select, textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--brass); outline: none; }
+
+    label.field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================================================
+       3. TOP BAR & NAVIGATION
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .wordmark-un {
+      background: var(--brass);
+      color: #0A0D12;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .geo-pill-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .geo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--brass);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 6px 18px;
+      overflow-x: auto;
+    }
+    .desktop-nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      background: var(--brass);
+      color: #0A0D12;
+      border-color: var(--brass);
+    }
+
+    /* ==========================================================================
+       4. LAYOUT GRIDS & SECTIONS
+       ========================================================================== */
+    .main-section {
+      display: none;
+      padding: 22px 0 12px;
+    }
+    .main-section.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 16px; align-items: start; }
+    .grid-equal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    /* Asymmetric 12-Column Command Grid for MY HUB (7 cols Geo Hub / 5 cols Live Chat) */
+    .hub-command-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .hub-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Zeigarnik Case Readiness Bar */
+    .readiness-wrap {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .readiness-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .readiness-fill {
+      height: 100%;
+      width: 18%;
+      background: linear-gradient(90deg, var(--crimson), var(--brass), var(--jade));
+      transition: width 0.25s ease;
+    }
+
+    /* Live Texas Docket Floor (Public Real-Time Chat) */
+    .chat-card {
+      position: sticky;
+      top: 112px;
+      height: calc(100vh - 134px);
+      min-height: 540px;
+      max-height: 780px;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    .chat-card.expanded {
+      position: fixed;
+      inset: 16px;
+      z-index: 82;
+      height: calc(100vh - 32px);
+      max-height: none;
+      width: auto;
+    }
+    .chat-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--jade);
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseLive 1.8s infinite;
+    }
+    @keyframes pulseLive {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .chat-channels {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      background: var(--surface);
+    }
+    .chat-ch-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chat-ch-btn.active {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #0A0D12;
+    }
+    .chat-compliance {
+      padding: 7px 12px;
+      background: var(--crimson-soft);
+      border-bottom: 1px solid rgba(244, 63, 94, 0.3);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+    }
+    .chat-msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chat-msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .chat-msg-body {
+      font-size: 13.5px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .chat-msg-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .chat-act-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .chat-act-btn:hover, .chat-act-btn.upvoted {
+      border-color: var(--jade);
+      color: var(--jade);
+    }
+    .chat-composer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-composer-meta {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+    .chat-composer-meta input, .chat-composer-meta select {
+      font-size: 13px;
+      padding: 6px 8px;
+      border-radius: 7px;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hub-item {
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.14s ease;
+    }
+    .hub-item:hover { border-color: var(--brass); }
+    .hub-item.active {
+      border-color: var(--brass);
+      background: var(--brass-soft);
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #0A0D12;
+    }
+
+    .warroom-panel { display: none; }
+    .warroom-panel.active { display: block; }
+
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--jade);
+      flex-shrink: 0;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .portal-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .portal-link:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* ==========================================================================
+       5. DRAWER, MODAL, FOOTER, MOBILE DOCK & TOAST
+       ========================================================================== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.76);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+    }
+    .drawer.open { display: flex; }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 24px);
+      max-width: 560px;
+      max-height: 88vh;
+      background: var(--surface);
+      border: 1px solid var(--brass);
+      border-radius: var(--radius);
+      z-index: 85;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal.open { display: flex; }
+
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .panel-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px;
+    }
+    .dock-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .dock-btn.active { color: var(--brass); }
+
+    .site-footer {
+      margin-top: 40px;
+      padding: 18px 0 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .footer-link:hover { color: var(--brass); }
+
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 16px;
+      z-index: 100;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--brass);
+      border-left: 4px solid var(--jade);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* ==========================================================================
+       6. PRINT STYLES (CLEAN WHITE PAPER FOR PIA PRESERVATION LETTER)
+       ========================================================================== */
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
+      .topbar, .desktop-nav, .mobile-dock, .site-footer, .no-print, .toast, .backdrop, .drawer, .modal { display: none !important; }
+      .main-section { display: none !important; }
+      #sec-locker { display: block !important; padding: 0 !important; }
+      #lockerCardWrap { display: none !important; }
+      #piaCardWrap { border: none !important; box-shadow: none !important; padding: 0 !important; background: #FFFFFF !important; }
+      #piaOutput { border: none !important; background: #FFFFFF !important; color: #000000 !important; font-size: 11pt !important; height: auto !important; min-height: 700px !important; }
+    }
+
+    @media (max-width: 1040px) {
+      .grid-2, .grid-equal, .grid-3, .hub-command-grid { grid-template-columns: 1fr; }
+      .chat-card { position: static; height: 560px; max-height: 620px; }
+      .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .desktop-nav { display: none; }
+      .mobile-dock { display: grid; }
+      .portal-grid { grid-template-columns: 1fr; }
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="canonical" href="https://neverfoldmedia.vercel.app/" />
+  <meta property="og:url" content="https://neverfoldmedia.vercel.app/" />
+  <script src="https://gumroad.com/js/gumroad.js"></script>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP BAR + GEO-PERSONALIZATION PILL
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="wordmark" aria-label="UNREPRESENTED Home">
+        <span class="wordmark-un">UN</span><span>REPRESENTED</span>
+      </a>
+
+      <div class="geo-pill-wrap">
+        <button type="button" id="activeHubPill" class="geo-pill" title="Click to switch Texas Hub">
+          <span>📍</span>
+          <span id="activeHubPillText">ODESSA // ECTOR COUNTY</span>
+        </button>
+        <button type="button" id="detectGeoBtn" class="btn btn-sm" title="Detect nearest Texas Hub via GPS">
+          [DETECT LOCATION]
+        </button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="callsignPillBtn" class="btn btn-sm" title="Account &amp; Callsign">👤 <span id="headerCallsignText">GUEST</span></button>
+        <button type="button" id="themeToggleBtn" class="btn btn-sm" title="Switch Light / Dark Theme">LIGHT</button>
+        <button type="button" id="openCartBtn" class="btn btn-brass btn-sm">PACK (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav-inner">
+        <button type="button" class="nav-tab active" data-sec="sec-hub">01 MY HUB</button>
+        <button type="button" class="nav-tab" data-sec="sec-warrooms">02 WAR-ROOMS</button>
+        <button type="button" class="nav-tab" data-sec="sec-locker">03 CASE LOCKER &amp; PIA</button>
+        <button type="button" class="nav-tab" data-sec="sec-books">04 BOOKS &amp; VAULTS (15)</button>
+        <button type="button" class="nav-tab" data-sec="sec-account">05 ACCESS &amp; ACCOUNT</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- ======================================================================
+         SECTION 1: MY HUB (GEO-PERSONALIZED COMMAND VIEW + LIVE DOCKET FLOOR)
+         ====================================================================== -->
+    <section id="sec-hub" class="main-section active">
+      <div class="hub-command-grid">
+        <!-- LEFT 7 COLUMNS: GEO HUB, QUICK WAR-ROOMS, TCJS & LOCAL PARTNER -->
+        <div class="hub-left-col">
+          <!-- Active Jurisdiction Hero Card -->
+          <div class="card card-brass">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span class="badge badge-brass" id="hubGroupBadge">PERMIAN BASIN HUB</span>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge badge-jade" id="hubDistanceBadge">DEFAULT HQ</span>
+                <button type="button" id="jumpToChatBtn" class="btn btn-jade btn-sm" style="min-height:28px; padding:4px 9px; font-size:11px;">[JUMP TO LIVE FLOOR]</button>
+              </div>
+            </div>
+
+            <h1 class="font-display" style="font-size:clamp(2rem, 3.8vw, 3rem); margin:10px 0 4px;" id="hubHeroTitle">
+              ODESSA // ECTOR COUNTY, TEXAS
+            </h1>
+            <div class="font-mono" style="font-size:12px; color:var(--muted); margin-bottom:14px;" id="hubCoordsLine">
+              31.8457° N, 102.3676° W • 11TH COURT OF APPEALS (EASTLAND)
+            </div>
+
+            <div style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:grid; gap:6px; font-size:13.5px;" id="hubCourthouseBox">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="portal-grid" id="hubQuickLinks">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Zeigarnik Case Readiness Meter -->
+            <div class="readiness-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px;">
+                <span>CASE READINESS METER</span>
+                <strong id="readinessLabel" style="color:var(--brass);">18% EXPOSED</strong>
+              </div>
+              <div class="readiness-track"><div id="readinessFill" class="readiness-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Quick War-Room Launch Tiles -->
+          <div class="card" style="padding:14px;">
+            <div class="font-mono" style="font-size:10.5px; color:var(--muted); margin-bottom:8px;">QUICK WAR-ROOM LAUNCH</div>
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;">
+              <button type="button" class="btn btn-sm" data-launch-wr="wr-traffic">TRAFFIC</button>
+              <button type="button" class="btn btn-sm" data-launch-wr="wr-misdemeanor">DWI / CRIM</button>
+              <button type="button" class="btn btn-sm" data-launch-wr="wr-tdcj">TDCJ / JAIL</button>
+              <button type="button" class="btn btn-sm" data-launch-wr="wr-civil">CIVIL / DEBT</button>
+            </div>
+          </div>
+
+          <!-- 2026 TCJS Callout + Single Calm Local Partner Card -->
+          <div class="grid-equal">
+            <div class="card">
+              <span class="badge badge-crimson">2026 TCJS 37 TAC PART 9</span>
+              <h2 class="font-display" style="font-size:22px; margin:8px 0 6px;">TEXAS JAIL STANDARDS</h2>
+              <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
+                37 TAC § 273.9 enforces guardianship communication &amp; health protocols; Ch. 275 mandates 1:48 supervision ratios.
+              </p>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a href="https://www.tcjs.state.tx.us/jail-complaints-inquiries/" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-sm">TCJS COMPLAINT &#8599;</a>
+                <a href="https://www.tcjs.state.tx.us/non-compliant-jails/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">NON-COMPLIANT &#8599;</a>
+              </div>
+            </div>
+
+            <!-- Single Calm, Non-Intrusive Local Partner Card -->
+            <div class="card" style="border-style:dashed;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-muted">VERIFIED LOCAL PARTNER</span>
+                <span class="font-mono" style="font-size:9.5px; color:var(--muted);">SPONSORED</span>
+              </div>
+              <h3 class="font-display" style="font-size:20px; margin:8px 0 4px;" id="partnerTitle">
+                PERMIAN BASIN LEGAL SUPPORT &amp; PROCESS SERVICE
+              </h3>
+              <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;" id="partnerDesc">
+                JBCC-certified citation delivery, local courthouse filing runners, and verified bail-bond info serving Ector County &amp; Odessa.
+              </p>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span class="font-mono" style="font-size:10px; color:var(--brass);" id="partnerGeoTag">ECTOR COUNTY</span>
+                <button type="button" id="openSponsorFromCardBtn" class="btn btn-sm">PARTNER INFO</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 5 COLUMNS: PUBLIC REAL-TIME LIVE CHAT ("LIVE TEXAS DOCKET FLOOR") -->
+        <aside id="liveChatCard" class="card card-brass chat-card" aria-label="Live Texas Docket Floor Public Chat">
+          <div class="chat-head">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="live-dot" id="chatLiveDot"></span>
+              <div>
+                <div class="font-display" style="font-size:20px; line-height:1;">LIVE TEXAS DOCKET FLOOR</div>
+                <div class="font-mono" style="font-size:9.5px; color:var(--jade);" id="chatSyncStatus">INITIALIZING SYNC... • <span id="chatFloorCount">14</span> ON FLOOR</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" id="chatMuteBtn" class="btn btn-sm" style="min-height:30px; padding:4px 8px; font-size:11px;" title="Toggle Chime">🔔</button>
+              <button type="button" id="chatExpandBtn" class="btn btn-sm" style="min-height:30px; padding:4px 8px; font-size:11px;" title="Expand Focus Mode">⤢</button>
+            </div>
+          </div>
+
+          <div class="chat-channels" id="chatChannelTabs">
+            <button type="button" class="chat-ch-btn active" data-ch="ALL TEXAS">ALL TEXAS</button>
+            <button type="button" class="chat-ch-btn" data-ch="PERMIAN BASIN">PERMIAN BASIN</button>
+            <button type="button" class="chat-ch-btn" data-ch="TRAFFIC / CRIM">TRAFFIC / CRIM</button>
+            <button type="button" class="chat-ch-btn" data-ch="FAMILY / CIVIL">FAMILY / CIVIL</button>
+            <button type="button" class="chat-ch-btn" data-ch="TDCJ / JAILS">TDCJ / JAILS</button>
+          </div>
+
+          <div class="chat-compliance">
+            PUBLIC FLOOR — PII AUTO-SCRUBBED (SSN/PHONE/DOB). DO NOT POST CASE CONFESSIONS OR SEALED ART. 39.14 DISCOVERY. LEGAL INFO ONLY (&sect; 81.101(c)).
+          </div>
+
+          <div id="chatStream" class="chat-stream" role="log" aria-live="polite">
+            <!-- Real-time messages populated dynamically -->
+          </div>
+
+          <div class="chat-composer">
+            <div class="chat-composer-meta">
+              <input type="text" id="chatCallsignInput" maxlength="22" placeholder="Callsign..." aria-label="Your Callsign" />
+              <span class="badge badge-brass" id="chatCountyTag" style="font-size:9.5px;">ECTOR CO.</span>
+              <select id="chatChannelSelect" aria-label="Post Channel">
+                <option value="PERMIAN BASIN">PERMIAN BASIN</option>
+                <option value="TRAFFIC / CRIM">TRAFFIC / CRIM</option>
+                <option value="FAMILY / CIVIL">FAMILY / CIVIL</option>
+                <option value="TDCJ / JAILS">TDCJ / JAILS</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:6px; align-items:stretch;">
+              <input type="text" id="chatMsgInput" maxlength="320" placeholder="Share a Texas court tip, local rule, or question..." style="flex:1; font-size:16px;" />
+              <button type="button" id="chatPostBtn" class="btn btn-brass btn-sm">POST</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--muted);">
+              <span id="chatCooldownText">PII SCRUBBER ACTIVE</span>
+              <span id="chatCharCount">0 / 320</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Quick-Switch 29-Hub Directory -->
+      <div class="card" style="margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="badge badge-brass">29 CURATED TEXAS HUBS</span>
+            <h2 class="font-display" style="font-size:26px; margin:6px 0 0;">QUICK-SWITCH TEXAS HUB DIRECTORY</h2>
+          </div>
+          <div style="min-width:240px; flex:1; max-width:340px;">
+            <input type="text" id="hubSearchInput" placeholder="Search city or county (e.g. Odessa, Dallas)..." />
+          </div>
+        </div>
+
+        <div class="sub-tabs" id="hubFilterTabs" style="margin-top:12px; margin-bottom:6px;">
+          <button type="button" class="sub-tab active" data-hfilter="ALL">ALL 29</button>
+          <button type="button" class="sub-tab" data-hfilter="ODESSA_MIDLAND">ODESSA &amp; MIDLAND</button>
+          <button type="button" class="sub-tab" data-hfilter="PERMIAN">PERMIAN BASIN (17)</button>
+          <button type="button" class="sub-tab" data-hfilter="METRO">TOP TX METROS (12)</button>
+        </div>
+
+        <div class="hub-grid" id="hubDirectoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: WAR-ROOMS (5 TEXAS DOCKETS + COURTROOM PSYCHOLOGY)
+         ====================================================================== -->
+    <section id="sec-warrooms" class="main-section">
+      <div class="sub-tabs" id="warroomTabs">
+        <button type="button" class="sub-tab active" data-wr="wr-traffic">TRAFFIC TICKETS</button>
+        <button type="button" class="sub-tab" data-wr="wr-misdemeanor">MISDEMEANOR &amp; DWI</button>
+        <button type="button" class="sub-tab" data-wr="wr-tdcj">TDCJ &amp; COUNTY JAIL</button>
+        <button type="button" class="sub-tab" data-wr="wr-civil">CIVIL LITIGATION</button>
+        <button type="button" class="sub-tab" data-wr="wr-probate">PROBATE &amp; ESTATES</button>
+        <button type="button" class="sub-tab" data-wr="wr-psych">COURTROOM PSYCHOLOGY</button>
+      </div>
+
+      <!-- 2A: TRAFFIC TICKETS -->
+      <div id="wr-traffic" class="warroom-panel active">
+        <div class="grid-2">
+          <div class="card card-brass">
+            <span class="badge badge-brass">CLASS C // MUNICIPAL &amp; JUSTICE COURT</span>
+            <h2 class="font-display" style="font-size:28px; margin:8px 0 6px;">TEXAS TRAFFIC TICKET COST &amp; DEFENSE</h2>
+            <label class="field-label" for="trafficChargeSelect">SELECT CITATION TYPE</label>
+            <select id="trafficChargeSelect" style="margin-bottom:12px;">
+              <option value="speed15">Speeding (1–15 MPH Over)</option>
+              <option value="speed16">Speeding (16+ MPH Over)</option>
+              <option value="fmfr">No Insurance (FMFR)</option>
+              <option value="stopsign">Stop Sign / Red Light</option>
+              <option value="expired">Expired Registration</option>
+            </select>
+            <div id="trafficOutputBox" style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border);"></div>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-jade">DSC &amp; DEFERRED DISPOSITION CHECKLIST</span>
+            <h3 class="font-display" style="font-size:24px; margin:8px 0 6px;">AVOID THE CONVICTION</h3>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" /><span><strong>Not a CDL Holder:</strong> Commercial drivers are statutorily barred from DSC/Deferred (Art. 45.0511).</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>Under 25 MPH Over &amp; Not in School/Work Zone:</strong> Required for mandatory Driving Safety Course.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>No DSC Taken in Past 12 Months:</strong> Verified via DPS Type 3A driving record.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>Plead Not Guilty &amp; Demand Art. 39.14 Discovery:</strong> Request radar/lidar calibration logs &amp; dashcam.</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B: MISDEMEANOR & DWI -->
+      <div id="wr-misdemeanor" class="warroom-panel">
+        <div class="grid-2">
+          <div class="card card-brass">
+            <span class="badge badge-crimson">DEADLINE CALCULATORS (.ICS EXPORT)</span>
+            <h2 class="font-display" style="font-size:28px; margin:8px 0 10px;">15-DAY DWI ALR &amp; ART. 17.151 BOND CLOCK</h2>
+
+            <div style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:12px;">
+              <label class="field-label" for="alrDateInput">15-DAY DWI ALR HEARING DEADLINE (TEX. TRANSP. CODE CH. 724)</label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input type="date" id="alrDateInput" style="flex:1;" />
+                <button type="button" id="calcAlrBtn" class="btn btn-crimson btn-sm">CALCULATE</button>
+              </div>
+              <div id="alrResultBox" class="font-mono" style="font-size:12px; margin-top:10px; display:none;"></div>
+            </div>
+
+            <div style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border);">
+              <label class="field-label" for="bondDateInput">ART. 17.151 MANDATORY BOND CLOCK (BOOKING DATE)</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px;">
+                <input type="date" id="bondDateInput" />
+                <select id="bondLevelSelect">
+                  <option value="15">Class B (15 Days)</option>
+                  <option value="30">Class A (30 Days)</option>
+                  <option value="90">Felony (90 Days)</option>
+                </select>
+                <button type="button" id="calcBondBtn" class="btn btn-brass btn-sm">CALC</button>
+              </div>
+              <div id="bondResultBox" class="font-mono" style="font-size:12px; margin-top:10px; display:none;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-brass">ART. 39.14 MICHAEL MORTON CHECKLIST</span>
+            <h3 class="font-display" style="font-size:24px; margin:8px 0 6px;">PRE-TRIAL DISCOVERY DEMANDS</h3>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" /><span><strong>Offense &amp; Arrest Reports:</strong> Primary officer narrative + all supplemental witness statements.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>Bodycam (BWC), Dashcam &amp; 911 Audio:</strong> Request before 90-day agency overwrite cycles.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>Intoxilyzer / Blood Lab Packet:</strong> Calibration logs, chain of custody, and DPS bench notes.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>Brady / Exculpatory Material:</strong> Any impeachment evidence or officer disciplinary findings.</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2C: TDCJ & COUNTY JAIL -->
+      <div id="wr-tdcj" class="warroom-panel">
+        <div class="grid-2">
+          <div class="card card-brass">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span class="badge badge-brass">BP-03.91 MAILROOM PRE-FLIGHT</span>
+              <span id="bpVerdictBadge" class="badge badge-crimson">REJECTION RISK</span>
+            </div>
+            <h2 class="font-display" style="font-size:28px; margin:8px 0 6px;">TDCJ &amp; COUNTY JAIL MAIL SCREENER</h2>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="mailFacility">FACILITY TYPE</label>
+                <select id="mailFacility">
+                  <option value="tdcj">TDCJ State Prison (BP-03.91)</option>
+                  <option value="county">Texas County Jail (37 TAC Ch. 291)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="mailItemType">ITEM TYPE</label>
+                <select id="mailItemType">
+                  <option value="book">Paperback Book</option>
+                  <option value="letter">Personal Letter / Photos</option>
+                  <option value="legal">Privileged Legal Mail</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="check-list" id="bpChecks">
+              <label class="check-item"><input type="checkbox" class="bp-item" /><span><strong>Full Name + TDCJ# / Booking# + Unit</strong> printed clearly.</span></label>
+              <label class="check-item"><input type="checkbox" class="bp-item" /><span><strong>Direct Approved Vendor</strong> (Amazon/B&amp;N/Publisher for books) or plain white envelope.</span></label>
+              <label class="check-item"><input type="checkbox" class="bp-item" /><span><strong>Plain Cover / Zero Prohibited Content</strong> (no hardcover, stickers, Polaroids, or gang/STG graphics).</span></label>
+              <label class="check-item"><input type="checkbox" class="bp-item" /><span><strong>Correct Routing:</strong> General TDCJ mail &rarr; PO Box 660400, Dallas, TX 75266-0400 (Books/Legal direct to unit).</span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-jade">TDCJ PAROLE VOTE CODE DECODER</span>
+            <h3 class="font-display" style="font-size:24px; margin:8px 0 8px;">BOARD OF PARDONS &amp; PAROLES</h3>
+            <div class="sub-tabs" id="paroleTabs" style="margin-bottom:10px;">
+              <button type="button" class="sub-tab active" data-pc="FI-1">FI-1</button>
+              <button type="button" class="sub-tab" data-pc="FI-2">FI-2</button>
+              <button type="button" class="sub-tab" data-pc="FI-3R">FI-3R</button>
+              <button type="button" class="sub-tab" data-pc="FI-4R">FI-4R</button>
+              <button type="button" class="sub-tab" data-pc="FI-6R">FI-6R</button>
+              <button type="button" class="sub-tab" data-pc="FI-18R">FI-18R</button>
+              <button type="button" class="sub-tab" data-pc="NR">NR</button>
+              <button type="button" class="sub-tab" data-pc="CU">CU</button>
+            </div>
+            <div id="paroleOutput" style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:13.5px; margin-bottom:12px;"></div>
+            <div class="font-mono" style="font-size:11.5px; color:var(--muted);">
+              <strong>37 TAC PART 9 RIGHTS:</strong> Ch. 265 Intake Health Tags &bull; Ch. 273 Medical/Guardianship (§ 273.9) &bull; Ch. 275 1:48 Supervision &bull; Ch. 283 Grievances &bull; Ch. 291 Legal Mail.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D: CIVIL LITIGATION -->
+      <div id="wr-civil" class="warroom-panel">
+        <div class="grid-2">
+          <div class="card card-brass">
+            <span class="badge badge-brass">TRCP 99(b) // 20-DAY ANSWER CALCULATOR</span>
+            <h2 class="font-display" style="font-size:28px; margin:8px 0 6px;">TEXAS CIVIL ANSWER DEADLINE (.ICS)</h2>
+            <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
+              District &amp; County Courts: Answer due by <strong>10:00 a.m. on the Monday next after the expiration of 20 days</strong> after date of service.
+            </p>
+            <label class="field-label" for="civilServeDate">EXACT DATE SERVED</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="date" id="civilServeDate" style="flex:1;" />
+              <button type="button" id="calcCivilBtn" class="btn btn-brass btn-sm">CALCULATE</button>
+            </div>
+            <div id="civilResultBox" class="font-mono" style="font-size:12px; margin-top:12px; display:none;"></div>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-jade">DEBT-BUYER &amp; TRCP 145 DEFENSE</span>
+            <h3 class="font-display" style="font-size:24px; margin:8px 0 6px;">STOP DEFAULT JUDGMENTS</h3>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" /><span><strong>File General Denial (TRCP 92):</strong> Stops automatic default judgment immediately.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>Demand Chain of Assignment:</strong> Force debt buyers to prove standing &amp; valid Bill of Sale.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>Object Under TRE 803(6):</strong> Challenge third-party business records affidavits lacking personal knowledge.</span></label>
+              <label class="check-item"><input type="checkbox" /><span><strong>File TRCP 145 Fee Waiver:</strong> Statement of Inability to Afford Court Costs waives $300–$400+ filing fees.</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2E: PROBATE & ESTATES -->
+      <div id="wr-probate" class="warroom-panel">
+        <div class="card card-brass">
+          <span class="badge badge-brass">TEXAS ESTATES CODE // 3-QUESTION PATH FINDER</span>
+          <h2 class="font-display" style="font-size:28px; margin:8px 0 12px;">TEXAS PROBATE TRACK IDENTIFIER</h2>
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div>
+              <label class="field-label" for="probWill">1. VALID WRITTEN WILL?</label>
+              <select id="probWill">
+                <option value="no">No Will (Intestate)</option>
+                <option value="yes">Yes — Valid Will</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="probAssets">2. NON-EXEMPT ESTATE VALUE?</label>
+              <select id="probAssets">
+                <option value="under75">$75,000 or Less (Excl. Homestead)</option>
+                <option value="over75">Over $75,000</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="probDebts">3. UNSECURED DEBTS?</label>
+              <select id="probDebts">
+                <option value="none">None / Mortgage Only</option>
+                <option value="yes">Yes — Unsecured Debts</option>
+              </select>
+            </div>
+          </div>
+          <div id="probateOutputBox" style="padding:16px; border-radius:10px; background:var(--jade-soft); border:1px solid var(--jade);"></div>
+        </div>
+      </div>
+
+      <!-- 2F: COURTROOM PSYCHOLOGY & LEVERAGE -->
+      <div id="wr-psych" class="warroom-panel">
+        <div class="card card-brass" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span class="badge badge-brass">RETAINER COST COMPARISON</span>
+              <h2 class="font-display" style="font-size:26px; margin:6px 0 0;">PRIVATE RETAINER VS. FULL TEXAS ARSENAL ($149)</h2>
+            </div>
+            <div style="text-align:right;">
+              <div class="font-mono" style="font-size:10.5px; color:var(--muted);">ESTIMATED SAVINGS</div>
+              <div id="retainerSavings" class="font-display" style="font-size:34px; color:var(--jade);">$7,351</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <div class="font-mono" style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <span>TYPICAL RETAINER: <strong id="retainerVal" style="color:var(--crimson);">$7,500</strong></span>
+              <span>UNREPRESENTED BUNDLE: <strong style="color:var(--jade);">$149</strong></span>
+            </div>
+            <input type="range" id="retainerSlider" min="3500" max="15000" step="500" value="7500" style="width:100%; accent-color:var(--brass);" />
+          </div>
+        </div>
+        <div class="grid-3" id="psychGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: CASE LOCKER & TEXAS PIA BODYCAM GENERATOR
+         ====================================================================== -->
+    <section id="sec-locker" class="main-section">
+      <div class="grid-equal">
+        <!-- Case Locker -->
+        <div class="card card-brass" id="lockerCardWrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="badge badge-jade">BROWSER-LOCAL STORAGE + EXTENSION IMPORT</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" id="loadDemoCaseBtn" class="btn btn-sm">DEMO CASE</button>
+              <button type="button" id="exportLockerBtn" class="btn btn-sm">EXPORT JSON</button>
+            </div>
+          </div>
+          <h2 class="font-display" style="font-size:28px; margin:8px 0 10px;">MY ACTIVE CASE LOCKER</h2>
+
+          <div id="lockerList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
+
+          <div style="padding:14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+            <div class="font-mono" style="font-size:11px; color:var(--brass); font-weight:700;">ADD CASE MANUALLY</div>
+            <input type="text" id="lkCause" placeholder="Cause Number (e.g. 26-1661-CCL)" />
+            <input type="text" id="lkCounty" placeholder="County (auto-filled from Geo Hub)" />
+            <input type="date" id="lkDate" />
+            <button type="button" id="addCaseBtn" class="btn btn-brass btn-sm">SAVE TO LOCKER</button>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label class="field-label" for="lkImportText">IMPORT JSON (FROM CHROME EXTENSION OR BACKUP)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="lkImportText" placeholder='Paste JSON here...' />
+              <button type="button" id="importLockerBtn" class="btn btn-sm">IMPORT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texas PIA Bodycam & 48-Hr Preservation Generator -->
+        <div class="card card-brass" id="piaCardWrap">
+          <span class="badge badge-brass no-print">TEX. GOV'T CODE CH. 552 // 48-HR PRESERVATION</span>
+          <h2 class="font-display no-print" style="font-size:28px; margin:8px 0 10px;">TEXAS PIA BODYCAM &amp; EVIDENCE REQUEST</h2>
+
+          <div class="no-print" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div>
+              <label class="field-label" for="piaAgency">AGENCY / DEPARTMENT</label>
+              <input type="text" id="piaAgency" />
+            </div>
+            <div>
+              <label class="field-label" for="piaIncidentDate">INCIDENT DATE &amp; LOCATION</label>
+              <input type="text" id="piaIncidentDate" placeholder="e.g. 12/20/2026 — E. 8th St" />
+            </div>
+          </div>
+
+          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:12.5px;">
+            <label><input type="checkbox" class="pia-ev" value="Body-Worn Camera (BWC) footage" checked /> Bodycam</label>
+            <label><input type="checkbox" class="pia-ev" value="In-Car Dashcam video & audio" checked /> Dashcam</label>
+            <label><input type="checkbox" class="pia-ev" value="911 audio recordings" checked /> 911 Audio</label>
+            <label><input type="checkbox" class="pia-ev" value="CAD dispatch & call logs" checked /> CAD Logs</label>
+            <label><input type="checkbox" class="pia-ev" value="Use-of-Force & offense reports" /> Use-of-Force</label>
+          </div>
+
+          <textarea id="piaOutput" rows="10" readonly style="font-family:var(--font-mono); font-size:11.5px; line-height:1.5;"></textarea>
+
+          <div class="no-print" style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" id="copyPiaBtn" class="btn btn-brass btn-sm">COPY LETTER</button>
+            <button type="button" id="printPiaBtn" class="btn btn-sm">PRINT / SAVE PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: BOOKS & VAULTS (COMPLETE 15-SKU STOREFRONT)
+         ====================================================================== -->
+    <section id="sec-books" class="main-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div>
+          <span class="badge badge-brass">13 CORE SKUS + 2 TEXAS BUNDLES // GUMROAD CHECKOUT</span>
+          <h2 class="font-display" style="font-size:32px; margin:6px 0 0;">UNREPRESENTED BOOKS &amp; MOTION VAULTS</h2>
+        </div>
+        <div class="sub-tabs" id="bookFilterTabs" style="margin:0;">
+          <button type="button" class="sub-tab active" data-bcat="ALL">ALL (15)</button>
+          <button type="button" class="sub-tab" data-bcat="TEXAS">TEXAS (7)</button>
+          <button type="button" class="sub-tab" data-bcat="NATIONAL">NATIONAL (3)</button>
+          <button type="button" class="sub-tab" data-bcat="VAULT">VAULTS (3)</button>
+          <button type="button" class="sub-tab" data-bcat="BUNDLE">BUNDLES (2)</button>
+          <button type="button" id="openGumroadCfgBtn" class="btn btn-sm" style="margin-left:4px;">[GUMROAD CONFIG]</button>
+        </div>
+      </div>
+      <div class="grid-3" id="booksGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: ACCESS & ACCOUNT (TIERS + DEMO AUTH + OPT-IN BRIEFING)
+         ====================================================================== -->
+    <section id="sec-account" class="main-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <span class="badge badge-brass">TRANSPARENT PLANS // ZERO POPUPS</span>
+          <h2 class="font-display" style="font-size:32px; margin:6px 0 0;">ACCESS TIERS &amp; CLIENT ACCOUNT</h2>
+        </div>
+        <div class="sub-tabs" style="margin:0;">
+          <button type="button" id="billMonthlyBtn" class="sub-tab active">MONTHLY</button>
+          <button type="button" id="billAnnualBtn" class="sub-tab">ANNUAL (-20%)</button>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="badge badge-jade">TIER 0</span>
+          <h3 class="font-display" style="font-size:24px; margin:8px 0 4px;">PRO SE CITIZEN</h3>
+          <div class="font-mono" style="font-size:26px; font-weight:700; margin-bottom:10px;">$0<span style="font-size:12px; color:var(--muted);">/mo</span></div>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">All 29 Texas hubs, deadline calculators, PIA preservation generator, and local Case Locker.</p>
+          <button type="button" class="btn btn-sm" style="width:100%;" data-set-tier="FREE">SET FREE TIER</button>
+        </div>
+
+        <div class="card card-brass">
+          <span class="badge badge-brass">TIER 1 // POPULAR</span>
+          <h3 class="font-display" style="font-size:24px; margin:8px 0 4px;">DOCKET WATCH PRO</h3>
+          <div class="font-mono" style="font-size:26px; font-weight:700; color:var(--brass); margin-bottom:10px;" id="proPriceEl">$14<span style="font-size:12px; color:var(--muted);">/mo</span></div>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">Ad-free experience, weekly Texas legislative &amp; TCJS jail-rule alerts, and priority Case Locker sync.</p>
+          <button type="button" class="btn btn-brass btn-sm" style="width:100%;" data-set-tier="PRO">ACTIVATE PRO</button>
+        </div>
+
+        <div class="card" style="border-color:var(--jade);">
+          <span class="badge badge-jade">TIER 2 // FULL ARSENAL</span>
+          <h3 class="font-display" style="font-size:24px; margin:8px 0 4px;">WAR ROOM ELITE</h3>
+          <div class="font-mono" style="font-size:26px; font-weight:700; color:var(--jade); margin-bottom:10px;" id="elitePriceEl">$39<span style="font-size:12px; color:var(--muted);">/mo</span></div>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">Everything in Pro + 25% off all 15 Books &amp; Motion Vaults + 5 monthly Discovery Audit credits.</p>
+          <button type="button" class="btn btn-jade btn-sm" style="width:100%;" data-set-tier="ELITE">ACTIVATE ELITE</button>
+        </div>
+      </div>
+
+      <div class="grid-equal">
+        <!-- Client Sign-In / Profile Card -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-brass">CLIENT PROFILE (LOCAL DEMO)</span>
+            <span class="badge badge-jade" id="accountStatusBadge">GUEST • FREE</span>
+          </div>
+          <h3 class="font-display" style="font-size:24px; margin:8px 0 10px;">SIGN IN OR TEST TIERS</h3>
+
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:10px;">
+            <button type="button" class="btn btn-sm" data-demo-login="Google User">Google</button>
+            <button type="button" class="btn btn-sm" data-demo-login="+1 (432) SMS">Phone SMS</button>
+            <button type="button" class="btn btn-sm" data-demo-login="Email Client">Email</button>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <input type="email" id="demoEmailInput" placeholder="Enter email for local profile..." />
+            <button type="button" id="demoEmailBtn" class="btn btn-brass btn-sm">SAVE</button>
+          </div>
+          <button type="button" id="signOutBtn" class="btn btn-crimson btn-sm" style="margin-top:10px;">SIGN OUT TO GUEST</button>
+        </div>
+
+        <!-- Strictly Opt-In 15s Sponsor Briefing Unlock -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-muted">OPT-IN SPONSOR BRIEFING</span>
+            <span class="badge badge-brass" id="tokenCountBadge">TOKENS: 0</span>
+          </div>
+          <h3 class="font-display" style="font-size:24px; margin:8px 0 6px;">EARN TOOL TOKENS (NO POPUPS)</h3>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+            Optional 15-second quiet local sponsor briefing. Pauses automatically if you switch tabs. Awards <strong>+1 Tool Token</strong> upon completion.
+          </p>
+          <div id="briefingBox" style="display:none; padding:12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--brass); margin-bottom:10px;">
+            <div class="font-mono" style="font-size:11px; color:var(--brass);" id="briefingTimerText">BRIEFING IN PROGRESS: 0:15</div>
+            <div style="font-size:13px; margin-top:4px;" id="briefingCopy">Local Texas Process Servers &amp; Certified Court Filing Support — Serving all 29 UNREPRESENTED Hubs.</div>
+          </div>
+          <button type="button" id="startBriefingBtn" class="btn btn-brass btn-sm">START 15s QUIET BRIEFING (+1 TOKEN)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discreet Footer -->
+    <footer class="site-footer">
+      <div>&copy; 2026 NEVER FOLD MEDIA // UNREPRESENTED&trade; // PERMIAN BASIN &amp; TEXAS</div>
+      <div>
+        <button type="button" id="openLegalBtn" class="footer-link">[&sect; 81.101(c) LEGAL NOTICE]</button>
+        <button type="button" id="openSponsorFooterBtn" class="footer-link">[SPONSORS]</button>
+        <button type="button" id="openAccountFooterBtn" class="footer-link">[ACCOUNT &amp; TIERS]</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button type="button" class="dock-btn active" data-sec="sec-hub"><span>📍</span><span>HUB</span></button>
+    <button type="button" class="dock-btn" data-sec="sec-warrooms"><span>⚖️</span><span>DOCKETS</span></button>
+    <button type="button" class="dock-btn" data-sec="sec-locker"><span>📁</span><span>LOCKER</span></button>
+    <button type="button" class="dock-btn" data-sec="sec-books"><span>📚</span><span>BOOKS</span></button>
+    <button type="button" class="dock-btn" data-sec="sec-account"><span>👤</span><span>ACCESS</span></button>
+  </nav>
+
+  <!-- Backdrop, Cart Drawer & Legal Modal -->
+  <div id="backdrop" class="backdrop"></div>
+
+  <aside id="cartDrawer" class="drawer" aria-label="Litigation Pack Cart">
+    <div class="panel-head">
+      <div>
+        <div class="font-mono" style="font-size:10px; color:var(--brass);">2+ ITEMS: 10% OFF // 3+: 15% // ELITE: 25%</div>
+        <div class="font-display" style="font-size:22px;">LITIGATION PACK</div>
+      </div>
+      <button type="button" class="btn btn-sm" id="closeCartBtn">CLOSE</button>
+    </div>
+    <div class="panel-body" id="cartBody"></div>
+    <div class="panel-foot" id="cartFoot"></div>
+  </aside>
+
+  <div id="legalModal" class="modal" role="dialog" aria-modal="true" aria-label="Legal Notice">
+    <div class="panel-head">
+      <div class="font-display" style="font-size:22px;">TEX. GOV'T CODE &sect; 81.101(c) NOTICE</div>
+      <button type="button" class="btn btn-sm" id="closeLegalBtn">CLOSE</button>
+    </div>
+    <div class="panel-body" style="font-size:13.5px; color:var(--muted);">
+      <p style="margin:0;"><strong>Never Fold Media / UNREPRESENTED&trade;</strong> provides published statutory reference materials, procedural calculators, and public court directories for educational and legal-information purposes only.</p>
+      <p style="margin:0;">Pursuant to <strong>Texas Government Code &sect; 81.101(c)</strong>, this software and publication are <strong>not a substitute for the advice of a licensed attorney</strong> and create no attorney-client relationship. Verify all deadlines and local standing orders directly with your Clerk of Court.</p>
+      <p style="margin:0;">&copy; 2026 Never Fold Media. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- Owner Gumroad Config Modal -->
+  <div id="gumroadModal" class="modal" role="dialog" aria-modal="true" aria-label="Owner Gumroad Config">
+    <div class="panel-head">
+      <div class="font-display" style="font-size:22px;">OWNER GUMROAD CONFIG</div>
+      <button type="button" class="btn btn-sm" id="closeGumroadBtn">CLOSE</button>
+    </div>
+    <div class="panel-body">
+      <label class="field-label" for="gumroadHandleInput">YOUR LIVE GUMROAD SUBDOMAIN / USERNAME</label>
+      <input type="text" id="gumroadHandleInput" placeholder="e.g. neverfoldmedia" />
+      <p style="font-size:12.5px; color:var(--muted); margin:0;">
+        All 15 SKU checkout buttons and Cart links will route to <code>https://&lt;username&gt;.gumroad.com/l/&lt;slug&gt;</code>.
+      </p>
+      <button type="button" id="saveGumroadBtn" class="btn btn-brass btn-sm">SAVE &amp; APPLY LINKS</button>
+    </div>
+  </div>
+
+  <!-- Sponsor Contact Modal -->
+  <div id="sponsorModal" class="modal" role="dialog" aria-modal="true" aria-label="Sponsor Contact">
+    <div class="panel-head">
+      <div class="font-display" style="font-size:22px;">VERIFIED LOCAL PARTNER INQUIRY</div>
+      <button type="button" class="btn btn-sm" id="closeSponsorBtn">CLOSE</button>
+    </div>
+    <div class="panel-body" style="font-size:13.5px; color:var(--muted);">
+      <p style="margin:0;">Never Fold Media accepts one calm, non-intrusive local partner per Texas hub (Process Servers, Bail Bonds, Legal Tech, Defense/Family Firms).</p>
+      <div class="font-mono" style="padding:12px; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); color:var(--text);">
+        EMAIL: sponsors@neverfoldmedia.com<br />
+        PERMIAN BASIN DESK: Odessa / Midland, TX
+      </div>
+      <button type="button" id="copySponsorEmailModalBtn" class="btn btn-brass btn-sm">COPY SPONSOR EMAIL</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT — ZERO UNCAUGHT ERRORS, FULL GEO + TOOLS
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. SECURITY & SAFE STORAGE HELPERS
+         ---------------------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeGetLS(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetLS(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Storage blocked in sandboxed iframe — fail silently
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function copyText(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('COPIED: ' + (label || 'TEXT'));
+        } catch (e) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showToast('COPIED: ' + (label || 'TEXT')),
+              () => showToast('COPY BLOCKED BY BROWSER')
+            );
+          } else {
+            showToast('COPY NOT SUPPORTED');
+          }
+        }
+      }
+
+      function downloadFile(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          return true;
+        } catch (e) {
+          showToast('DOWNLOAD BLOCKED');
+          return false;
+        }
+      }
+
+      function downloadICS(title, dateObj, desc) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        const stamp = y + m + d;
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Never Fold Media//UNREPRESENTED//EN',
+          'BEGIN:VEVENT',
+          'DTSTART;VALUE=DATE:' + stamp,
+          'SUMMARY:' + title,
+          'DESCRIPTION:' + desc,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        if (downloadFile('UNREPRESENTED_' + stamp + '.ics', ics, 'text/calendar;charset=utf-8')) {
+          showToast('EXPORTED .ICS CALENDAR FILE');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         2. 29 CURATED TEXAS HUBS (17 PERMIAN BASIN + 12 TOP METROS)
+         ---------------------------------------------------------------------- */
+      const HUBS = [
+        // PERMIAN BASIN (17 COUNTIES)
+        { id: 'ector', city: 'Odessa', county: 'Ector County', group: 'PERMIAN', featured: true, lat: 31.8457, lon: -102.3676, coa: '11th Court of Appeals (Eastland)', address: 'District Clerk: 300 N Grant Ave Rm 301, Odessa, TX 79761', phone: '(432) 498-4290', extra: 'District Courts: 70th, 161st, 244th, 358th, 446th', portal: 'https://www.ectorcountytx.gov/246/Information-Public-Portal-to-Court-Recor' },
+        { id: 'midland', city: 'Midland', county: 'Midland County', group: 'PERMIAN', featured: true, lat: 31.9973, lon: -102.0779, coa: '11th Court of Appeals (Eastland)', address: 'District Clerk: 500 N Loraine St Ste 300, Midland, TX 79702', phone: '(432) 688-4500', extra: 'County Clerk Probate/Misdemeanor: (432) 688-4402 | District Courts: 142nd, 238th, 318th Family, 385th, 441st', portal: 'https://www.co.midland.tx.us/199/District-Clerk' },
+        { id: 'andrews', city: 'Andrews', county: 'Andrews County', group: 'PERMIAN', lat: 32.3187, lon: -102.5457, coa: '8th Court of Appeals (El Paso)', address: '201 N Main St, Andrews, TX 79714', phone: '(432) 524-1417', extra: '109th Judicial District Court', portal: 'https://www.co.andrews.tx.us/' },
+        { id: 'howard', city: 'Big Spring', county: 'Howard County', group: 'PERMIAN', lat: 32.2504, lon: -101.4787, coa: '11th Court of Appeals (Eastland)', address: '300 S Main St, Big Spring, TX 79720', phone: '(432) 264-2223', extra: '118th Judicial District Court', portal: 'https://www.co.howard.tx.us/' },
+        { id: 'ward', city: 'Monahans', county: 'Ward County', group: 'PERMIAN', lat: 31.5943, lon: -102.8927, coa: '8th Court of Appeals (El Paso)', address: '400 S Allen Ave, Monahans, TX 79756', phone: '(432) 943-2751', extra: '143rd Judicial District Court', portal: 'https://www.co.ward.tx.us/' },
+        { id: 'winkler', city: 'Kermit', county: 'Winkler County', group: 'PERMIAN', lat: 31.8576, lon: -103.0927, coa: '8th Court of Appeals (El Paso)', address: '100 E Winkler St, Kermit, TX 79745', phone: '(432) 586-3359', extra: '109th Judicial District Court', portal: 'https://www.co.winkler.tx.us/' },
+        { id: 'crane', city: 'Crane', county: 'Crane County', group: 'PERMIAN', lat: 31.3974, lon: -102.3501, coa: '8th Court of Appeals (El Paso)', address: '201 W 6th St, Crane, TX 79731', phone: '(432) 558-3581', extra: '109th Judicial District Court', portal: 'https://www.co.crane.tx.us/' },
+        { id: 'pecos', city: 'Fort Stockton', county: 'Pecos County', group: 'PERMIAN', lat: 30.8940, lon: -102.8793, coa: '8th Court of Appeals (El Paso)', address: '400 S Nelson St, Fort Stockton, TX 79735', phone: '(432) 336-3503', extra: '83rd & 112th Judicial District Courts', portal: 'https://www.co.pecos.tx.us/' },
+        { id: 'reeves', city: 'Pecos', county: 'Reeves County', group: 'PERMIAN', lat: 31.4229, lon: -103.4932, coa: '8th Court of Appeals (El Paso)', address: '100 E 4th St, Pecos, TX 79772', phone: '(432) 287-0222', extra: '143rd Judicial District Court', portal: 'https://www.reevescounty.org/' },
+        { id: 'martin', city: 'Stanton', county: 'Martin County', group: 'PERMIAN', lat: 32.1296, lon: -101.7876, coa: '11th Court of Appeals (Eastland)', address: '301 N St Peter St, Stanton, TX 79782', phone: '(432) 756-3412', extra: '118th Judicial District Court', portal: 'https://www.co.martin.tx.us/' },
+        { id: 'gaines', city: 'Seminole', county: 'Gaines County', group: 'PERMIAN', lat: 32.7190, lon: -102.6449, coa: '11th Court of Appeals (Eastland)', address: '101 S Main St, Seminole, TX 79360', phone: '(432) 758-4013', extra: '106th Judicial District Court', portal: 'https://www.co.gaines.tx.us/' },
+        { id: 'dawson', city: 'Lamesa', county: 'Dawson County', group: 'PERMIAN', lat: 32.7376, lon: -101.9510, coa: '11th Court of Appeals (Eastland)', address: '400 S 1st St, Lamesa, TX 79331', phone: '(806) 872-7373', extra: '106th Judicial District Court', portal: 'https://www.co.dawson.tx.us/' },
+        { id: 'upton', city: 'Rankin', county: 'Upton County', group: 'PERMIAN', lat: 31.2243, lon: -101.9415, coa: '8th Court of Appeals (El Paso)', address: '205 E 10th St, Rankin, TX 79778', phone: '(432) 693-2861', extra: '83rd & 112th Judicial District Courts', portal: 'https://www.co.upton.tx.us/' },
+        { id: 'glasscock', city: 'Garden City', county: 'Glasscock County', group: 'PERMIAN', lat: 31.8640, lon: -101.4812, coa: '11th Court of Appeals (Eastland)', address: '117 E Currie St, Garden City, TX 79739', phone: '(432) 354-2371', extra: '118th Judicial District Court', portal: 'https://www.co.glasscock.tx.us/' },
+        { id: 'borden', city: 'Gail', county: 'Borden County', group: 'PERMIAN', lat: 32.7704, lon: -101.4460, coa: '11th Court of Appeals (Eastland)', address: '117 E Wasson Ave, Gail, TX 79738', phone: '(806) 756-4312', extra: '132nd Judicial District Court', portal: 'https://www.co.borden.tx.us/' },
+        { id: 'loving', city: 'Mentone', county: 'Loving County', group: 'PERMIAN', lat: 31.7068, lon: -103.5993, coa: '8th Court of Appeals (El Paso)', address: '100 Bell St, Mentone, TX 79754', phone: '(432) 377-2441', extra: '143rd Judicial District Court', portal: 'https://www.co.loving.tx.us/' },
+        { id: 'terrell', city: 'Sanderson', county: 'Terrell County', group: 'PERMIAN', lat: 30.1424, lon: -102.3940, coa: '8th Court of Appeals (El Paso)', address: '105 E Hackberry St, Sanderson, TX 79848', phone: '(432) 345-2391', extra: '83rd Judicial District Court', portal: 'https://www.co.terrell.tx.us/' },
+
+        // HIGHEST-POPULATION TEXAS METROS (12 HUBS)
+        { id: 'harris', city: 'Houston', county: 'Harris County', group: 'METRO', lat: 29.7604, lon: -95.3698, coa: '1st & 14th Courts of Appeals (Houston)', address: 'District Clerk: 201 Caroline St, Houston, TX 77002', phone: '(832) 927-5800', extra: 'Civil, Family & Criminal District Courts', portal: 'https://www.hcdistrictclerk.com/' },
+        { id: 'dallas', city: 'Dallas', county: 'Dallas County', group: 'METRO', lat: 32.7767, lon: -96.7970, coa: '5th Court of Appeals (Dallas)', address: 'George L. Allen Sr. Courts: 600 Commerce St, Dallas, TX 75202', phone: '(214) 653-7301', extra: 'Civil, Family & Criminal District Courts', portal: 'https://www.dallascounty.org/government/district-clerk/' },
+        { id: 'tarrant', city: 'Fort Worth', county: 'Tarrant County', group: 'METRO', lat: 32.7555, lon: -97.3308, coa: '2nd Court of Appeals (Fort Worth)', address: 'Tom Vandergriff Civil Courts: 100 N Calhoun St, Fort Worth, TX 76196', phone: '(817) 884-1574', extra: 'Civil, Family & Criminal District Courts', portal: 'https://www.tarrantcountytx.gov/en/district-clerk.html' },
+        { id: 'bexar', city: 'San Antonio', county: 'Bexar County', group: 'METRO', lat: 29.4241, lon: -98.4936, coa: '4th Court of Appeals (San Antonio)', address: '101 W Nueva St Ste 217, San Antonio, TX 78205', phone: '(210) 335-2611', extra: 'Civil, Family & Criminal District Courts', portal: 'https://www.bexar.org/2988/District-Clerk' },
+        { id: 'travis', city: 'Austin', county: 'Travis County', group: 'METRO', lat: 30.2672, lon: -97.7431, coa: '3rd Court of Appeals (Austin)', address: '1700 Guadalupe St, Austin, TX 78701', phone: '(512) 854-9457', extra: 'Civil, Family & Criminal District Courts', portal: 'https://www.traviscountytx.gov/district-clerk' },
+        { id: 'elpaso', city: 'El Paso', county: 'El Paso County', group: 'METRO', lat: 31.7619, lon: -106.4850, coa: '8th Court of Appeals (El Paso)', address: '500 E San Antonio Ave Rm 103, El Paso, TX 79901', phone: '(915) 546-2021', extra: 'Civil, Family & Criminal District Courts', portal: 'https://www.epcounty.com/districtclerk/' },
+        { id: 'collin', city: 'Plano / McKinney', county: 'Collin County', group: 'METRO', lat: 33.1972, lon: -96.6397, coa: '5th Court of Appeals (Dallas)', address: '2100 Bloomdale Rd Ste 12132, McKinney, TX 75071', phone: '(972) 548-4320', extra: 'District & County Courts at Law', portal: 'https://www.collincountytx.gov/district_clerk' },
+        { id: 'denton', city: 'Denton', county: 'Denton County', group: 'METRO', lat: 33.2148, lon: -97.1331, coa: '2nd Court of Appeals (Fort Worth)', address: '1450 E McKinney St, Denton, TX 76209', phone: '(940) 349-2200', extra: 'District & County Courts at Law', portal: 'https://www.dentoncounty.gov/527/District-Clerk' },
+        { id: 'fortbend', city: 'Sugar Land / Richmond', county: 'Fort Bend County', group: 'METRO', lat: 29.5822, lon: -95.7608, coa: '1st & 14th Courts of Appeals (Houston)', address: '1422 Eugene Heimann Cir, Richmond, TX 77469', phone: '(281) 341-4509', extra: 'District & County Courts at Law', portal: 'https://www.fortbendcountytx.gov/government/departments/district-clerk' },
+        { id: 'hidalgo', city: 'McAllen / Edinburg', county: 'Hidalgo County', group: 'METRO', lat: 26.3017, lon: -98.1633, coa: '13th Court of Appeals (Edinburg)', address: '100 N Closner Blvd, Edinburg, TX 78539', phone: '(956) 318-2200', extra: 'District & County Courts at Law', portal: 'https://www.hidalgocounty.us/154/District-Clerk' },
+        { id: 'lubbock', city: 'Lubbock', county: 'Lubbock County', group: 'METRO', lat: 33.5779, lon: -101.8552, coa: '7th Court of Appeals (Amarillo)', address: '904 Broadway St Rm 105, Lubbock, TX 79401', phone: '(806) 775-1311', extra: '72nd, 99th, 137th, 140th, 237th, 364th District Courts', portal: 'https://www.lubbockcounty.gov/' },
+        { id: 'nueces', city: 'Corpus Christi', county: 'Nueces County', group: 'METRO', lat: 27.8006, lon: -97.3964, coa: '13th Court of Appeals (Corpus Christi)', address: '901 Leopard St Rm 313, Corpus Christi, TX 78401', phone: '(361) 888-0450', extra: 'District & County Courts at Law', portal: 'https://www.nuecesco.com/county-services/district-clerk' }
+      ];
+
+      /* ----------------------------------------------------------------------
+         3. CATALOG (15 SKUS) & WAR-ROOM DATA
+         ---------------------------------------------------------------------- */
+      const CATALOG = [
+        { sku: 'TX-01', cat: 'TEXAS', title: 'UNREPRESENTED: Texas Flagship', desc: 'Complete Texas pro se litigation manual — TRCP, TCCP & filing playbook.', price: 29, slug: 'tx-01-texas' },
+        { sku: 'TX-02', cat: 'TEXAS', title: 'UNREPRESENTED: Texas Criminal & Traffic', desc: 'Arrests, traffic jury demands, Art. 17.151 & motions to suppress.', price: 29, slug: 'tx-02-criminal' },
+        { sku: 'TX-03', cat: 'TEXAS', title: 'UNREPRESENTED: Texas Family', desc: 'Custody, divorce, SAPCR filings & temporary orders.', price: 34, slug: 'tx-03-family' },
+        { sku: 'TX-04', cat: 'TEXAS', title: 'UNREPRESENTED: Texas Civil & Debt', desc: 'Beat debt buyers, TRCP 99(b), TRE 803(6) & summary judgment.', price: 29, slug: 'tx-04-civil' },
+        { sku: 'TX-05', cat: 'TEXAS', title: 'UNREPRESENTED: Foreclosure Defense', desc: 'Tex. Prop. Code § 51.002, TRO filings & mortgage audits.', price: 34, slug: 'tx-05-foreclosure' },
+        { sku: 'TX-06', cat: 'TEXAS', title: 'UNREPRESENTED: Civil Rights (§ 1983)', desc: '42 U.S.C. § 1983 claims, qualified immunity & federal pleading.', price: 34, slug: 'tx-06-civil-rights' },
+        { sku: 'TX-07', cat: 'TEXAS', title: 'UNREPRESENTED: The Inside Edition', desc: 'Texas County Jail & TDCJ Deskbook — parole, back-time & writs.', price: 29, slug: 'tx-07-inside', mailroomToggle: true },
+        { sku: 'NAT-CA', cat: 'NATIONAL', title: 'UNREPRESENTED: California', desc: 'California CCP, CRC & Judicial Council pro se execution.', price: 29, slug: 'nat-ca' },
+        { sku: 'NAT-FL', cat: 'NATIONAL', title: 'UNREPRESENTED: Florida', desc: 'Florida Rules of Civil Procedure & circuit court execution.', price: 29, slug: 'nat-fl' },
+        { sku: 'NAT-NY', cat: 'NATIONAL', title: 'UNREPRESENTED: New York', desc: 'NY CPLR, NYSCEF e-filing & courtroom execution.', price: 29, slug: 'nat-ny' },
+        { sku: 'VLT-01', cat: 'VAULT', title: 'Motion Vault: Criminal & Bond', desc: 'Editable .DOCX pleadings, Art. 17.151 bond & discovery motions.', price: 39, slug: 'vlt-01-criminal' },
+        { sku: 'VLT-02', cat: 'VAULT', title: 'Motion Vault: Family & SAPCR', desc: 'Editable .DOCX custody, temporary orders & hearing checklists.', price: 49, slug: 'vlt-02-family' },
+        { sku: 'VLT-03', cat: 'VAULT', title: 'Motion Vault: Civil & Discovery', desc: 'Editable .DOCX answers, verified denials & TRCP 145 waivers.', price: 39, slug: 'vlt-03-civil' },
+        { sku: 'BND-TX', cat: 'BUNDLE', title: 'Full Texas Docket Arsenal Bundle', desc: 'All 7 Texas Editions + All 3 Editable Motion Vaults.', price: 149, slug: 'bundle-texas-all' },
+        { sku: 'BND-FAM', cat: 'BUNDLE', title: 'Texas Family Court War Pack', desc: 'TX-03 Manual + VLT-02 Motion Vault + Hearing Scripts.', price: 69, slug: 'bundle-tx-family' }
+      ];
+
+      const TRAFFIC_DATA = {
+        speed15: { fine: '$185 – $240', ins: '$1,100 – $1,800 (3 yrs)', tip: 'Request Driving Safety Course (DSC) or Deferred Disposition to keep your record clean.' },
+        speed16: { fine: '$240 – $320', ins: '$1,500 – $2,600 (3 yrs)', tip: 'Plead Not Guilty, request Art. 39.14 radar/lidar calibration logs, and negotiate Deferred Disposition.' },
+        fmfr: { fine: '$275 – $380', ins: '$1,800 – $3,000 + SR-22', tip: 'Valid policy on stop date = mandatory $0 dismissal (Transp. Code § 601.193).' },
+        stopsign: { fine: '$200 – $265', ins: '$1,200 – $1,900 (3 yrs)', tip: 'Demand dashcam to verify officer vantage point and stop-line visibility.' },
+        expired: { fine: '$150 – $220', ins: '$0 – $400', tip: 'Renew within 20 working days, pay late penalty, and present receipt for statutory dismissal (§ 502.407).' }
+      };
+
+      const PAROLE_DATA = {
+        'FI-1': 'FI-1: Approved for immediate release on parole eligibility date.',
+        'FI-2': 'FI-2: Approved for release on a specified future date.',
+        'FI-3R': 'FI-3R: Approved contingent on completing a 3-month TDCJ rehab program.',
+        'FI-4R': 'FI-4R: Approved contingent on completing a 4-month TDCJ rehab program.',
+        'FI-6R': 'FI-6R: Approved contingent on completing a 6-month TDCJ rehab program.',
+        'FI-18R': 'FI-18R: Approved contingent on completing an 18-month intensive program.',
+        'NR': 'NR (Next Review): Denied parole; next review scheduled 1–5 years out.',
+        'CU': 'CU (Serve-All): Denied parole; ordered to serve remainder to discharge.'
+      };
+
+      const PSYCH_SCRIPTS = [
+        { tag: '01 // APPELLATE RECORD', title: 'Preserve Error Calmly', script: '"Your Honor, to preserve the record under TRAP 33.1, I respectfully request a ruling on Art. 39.14 compliance."' },
+        { tag: '02 // EVIDENCE ANCHOR', title: 'Lead With Defects', script: '"Given the missing chain of assignment and TRE 803(6) hearsay defect, I request dismissal with prejudice."' },
+        { tag: '03 // SILENCE', title: '4-Second Pause', script: '"Officer, do you have today\'s tuning-fork calibration log with you in court?" [Wait silently 4 seconds.]' },
+        { tag: '04 // CLARITY', title: 'Executive Summary', script: 'Place a 3-bullet "Relief Requested" box at the top of every motion so the judge grasps your ask in 5 seconds.' },
+        { tag: '05 // PROCEDURE', title: 'Timely Discovery', script: 'Serve Original Answer + Requests for Production on Day 14 to eliminate default-judgment leverage.' },
+        { tag: '06 // MIRRORING', title: 'Lock Claims on Record', script: '"So you are stating notice was mailed on the 4th—and you have the certified mail receipt as an exhibit?"' }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. STATE
+         ---------------------------------------------------------------------- */
+      const LS_KEY = 'unrep_street_docket_v1';
+      const saved = safeGetLS(LS_KEY, {}) || {};
+
+      const state = {
+        theme: saved.theme || 'obsidian',
+        activeHubId: saved.activeHubId || 'ector',
+        userCoords: saved.userCoords || null, // { lat, lon }
+        hubFilter: 'ALL',
+        hubSearch: '',
+        bookFilter: 'ALL',
+        tx07Mailroom: false,
+        billingAnnual: false,
+        userName: saved.userName || 'Guest',
+        tier: saved.tier || 'FREE',
+        tokens: Number(saved.tokens || 0),
+        cases: Array.isArray(saved.cases) ? saved.cases : [],
+        cart: Array.isArray(saved.cart) ? saved.cart : [],
+        gumroadHandle: saved.gumroadHandle || 'neverfoldmedia',
+        chatCallsign: saved.chatCallsign || ('TX-' + Math.floor(100 + Math.random() * 899)),
+        chatChannelFilter: 'ALL TEXAS',
+        chatMuted: Boolean(saved.chatMuted),
+        chatUpvotedIds: Array.isArray(saved.chatUpvotedIds) ? saved.chatUpvotedIds : []
+      };
+
+      function persist() {
+        safeSetLS(LS_KEY, {
+          theme: state.theme,
+          activeHubId: state.activeHubId,
+          userCoords: state.userCoords,
+          userName: state.userName,
+          tier: state.tier,
+          tokens: state.tokens,
+          cases: state.cases,
+          cart: state.cart,
+          gumroadHandle: state.gumroadHandle,
+          chatCallsign: state.chatCallsign,
+          chatMuted: state.chatMuted,
+          chatUpvotedIds: state.chatUpvotedIds
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. HAVERSINE DISTANCE (IMPERIAL MILES ONLY) & GEOLOCATION
+         ---------------------------------------------------------------------- */
+      function haversineMiles(lat1, lon1, lat2, lon2) {
+        const R = 3958.8; // Earth radius in miles
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function getHubById(id) {
+        return HUBS.find((h) => h.id === id) || HUBS[0];
+      }
+
+      function getHubDistance(hub) {
+        if (!state.userCoords) return null;
+        return haversineMiles(state.userCoords.lat, state.userCoords.lon, hub.lat, hub.lon);
+      }
+
+      function detectGeolocation(silentFallback) {
+        if (!navigator.geolocation) {
+          if (!silentFallback) showToast('GEOLOCATION UNAVAILABLE — USING ODESSA / ECTOR HQ');
+          return;
+        }
+        try {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              state.userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+              let nearest = HUBS[0];
+              let minDist = Infinity;
+              HUBS.forEach((h) => {
+                const d = haversineMiles(state.userCoords.lat, state.userCoords.lon, h.lat, h.lon);
+                if (d < minDist) {
+                  minDist = d;
+                  nearest = h;
+                }
+              });
+              state.activeHubId = nearest.id;
+              persist();
+              renderGeoPersonalization();
+              renderHubDirectory();
+              showToast('NEAREST HUB: ' + nearest.city.toUpperCase() + ' (' + minDist.toFixed(1) + ' MI)');
+            },
+            () => {
+              if (!silentFallback) showToast('LOCATION DENIED — USING ' + getHubById(state.activeHubId).city.toUpperCase());
+            },
+            { timeout: 6000, maximumAge: 300000 }
+          );
+        } catch (e) {
+          if (!silentFallback) showToast('LOCATION BLOCKED — USING ODESSA HQ');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. RENDERERS
+         ---------------------------------------------------------------------- */
+      function renderGeoPersonalization() {
+        const hub = getHubById(state.activeHubId);
+        const dist = getHubDistance(hub);
+        const distText = dist !== null ? dist.toFixed(1) + ' MI' : 'PERMIAN HQ';
+        const telClean = hub.phone.replace(/[^0-9+]/g, '');
+
+        document.getElementById('activeHubPillText').textContent =
+          hub.city.toUpperCase() + ' // ' + hub.county.toUpperCase() + (dist !== null ? ' • ' + dist.toFixed(1) + ' MI' : '');
+
+        document.getElementById('hubGroupBadge').textContent =
+          hub.group === 'PERMIAN' ? 'PERMIAN BASIN HUB' : 'MAJOR TEXAS METRO HUB';
+        document.getElementById('hubDistanceBadge').textContent = distText;
+        document.getElementById('hubHeroTitle').textContent = hub.city.toUpperCase() + ' // ' + hub.county.toUpperCase();
+        document.getElementById('hubCoordsLine').textContent =
+          hub.lat.toFixed(4) + '° N, ' + Math.abs(hub.lon).toFixed(4) + '° W • ' + hub.coa.toUpperCase();
+
+        document.getElementById('hubCourthouseBox').innerHTML =
+          '<div><strong>Courthouse / Clerk:</strong> ' + escapeHtml(hub.address) + '</div>' +
+          '<div><strong>Direct Phone:</strong> <a href="tel:' + escapeHtml(telClean) + '" style="color:var(--brass); font-weight:700; text-decoration:none;">' + escapeHtml(hub.phone) + '</a></div>' +
+          '<div><strong>Courts:</strong> ' + escapeHtml(hub.extra) + '</div>' +
+          '<div><strong>Appellate District:</strong> ' + escapeHtml(hub.coa) + '</div>';
+
+        document.getElementById('hubQuickLinks').innerHTML =
+          '<a href="' + escapeHtml(hub.portal) + '" target="_blank" rel="noopener noreferrer" class="portal-link"><span>COUNTY COURT PORTAL</span><span>&#8599;</span></a>' +
+          '<a href="https://research.txcourts.gov/" target="_blank" rel="noopener noreferrer" class="portal-link"><span>RE:SEARCHTX RECORDS</span><span>&#8599;</span></a>' +
+          '<a href="https://www.efiletexas.gov/" target="_blank" rel="noopener noreferrer" class="portal-link"><span>EFILETEXAS FILING</span><span>&#8599;</span></a>' +
+          '<a href="https://www.tcjs.state.tx.us/non-compliant-jails/" target="_blank" rel="noopener noreferrer" class="portal-link"><span>TCJS JAIL COMPLIANCE</span><span>&#8599;</span></a>';
+
+        // Personalize Calm Local Partner Card
+        document.getElementById('partnerTitle').textContent =
+          (hub.group === 'PERMIAN' ? 'PERMIAN BASIN' : hub.city.toUpperCase()) + ' LEGAL SUPPORT & PROCESS SERVICE';
+        document.getElementById('partnerDesc').textContent =
+          'JBCC-certified citation delivery, local courthouse runners, and verified bail-bond info serving ' + hub.county + ' & ' + hub.city + '.';
+        document.getElementById('partnerGeoTag').textContent = 'ACTIVE REGION: ' + hub.county.toUpperCase();
+
+        // Pre-fill Case Locker & PIA Generator
+        const lkCounty = document.getElementById('lkCounty');
+        if (lkCounty && !lkCounty.value) lkCounty.value = hub.county + ', TX';
+        const piaAgency = document.getElementById('piaAgency');
+        if (piaAgency) {
+          piaAgency.value = hub.city + ' Police Dept / ' + hub.county + ' Sheriff';
+          renderPiaLetter();
+        }
+        const chatTag = document.getElementById('chatCountyTag');
+        if (chatTag) chatTag.textContent = hub.county.replace(/ County$/i, '').toUpperCase() + ' CO.';
+      }
+
+      function renderHubDirectory() {
+        const q = state.hubSearch.trim().toLowerCase();
+        let list = HUBS.filter((h) => {
+          if (state.hubFilter === 'ODESSA_MIDLAND' && !h.featured) return false;
+          if (state.hubFilter === 'PERMIAN' && h.group !== 'PERMIAN') return false;
+          if (state.hubFilter === 'METRO' && h.group !== 'METRO') return false;
+          if (q && !(h.city + ' ' + h.county + ' ' + h.coa).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (state.userCoords) {
+          list = list.slice().sort((a, b) => getHubDistance(a) - getHubDistance(b));
+        }
+
+        const grid = document.getElementById('hubDirectoryGrid');
+        if (list.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1; color:var(--muted); font-family:var(--font-mono); font-size:12px;">No matching Texas hubs.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map((h) => {
+          const d = getHubDistance(h);
+          const activeClass = h.id === state.activeHubId ? ' active' : '';
+          return (
+            '<button type="button" class="hub-item' + activeClass + '" data-pick-hub="' + escapeHtml(h.id) + '">' +
+              '<div class="font-display" style="font-size:20px;">' + escapeHtml(h.city) + '</div>' +
+              '<div class="font-mono" style="font-size:10.5px; color:var(--brass);">' + escapeHtml(h.county) + '</div>' +
+              '<div class="font-mono" style="font-size:10px; color:var(--muted);">' +
+                (d !== null ? d.toFixed(1) + ' MI AWAY' : (h.group === 'PERMIAN' ? 'PERMIAN BASIN' : 'TOP TX METRO')) +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderTraffic() {
+        const key = document.getElementById('trafficChargeSelect').value;
+        const d = TRAFFIC_DATA[key] || TRAFFIC_DATA.speed15;
+        document.getElementById('trafficOutputBox').innerHTML =
+          '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">' +
+            '<div style="padding:10px; border-radius:8px; background:var(--surface); border:1px solid var(--border);"><div class="font-mono" style="font-size:10px; color:var(--muted);">BASE FINE</div><strong style="font-size:18px;">' + escapeHtml(d.fine) + '</strong></div>' +
+            '<div style="padding:10px; border-radius:8px; background:var(--crimson-soft); border:1px solid var(--crimson);"><div class="font-mono" style="font-size:10px; color:var(--crimson);">3-YR INSURANCE IMPACT</div><strong style="font-size:18px; color:var(--crimson);">' + escapeHtml(d.ins) + '</strong></div>' +
+          '</div>' +
+          '<div style="font-size:13.5px;"><strong>Actionable Defense:</strong> ' + escapeHtml(d.tip) + '</div>';
+      }
+
+      function renderProbate() {
+        const w = document.getElementById('probWill').value;
+        const a = document.getElementById('probAssets').value;
+        const d = document.getElementById('probDebts').value;
+        let track = 'Determination of Heirship', cite = 'TEX. ESTATES CODE CH. 202', desc = 'Required when intestate (no will) and non-exempt estate assets exceed $75,000.';
+        if (w === 'yes' && d === 'none') {
+          track = 'Muniment of Title'; cite = 'TEX. ESTATES CODE CH. 257'; desc = 'Fastest & lowest-cost track: valid written will with no unpaid unsecured debts.';
+        } else if (w === 'no' && a === 'under75') {
+          track = 'Small Estate Affidavit'; cite = 'TEX. ESTATES CODE CH. 205'; desc = 'Intestate estate with non-exempt assets of $75,000 or less (homestead excluded).';
+        } else if (w === 'yes') {
+          track = 'Independent Administration'; cite = 'TEX. ESTATES CODE CH. 401'; desc = 'Minimal court supervision when a valid will names an Independent Executor.';
+        }
+        document.getElementById('probateOutputBox').innerHTML =
+          '<div class="font-mono" style="font-size:11px; color:var(--jade); font-weight:700;">' + escapeHtml(cite) + '</div>' +
+          '<div class="font-display" style="font-size:26px; margin:4px 0;">' + escapeHtml(track) + '</div>' +
+          '<p style="margin:0; font-size:13.5px;">' + escapeHtml(desc) + '</p>';
+      }
+
+      function renderPiaLetter() {
+        const agency = document.getElementById('piaAgency').value.trim() || '[AGENCY NAME]';
+        const incident = document.getElementById('piaIncidentDate').value.trim() || '[DATE & LOCATION]';
+        const checked = Array.from(document.querySelectorAll('.pia-ev:checked')).map((cb) => '- ' + cb.value);
+        const listText = checked.length ? checked.join('\n') : '- All relevant video, audio, and written reports';
+        document.getElementById('piaOutput').value =
+          'TEXAS PUBLIC INFORMATION ACT REQUEST & 48-HOUR EVIDENCE PRESERVATION NOTICE\n' +
+          '(Tex. Gov\'t Code Chapter 552)\n\n' +
+          'TO: Public Information Officer — ' + agency + '\n' +
+          'INCIDENT: ' + incident + '\n\n' +
+          '1. PRESERVATION NOTICE: Please immediately preserve the following records to prevent automated 90-day overwrite or deletion:\n' +
+          listText + '\n\n' +
+          '2. PUBLIC INFORMATION REQUEST: Pursuant to Tex. Gov\'t Code Ch. 552, please provide electronic copies of the above records within 10 business days. Please notify me in writing prior to production if fees will exceed $40.00.\n\n' +
+          'Respectfully submitted,\n[YOUR NAME / CONTACT EMAIL]';
+      }
+
+      function renderLocker() {
+        const el = document.getElementById('lockerList');
+        if (state.cases.length === 0) {
+          el.innerHTML = '<div style="padding:14px; border-radius:10px; background:var(--surface-2); color:var(--muted); font-size:13px;">No active cases saved. Add manually below, click DEMO CASE, or push from your Chrome Extension.</div>';
+          return;
+        }
+        el.innerHTML = state.cases.map((c, idx) => (
+          '<div style="padding:12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+            '<div>' +
+              '<div class="font-mono" style="font-size:10.5px; color:var(--brass);">' + escapeHtml(c.cause_number || 'CASE') + ' // ' + escapeHtml(c.county || 'TEXAS') + '</div>' +
+              '<div style="font-weight:600; font-size:13.5px;">' + escapeHtml(c.case_style || c.court || 'Saved Docket') + '</div>' +
+              '<div class="font-mono" style="font-size:10.5px; color:var(--muted);">Next Date: ' + escapeHtml(c.next_date || 'Verify with Clerk') + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-crimson btn-sm" data-del-case="' + idx + '">DEL</button>' +
+          '</div>'
+        )).join('');
+      }
+
+      function renderBooks() {
+        const list = CATALOG.filter((b) => state.bookFilter === 'ALL' || b.cat === state.bookFilter);
+        const isElite = state.tier === 'ELITE';
+        document.getElementById('booksGrid').innerHTML = list.map((b) => {
+          const finalPrice = isElite ? Math.round(b.price * 0.75) : b.price;
+          const url = 'https://' + state.gumroadHandle + '.gumroad.com/l/' + b.slug;
+          const mailBtn = b.mailroomToggle
+            ? '<button type="button" id="toggleTx07Btn" class="btn btn-sm" style="width:100%; margin-bottom:8px; border-color:var(--jade);">' + (state.tx07Mailroom ? 'BP-03.91 MAILROOM-SAFE COVER: ON' : 'SWITCH TO BP-03.91 COVER') + '</button>'
+            : '';
+          return (
+            '<article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">' +
+              '<div>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<span class="badge badge-brass">' + escapeHtml(b.sku) + ' // ' + escapeHtml(b.cat) + '</span>' +
+                  '<strong class="font-mono" style="font-size:15px; color:var(--jade);">$' + finalPrice + '</strong>' +
+                '</div>' +
+                '<h3 class="font-display" style="font-size:22px; margin:8px 0 4px;">' + escapeHtml(b.title) + '</h3>' +
+                '<p style="font-size:13px; color:var(--muted); margin:0;">' + escapeHtml(b.desc) + '</p>' +
+              '</div>' +
+              '<div>' +
+                mailBtn +
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+                  '<button type="button" class="btn btn-sm" data-add-sku="' + escapeHtml(b.sku) + '">+ PACK</button>' +
+                  '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-sm" data-gumroad-single-product="true">BUY &#8599;</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderCart() {
+        const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('cartCount').textContent = String(qty);
+        const body = document.getElementById('cartBody');
+        const foot = document.getElementById('cartFoot');
+        if (state.cart.length === 0) {
+          body.innerHTML = '<div style="color:var(--muted); font-size:13.5px;">Your pack is empty. Add 2 items for 10% off, 3+ for 15% off, or activate Elite for 25% off.</div>';
+          foot.innerHTML = '';
+          return;
+        }
+        const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const disc = state.tier === 'ELITE' ? 0.25 : qty >= 3 ? 0.15 : qty === 2 ? 0.10 : 0;
+        body.innerHTML = state.cart.map((c, idx) => (
+          '<div style="padding:10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+            '<div><div class="font-mono" style="font-size:10px; color:var(--brass);">' + escapeHtml(c.sku) + ' &times; ' + c.qty + '</div><div style="font-weight:600; font-size:13px;">' + escapeHtml(c.title) + '</div></div>' +
+            '<div style="display:flex; gap:6px; align-items:center;">' +
+              '<button type="button" class="btn btn-sm" data-qty-dec="' + idx + '">-</button>' +
+              '<button type="button" class="btn btn-sm" data-qty-inc="' + idx + '">+</button>' +
+              '<button type="button" class="btn btn-crimson btn-sm" data-rem-cart="' + idx + '">&times;</button>' +
+            '</div>' +
+          '</div>'
+        )).join('');
+
+        foot.innerHTML =
+          '<div style="width:100%; font-family:var(--font-mono); font-size:12px;">' +
+            '<div style="display:flex; justify-content:space-between;"><span>SUBTOTAL:</span><span>$' + sub.toFixed(2) + '</span></div>' +
+            '<div style="display:flex; justify-content:space-between; color:var(--jade);"><span>DISCOUNT (' + Math.round(disc * 100) + '%):</span><span>-$' + (sub * disc).toFixed(2) + '</span></div>' +
+            '<div style="display:flex; justify-content:space-between; font-size:15px; font-weight:700; margin-top:4px;"><span>TOTAL:</span><span>$' + (sub * (1 - disc)).toFixed(2) + '</span></div>' +
+          '</div>' +
+          '<a href="https://' + state.gumroadHandle + '.gumroad.com/l/' + escapeHtml(state.cart[0].slug) + '" target="_blank" rel="noopener noreferrer" class="btn btn-brass" style="width:100%;" data-gumroad-single-product="true">CHECKOUT ON GUMROAD &#8599;</a>';
+      }
+
+      function renderAccount() {
+        document.getElementById('accountStatusBadge').textContent = state.userName.toUpperCase() + ' • ' + state.tier;
+        document.getElementById('tokenCountBadge').textContent = 'TOKENS: ' + state.tokens;
+        const hc = document.getElementById('headerCallsignText');
+        if (hc) hc.textContent = (state.chatCallsign || state.userName || 'GUEST').toUpperCase().slice(0, 14);
+      }
+
+      function updateReadiness() {
+        const checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked').length;
+        const pct = Math.min(100, 18 + checked * 8 + state.cases.length * 14);
+        const fill = document.getElementById('readinessFill');
+        const lbl = document.getElementById('readinessLabel');
+        if (fill) fill.style.width = pct + '%';
+        if (lbl) {
+          lbl.textContent = pct >= 75 ? pct + '% COURTROOM READY' : pct >= 40 ? pct + '% PREPARING' : pct + '% EXPOSED';
+          lbl.style.color = pct >= 75 ? 'var(--jade)' : pct >= 40 ? 'var(--brass)' : 'var(--crimson)';
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6B. LIVE TEXAS DOCKET FLOOR (PUBLIC CHAT + PII SCRUBBER + LOCAL FALLBACK)
+         ---------------------------------------------------------------------- */
+      const STARTER_MESSAGES = [
+        {
+          id: 'seed-1',
+          author: 'ODESSA_PROSE',
+          county: 'ECTOR CO.',
+          channel: 'PERMIAN BASIN',
+          text: 'Heads up for Ector County civil filings: eFileTexas rejects PDFs that are not flattened. Flatten your TRCP 145 fee waiver before uploading.',
+          upvotes: 7,
+          createdAt: Date.now() - 1000 * 60 * 38
+        },
+        {
+          id: 'seed-2',
+          author: 'MIDLAND_DOCKET',
+          county: 'MIDLAND CO.',
+          channel: 'TRAFFIC / CRIM',
+          text: 'Reminder: Request your Art. 39.14 dashcam & radar calibration logs in writing right after entering a Not Guilty plea in Municipal Court.',
+          upvotes: 5,
+          createdAt: Date.now() - 1000 * 60 * 22
+        },
+        {
+          id: 'seed-3',
+          author: 'PERMIAN_FAMILY',
+          county: 'ECTOR CO.',
+          channel: 'FAMILY / CIVIL',
+          text: 'Used the TRCP 99(b) calculator here to lock my Monday 10:00 AM answer deadline and filed a General Denial on Day 14. Zero default risk.',
+          upvotes: 9,
+          createdAt: Date.now() - 1000 * 60 * 11
+        },
+        {
+          id: 'seed-4',
+          author: 'TDCJ_WATCH',
+          county: 'HARRIS CO.',
+          channel: 'TDCJ / JAILS',
+          text: 'Always verify BP-03.91 formatting before mailing books—direct from approved vendor only, paperback, no stickers or glossy inserts.',
+          upvotes: 4,
+          createdAt: Date.now() - 1000 * 60 * 4
+        }
+      ];
+
+      let liveChatMessages = safeGetLS('unrep_local_chat_v1', STARTER_MESSAGES);
+      if (!Array.isArray(liveChatMessages) || liveChatMessages.length === 0) {
+        liveChatMessages = STARTER_MESSAGES.slice();
+      }
+      let chatCooldownUntil = 0;
+
+      function scrubChatPII(text) {
+        let scrubbed = false;
+        let out = String(text || '');
+        const rules = [
+          /\b\d{3}-\d{2}-\d{4}\b/g,
+          /\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/g,
+          /\b(?:DOB|Date of Birth)\s*[:#]?\s*\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}/gi,
+          /\b(?:DL|TXDL|Driver'?s?\s*License)\s*[:#]?\s*[A-Z0-9\-]{6,12}/gi
+        ];
+        rules.forEach((re) => {
+          if (re.test(out)) {
+            scrubbed = true;
+            out = out.replace(re, '[REDACTED]');
+          }
+        });
+        return { text: out, scrubbed };
+      }
+
+      function formatRelTime(ts) {
+        const diff = Math.max(0, Math.floor((Date.now() - Number(ts || Date.now())) / 1000));
+        if (diff < 60) return 'just now';
+        if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+        if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+        return Math.floor(diff / 86400) + 'd ago';
+      }
+
+      function renderChatStream() {
+        const stream = document.getElementById('chatStream');
+        if (!stream) return;
+        const filtered = liveChatMessages
+          .filter((m) => state.chatChannelFilter === 'ALL TEXAS' || m.channel === state.chatChannelFilter)
+          .slice()
+          .sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
+
+        if (filtered.length === 0) {
+          stream.innerHTML = '<div style="padding:16px; text-align:center; font-family:var(--font-mono); font-size:11px; color:var(--muted);">No posts in ' + escapeHtml(state.chatChannelFilter) + ' yet. Start the floor below.</div>';
+          return;
+        }
+
+        stream.innerHTML = filtered.map((m) => {
+          const isUpvoted = state.chatUpvotedIds.includes(m.id);
+          return (
+            '<div class="chat-msg">' +
+              '<div class="chat-msg-head">' +
+                '<div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">' +
+                  '<strong style="color:var(--brass);">' + escapeHtml(m.author || 'ANONYMOUS') + '</strong>' +
+                  '<span class="badge badge-muted" style="padding:1px 6px; font-size:9px;">' + escapeHtml(m.county || 'TEXAS') + '</span>' +
+                  '<span class="badge badge-jade" style="padding:1px 6px; font-size:9px;">' + escapeHtml(m.channel || 'ALL TEXAS') + '</span>' +
+                '</div>' +
+                '<span style="color:var(--muted);">' + escapeHtml(formatRelTime(m.createdAt)) + '</span>' +
+              '</div>' +
+              '<div class="chat-msg-body">' + escapeHtml(m.text) + '</div>' +
+              '<div class="chat-msg-actions">' +
+                '<button type="button" class="chat-act-btn" data-chat-reply="' + escapeHtml(m.author || 'USER') + '">@REPLY</button>' +
+                '<button type="button" class="chat-act-btn' + (isUpvoted ? ' upvoted' : '') + '" data-chat-upvote="' + escapeHtml(m.id) + '">+1 HELPFUL (' + Number(m.upvotes || 0) + ')</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        stream.scrollTop = stream.scrollHeight;
+      }
+
+      window.__UNREP_ON_REMOTE_CHAT__ = function (msgs, modeLabel) {
+        const statusEl = document.getElementById('chatSyncStatus');
+        if (statusEl) {
+          const count = Math.max(12, msgs.length + 10);
+          statusEl.innerHTML = escapeHtml(modeLabel) + ' • <span id="chatFloorCount">' + count + '</span> ON FLOOR';
+        }
+        if (Array.isArray(msgs) && msgs.length > 0) {
+          liveChatMessages = msgs;
+          renderChatStream();
+        }
+      };
+
+      async function handleChatPost() {
+        const now = Date.now();
+        if (now < chatCooldownUntil) {
+          showToast('WAIT 3s BETWEEN POSTS');
+          return;
+        }
+        const input = document.getElementById('chatMsgInput');
+        const rawText = (input.value || '').trim();
+        if (!rawText) return showToast('ENTER A MESSAGE FIRST');
+
+        const callsign = (document.getElementById('chatCallsignInput').value || '').trim() || state.chatCallsign || 'TX-USER';
+        state.chatCallsign = callsign;
+        const channel = document.getElementById('chatChannelSelect').value || 'PERMIAN BASIN';
+        const county = document.getElementById('chatCountyTag').textContent || 'ECTOR CO.';
+        const { text, scrubbed } = scrubChatPII(rawText);
+
+        const newMsg = {
+          id: 'loc-' + now,
+          author: callsign.toUpperCase(),
+          county,
+          channel,
+          text,
+          upvotes: 0,
+          createdAt: now
+        };
+
+        input.value = '';
+        document.getElementById('chatCharCount').textContent = '0 / 320';
+        chatCooldownUntil = now + 3000;
+        const postBtn = document.getElementById('chatPostBtn');
+        postBtn.disabled = true;
+        setTimeout(() => { postBtn.disabled = false; }, 3000);
+
+        if (scrubbed) showToast('PII AUTO-SCRUBBED BEFORE POSTING');
+
+        if (window.__UNREP_FB_POST__) {
+          const ok = await window.__UNREP_FB_POST__(newMsg);
+          if (ok) {
+            persist();
+            renderAccount();
+            return;
+          }
+        }
+        liveChatMessages.push(newMsg);
+        safeSetLS('unrep_local_chat_v1', liveChatMessages.slice(-80));
+        persist();
+        renderAccount();
+        renderChatStream();
+      }
+
+      /* ----------------------------------------------------------------------
+         7. NAVIGATION & OVERLAYS
+         ---------------------------------------------------------------------- */
+      function switchSection(secId) {
+        document.querySelectorAll('.main-section').forEach((s) => s.classList.toggle('active', s.id === secId));
+        document.querySelectorAll('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.sec === secId));
+        document.querySelectorAll('.dock-btn').forEach((d) => d.classList.toggle('active', d.dataset.sec === secId));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function closeOverlays() {
+        document.getElementById('backdrop').classList.remove('open');
+        document.getElementById('cartDrawer').classList.remove('open');
+        document.getElementById('legalModal').classList.remove('open');
+        document.getElementById('gumroadModal').classList.remove('open');
+        document.getElementById('sponsorModal').classList.remove('open');
+        const chatCard = document.getElementById('liveChatCard');
+        if (chatCard) chatCard.classList.remove('expanded');
+      }
+
+      function openOverlay(id) {
+        closeOverlays();
+        document.getElementById('backdrop').classList.add('open');
+        document.getElementById(id).classList.add('open');
+      }
+
+      /* ----------------------------------------------------------------------
+         8. QUIET 15s OPT-IN SPONSOR BRIEFING (PAUSES ON TAB BLUR)
+         ---------------------------------------------------------------------- */
+      let briefTimer = null;
+      let briefLeft = 0;
+      let briefActive = false;
+
+      function startQuietBriefing() {
+        if (briefActive) return;
+        briefActive = true;
+        briefLeft = 15;
+        const box = document.getElementById('briefingBox');
+        const txt = document.getElementById('briefingTimerText');
+        const btn = document.getElementById('startBriefingBtn');
+        box.style.display = 'block';
+        btn.disabled = true;
+        txt.textContent = 'BRIEFING IN PROGRESS: 0:15';
+
+        briefTimer = setInterval(() => {
+          if (document.hidden) {
+            txt.textContent = 'PAUSED (TAB INACTIVE): 0:' + String(briefLeft).padStart(2, '0');
+            return;
+          }
+          briefLeft--;
+          if (briefLeft > 0) {
+            txt.textContent = 'BRIEFING IN PROGRESS: 0:' + String(briefLeft).padStart(2, '0');
+          } else {
+            clearInterval(briefTimer);
+            briefActive = false;
+            btn.disabled = false;
+            state.tokens += 1;
+            persist();
+            renderAccount();
+            txt.textContent = 'COMPLETE — +1 TOOL TOKEN AWARDED';
+            showToast('+1 TOOL TOKEN AWARDED');
+          }
+        }, 1000);
+      }
+
+      /* ----------------------------------------------------------------------
+         9. INIT & EVENT WIRING
+         ---------------------------------------------------------------------- */
+      function init() {
+        // Apply theme
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeToggleBtn').textContent = state.theme === 'obsidian' ? 'LIGHT' : 'DARK';
+
+        // Render initial views
+        renderGeoPersonalization();
+        renderHubDirectory();
+        renderTraffic();
+        renderProbate();
+        document.getElementById('paroleOutput').textContent = PAROLE_DATA['FI-1'];
+        document.getElementById('psychGrid').innerHTML = PSYCH_SCRIPTS.map((p) => (
+          '<article class="card">' +
+            '<span class="badge badge-brass">' + escapeHtml(p.tag) + '</span>' +
+            '<h3 class="font-display" style="font-size:22px; margin:8px 0 6px;">' + escapeHtml(p.title) + '</h3>' +
+            '<div class="font-mono" style="font-size:11.5px; padding:10px; border-radius:8px; background:var(--surface-2); border-left:3px solid var(--brass);">' + escapeHtml(p.script) + '</div>' +
+          '</article>'
+        )).join('');
+        renderLocker();
+        renderBooks();
+        renderCart();
+        renderAccount();
+        updateReadiness();
+
+        // Initialize Live Chat UI
+        const csInput = document.getElementById('chatCallsignInput');
+        if (csInput) csInput.value = state.chatCallsign;
+        const muteBtn = document.getElementById('chatMuteBtn');
+        if (muteBtn) muteBtn.textContent = state.chatMuted ? '🔕' : '🔔';
+        const syncEl = document.getElementById('chatSyncStatus');
+        if (syncEl && !window.__UNREP_FB_ACTIVE__) {
+          syncEl.innerHTML = 'LOCAL MODE • <span id="chatFloorCount">' + (liveChatMessages.length + 10) + '</span> ON FLOOR';
+        }
+        renderChatStream();
+
+        // Extension hash auto-import
+        try {
+          if (window.location.hash && window.location.hash.startsWith('#unrepresented-import=')) {
+            const raw = decodeURIComponent(window.location.hash.replace('#unrepresented-import=', ''));
+            if (raw && raw !== 'clipboard') {
+              const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+              state.cases.unshift(parsed);
+              persist();
+              renderLocker();
+              history.replaceState(null, '', window.location.pathname);
+              switchSection('sec-locker');
+              showToast('IMPORTED DOCKET FROM EXTENSION');
+            }
+          }
+        } catch (e) {}
+
+        // Auto-detect geolocation once on first load if no saved coordinates
+        if (!saved.activeHubId && !state.userCoords) {
+          detectGeolocation(true);
+        }
+
+        // Global delegated clicks
+        document.addEventListener('click', (e) => {
+          const secBtn = e.target.closest('[data-sec]');
+          if (secBtn) return switchSection(secBtn.dataset.sec);
+
+          const hubBtn = e.target.closest('[data-pick-hub]');
+          if (hubBtn) {
+            state.activeHubId = hubBtn.dataset.pickHub;
+            persist();
+            renderGeoPersonalization();
+            renderHubDirectory();
+            showToast('ACTIVE HUB: ' + getHubById(state.activeHubId).city.toUpperCase());
+            return;
+          }
+
+          const addSku = e.target.closest('[data-add-sku]');
+          if (addSku) {
+            const item = CATALOG.find((x) => x.sku === addSku.dataset.addSku);
+            if (item) {
+              const ex = state.cart.find((c) => c.sku === item.sku);
+              if (ex) ex.qty += 1;
+              else state.cart.push({ sku: item.sku, title: item.title, price: item.price, slug: item.slug, qty: 1 });
+              persist();
+              renderCart();
+              showToast('ADDED ' + item.sku + ' TO PACK');
+            }
+            return;
+          }
+
+          const qInc = e.target.closest('[data-qty-inc]');
+          if (qInc) {
+            const i = Number(qInc.dataset.qtyInc);
+            if (state.cart[i]) { state.cart[i].qty += 1; persist(); renderCart(); }
+            return;
+          }
+          const qDec = e.target.closest('[data-qty-dec]');
+          if (qDec) {
+            const i = Number(qDec.dataset.qtyDec);
+            if (state.cart[i]) {
+              state.cart[i].qty -= 1;
+              if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+              persist();
+              renderCart();
+            }
+            return;
+          }
+          const remCart = e.target.closest('[data-rem-cart]');
+          if (remCart) {
+            state.cart.splice(Number(remCart.dataset.remCart), 1);
+            persist();
+            renderCart();
+            return;
+          }
+
+          const delCase = e.target.closest('[data-del-case]');
+          if (delCase) {
+            state.cases.splice(Number(delCase.dataset.delCase), 1);
+            persist();
+            renderLocker();
+            showToast('CASE REMOVED');
+            return;
+          }
+
+          const setTier = e.target.closest('[data-set-tier]');
+          if (setTier) {
+            state.tier = setTier.dataset.setTier;
+            persist();
+            renderAccount();
+            renderBooks();
+            renderCart();
+            showToast('TIER SET: ' + state.tier);
+            return;
+          }
+
+          const demoLogin = e.target.closest('[data-demo-login]');
+          if (demoLogin) {
+            state.userName = demoLogin.dataset.demoLogin;
+            persist();
+            renderAccount();
+            showToast('SIGNED IN AS ' + state.userName.toUpperCase());
+            return;
+          }
+
+          if (e.target.id === 'toggleTx07Btn') {
+            state.tx07Mailroom = !state.tx07Mailroom;
+            renderBooks();
+            showToast(state.tx07Mailroom ? 'TX-07 BP-03.91 MAILROOM-SAFE ON' : 'TX-07 STANDARD COVER');
+            return;
+          }
+
+          const wrLaunch = e.target.closest('[data-launch-wr]');
+          if (wrLaunch) {
+            switchSection('sec-warrooms');
+            const targetTab = document.querySelector('#warroomTabs [data-wr="' + wrLaunch.dataset.launchWr + '"]');
+            if (targetTab) targetTab.click();
+            return;
+          }
+
+          const replyBtn = e.target.closest('[data-chat-reply]');
+          if (replyBtn) {
+            const inp = document.getElementById('chatMsgInput');
+            if (inp) {
+              inp.value = '@' + replyBtn.dataset.chatReply + ' ' + inp.value;
+              inp.focus();
+            }
+            return;
+          }
+
+          const upBtn = e.target.closest('[data-chat-upvote]');
+          if (upBtn) {
+            const id = upBtn.dataset.chatUpvote;
+            if (state.chatUpvotedIds.includes(id)) return;
+            state.chatUpvotedIds.push(id);
+            const msg = liveChatMessages.find((m) => m.id === id);
+            if (msg) {
+              msg.upvotes = Number(msg.upvotes || 0) + 1;
+              if (window.__UNREP_FB_UPVOTE__ && !String(id).startsWith('seed-') && !String(id).startsWith('loc-')) {
+                window.__UNREP_FB_UPVOTE__(id, msg.upvotes);
+              } else {
+                safeSetLS('unrep_local_chat_v1', liveChatMessages.slice(-80));
+              }
+            }
+            persist();
+            renderChatStream();
+            return;
+          }
+        });
+
+        // Readiness meter live listener
+        document.addEventListener('change', (e) => {
+          if (e.target.matches('.check-item input[type="checkbox"]')) updateReadiness();
+        });
+
+        // Header controls
+        document.getElementById('detectGeoBtn').onclick = () => detectGeolocation(false);
+        document.getElementById('activeHubPill').onclick = () => switchSection('sec-hub');
+        document.getElementById('callsignPillBtn').onclick = () => switchSection('sec-account');
+        document.getElementById('jumpToChatBtn').onclick = () => {
+          document.getElementById('liveChatCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        document.getElementById('themeToggleBtn').onclick = () => {
+          state.theme = state.theme === 'obsidian' ? 'light' : 'obsidian';
+          document.documentElement.setAttribute('data-theme', state.theme);
+          document.getElementById('themeToggleBtn').textContent = state.theme === 'obsidian' ? 'LIGHT' : 'DARK';
+          persist();
+        };
+        document.getElementById('openCartBtn').onclick = () => openOverlay('cartDrawer');
+        document.getElementById('openLegalBtn').onclick = () => openOverlay('legalModal');
+        document.getElementById('openAccountFooterBtn').onclick = () => switchSection('sec-account');
+        document.getElementById('openSponsorFromCardBtn').onclick = () => openOverlay('sponsorModal');
+        document.getElementById('openSponsorFooterBtn').onclick = () => openOverlay('sponsorModal');
+        document.getElementById('copySponsorEmailModalBtn').onclick = () => copyText('sponsors@neverfoldmedia.com', 'SPONSOR EMAIL');
+
+        // Owner Gumroad Config modal
+        document.getElementById('openGumroadCfgBtn').onclick = () => {
+          document.getElementById('gumroadHandleInput').value = state.gumroadHandle;
+          openOverlay('gumroadModal');
+        };
+        document.getElementById('saveGumroadBtn').onclick = () => {
+          const val = document.getElementById('gumroadHandleInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+          if (!val) return showToast('ENTER VALID GUMROAD USERNAME');
+          state.gumroadHandle = val;
+          persist();
+          renderBooks();
+          renderCart();
+          closeOverlays();
+          showToast('GUMROAD HANDLE UPDATED: ' + val);
+        };
+
+        // Live Chat controls
+        document.getElementById('chatChannelTabs').onclick = (e) => {
+          const btn = e.target.closest('.chat-ch-btn');
+          if (!btn) return;
+          state.chatChannelFilter = btn.dataset.ch;
+          document.querySelectorAll('.chat-ch-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderChatStream();
+        };
+        document.getElementById('chatMsgInput').addEventListener('input', (e) => {
+          document.getElementById('chatCharCount').textContent = e.target.value.length + ' / 320';
+        });
+        document.getElementById('chatMsgInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleChatPost();
+          }
+        });
+        document.getElementById('chatPostBtn').onclick = handleChatPost;
+        document.getElementById('chatMuteBtn').onclick = () => {
+          state.chatMuted = !state.chatMuted;
+          document.getElementById('chatMuteBtn').textContent = state.chatMuted ? '🔕' : '🔔';
+          persist();
+          showToast(state.chatMuted ? 'CHAT CHIME MUTED' : 'CHAT CHIME ON');
+        };
+        document.getElementById('chatExpandBtn').onclick = () => {
+          const card = document.getElementById('liveChatCard');
+          const isExp = card.classList.toggle('expanded');
+          document.getElementById('backdrop').classList.toggle('open', isExp);
+        };
+
+        // Hub directory filters
+        document.getElementById('hubFilterTabs').onclick = (e) => {
+          const btn = e.target.closest('.sub-tab');
+          if (!btn) return;
+          state.hubFilter = btn.dataset.hfilter;
+          document.querySelectorAll('#hubFilterTabs .sub-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          renderHubDirectory();
+        };
+        document.getElementById('hubSearchInput').addEventListener('input', (e) => {
+          state.hubSearch = e.target.value;
+          renderHubDirectory();
+        });
+
+        // War-Room sub-tabs
+        document.getElementById('warroomTabs').onclick = (e) => {
+          const btn = e.target.closest('.sub-tab');
+          if (!btn) return;
+          document.querySelectorAll('#warroomTabs .sub-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.warroom-panel').forEach((p) => p.classList.toggle('active', p.id === btn.dataset.wr));
+        };
+
+        // Traffic, BP-03.91, Parole, Probate, Retainer Slider
+        document.getElementById('trafficChargeSelect').addEventListener('change', renderTraffic);
+        document.getElementById('bpChecks').addEventListener('change', () => {
+          const done = document.querySelectorAll('.bp-item:checked').length;
+          const badge = document.getElementById('bpVerdictBadge');
+          badge.className = done === 4 ? 'badge badge-jade' : 'badge badge-crimson';
+          badge.textContent = done === 4 ? 'PASS — CLEAR TO SHIP' : 'REJECTION RISK (' + done + '/4)';
+        });
+        document.getElementById('paroleTabs').onclick = (e) => {
+          const btn = e.target.closest('.sub-tab');
+          if (!btn) return;
+          document.querySelectorAll('#paroleTabs .sub-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('paroleOutput').textContent = PAROLE_DATA[btn.dataset.pc] || '';
+        };
+        ['probWill', 'probAssets', 'probDebts'].forEach((id) => document.getElementById(id).addEventListener('change', renderProbate));
+        document.getElementById('retainerSlider').addEventListener('input', (e) => {
+          const v = Number(e.target.value);
+          document.getElementById('retainerVal').textContent = '$' + v.toLocaleString();
+          document.getElementById('retainerSavings').textContent = '$' + (v - 149).toLocaleString();
+        });
+
+        // Deadline Calculators (.ICS)
+        document.getElementById('calcAlrBtn').onclick = () => {
+          const r = document.getElementById('alrDateInput').value;
+          if (!r) return showToast('SELECT ARREST DATE');
+          const d = new Date(r + 'T12:00:00');
+          d.setDate(d.getDate() + 15);
+          const box = document.getElementById('alrResultBox');
+          box.style.display = 'block';
+          box.innerHTML = '<strong style="color:var(--crimson);">ALR DEADLINE: ' + escapeHtml(d.toDateString()) + '</strong><br /><button type="button" id="icsAlrBtn" class="btn btn-jade btn-sm" style="margin-top:8px;">EXPORT .ICS CALENDAR</button>';
+          document.getElementById('icsAlrBtn').onclick = () => downloadICS('15-Day DWI ALR Hearing Deadline', d, 'Submit DPS ALR request under Tex. Transp. Code Ch. 724');
+        };
+
+        document.getElementById('calcBondBtn').onclick = () => {
+          const r = document.getElementById('bondDateInput').value;
+          if (!r) return showToast('SELECT BOOKING DATE');
+          const days = Number(document.getElementById('bondLevelSelect').value);
+          const d = new Date(r + 'T12:00:00');
+          d.setDate(d.getDate() + days);
+          const box = document.getElementById('bondResultBox');
+          box.style.display = 'block';
+          box.innerHTML = '<strong style="color:var(--brass);">ELIGIBLE DATE: ' + escapeHtml(d.toDateString()) + '</strong><br /><button type="button" id="icsBondBtn" class="btn btn-jade btn-sm" style="margin-top:8px;">EXPORT .ICS CALENDAR</button>';
+          document.getElementById('icsBondBtn').onclick = () => downloadICS('Art. 17.151 (' + days + 'd) Mandatory Bond Clock', d, 'Verify State readiness under Tex. Code Crim. Proc. Art. 17.151');
+        };
+
+        document.getElementById('calcCivilBtn').onclick = () => {
+          const r = document.getElementById('civilServeDate').value;
+          if (!r) return showToast('SELECT DATE SERVED');
+          const d = new Date(r + 'T12:00:00');
+          d.setDate(d.getDate() + 20);
+          const day = d.getDay();
+          const add = day === 1 ? 7 : ((8 - day) % 7 || 7);
+          d.setDate(d.getDate() + add);
+          const box = document.getElementById('civilResultBox');
+          box.style.display = 'block';
+          box.innerHTML = '<strong style="color:var(--jade);">ANSWER DUE: ' + escapeHtml(d.toDateString()) + ' @ 10:00 AM</strong><br /><button type="button" id="icsCivilBtn" class="btn btn-jade btn-sm" style="margin-top:8px;">EXPORT .ICS CALENDAR</button>';
+          document.getElementById('icsCivilBtn').onclick = () => downloadICS('Texas Civil Answer Deadline (TRCP 99b)', d, '10:00 AM Monday next after 20 days from service');
+        };
+
+        // Case Locker & PIA
+        document.getElementById('addCaseBtn').onclick = () => {
+          const cause = document.getElementById('lkCause').value.trim();
+          if (!cause) return showToast('ENTER CAUSE NUMBER');
+          state.cases.unshift({
+            cause_number: cause,
+            county: document.getElementById('lkCounty').value.trim() || getHubById(state.activeHubId).county,
+            next_date: document.getElementById('lkDate').value || 'Verify with Clerk'
+          });
+          document.getElementById('lkCause').value = '';
+          persist();
+          renderLocker();
+          showToast('CASE SAVED TO LOCKER');
+        };
+        document.getElementById('loadDemoCaseBtn').onclick = () => {
+          const hub = getHubById(state.activeHubId);
+          state.cases.unshift({ cause_number: '26-1661-CCL', county: hub.county, case_style: 'Demo Docket — ' + hub.city, next_date: '2027-01-18' });
+          persist();
+          renderLocker();
+          showToast('LOADED DEMO CASE');
+        };
+        document.getElementById('exportLockerBtn').onclick = () => {
+          downloadFile('UNREPRESENTED_CASE_LOCKER.json', JSON.stringify(state.cases, null, 2), 'application/json');
+        };
+        document.getElementById('importLockerBtn').onclick = () => {
+          try {
+            const parsed = JSON.parse(document.getElementById('lkImportText').value.trim());
+            if (Array.isArray(parsed)) state.cases = parsed.concat(state.cases);
+            else state.cases.unshift(parsed);
+            document.getElementById('lkImportText').value = '';
+            persist();
+            renderLocker();
+            showToast('IMPORTED CASE JSON');
+          } catch (e) {
+            showToast('INVALID JSON FORMAT');
+          }
+        };
+
+        document.getElementById('piaAgency').addEventListener('input', renderPiaLetter);
+        document.getElementById('piaIncidentDate').addEventListener('input', renderPiaLetter);
+        document.querySelectorAll('.pia-ev').forEach((cb) => cb.addEventListener('change', renderPiaLetter));
+        document.getElementById('copyPiaBtn').onclick = () => copyText(document.getElementById('piaOutput').value, 'PIA LETTER');
+        document.getElementById('printPiaBtn').onclick = () => window.print();
+
+        // Books filter
+        document.getElementById('bookFilterTabs').onclick = (e) => {
+          const btn = e.target.closest('.sub-tab');
+          if (!btn) return;
+          state.bookFilter = btn.dataset.bcat;
+          document.querySelectorAll('#bookFilterTabs .sub-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          renderBooks();
+        };
+
+        // Account & Billing
+        document.getElementById('billMonthlyBtn').onclick = () => {
+          state.billingAnnual = false;
+          document.getElementById('billMonthlyBtn').classList.add('active');
+          document.getElementById('billAnnualBtn').classList.remove('active');
+          document.getElementById('proPriceEl').innerHTML = '$14<span style="font-size:12px; color:var(--muted);">/mo</span>';
+          document.getElementById('elitePriceEl').innerHTML = '$39<span style="font-size:12px; color:var(--muted);">/mo</span>';
+        };
+        document.getElementById('billAnnualBtn').onclick = () => {
+          state.billingAnnual = true;
+          document.getElementById('billAnnualBtn').classList.add('active');
+          document.getElementById('billMonthlyBtn').classList.remove('active');
+          document.getElementById('proPriceEl').innerHTML = '$134<span style="font-size:12px; color:var(--muted);">/yr</span>';
+          document.getElementById('elitePriceEl').innerHTML = '$374<span style="font-size:12px; color:var(--muted);">/yr</span>';
+        };
+        document.getElementById('demoEmailBtn').onclick = () => {
+          const em = document.getElementById('demoEmailInput').value.trim();
+          if (!em) return showToast('ENTER EMAIL ADDRESS');
+          state.userName = em.split('@')[0];
+          persist();
+          renderAccount();
+          showToast('PROFILE SAVED');
+        };
+        document.getElementById('signOutBtn').onclick = () => {
+          state.userName = 'Guest';
+          state.tier = 'FREE';
+          persist();
+          renderAccount();
+          renderBooks();
+          renderCart();
+          showToast('SIGNED OUT TO GUEST');
+        };
+        document.getElementById('startBriefingBtn').onclick = startQuietBriefing;
+
+        // Close overlays
+        document.getElementById('closeCartBtn').onclick = closeOverlays;
+        document.getElementById('closeLegalBtn').onclick = closeOverlays;
+        document.getElementById('closeGumroadBtn').onclick = closeOverlays;
+        document.getElementById('closeSponsorBtn').onclick = closeOverlays;
+        document.getElementById('backdrop').onclick = closeOverlays;
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlays(); });
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+
+  <!-- ========================================================================
+       FIREBASE MODULAR SDK — REAL-TIME PUBLIC CHAT SYNC (WITH GRACEFUL FALLBACK)
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, updateDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    async function bootRealtimeFloor() {
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+      try {
+        const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore operations
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        if (!auth.currentUser) return;
+
+        window.__UNREP_FB_ACTIVE__ = true;
+        // RULE 1: Strict public data path
+        const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'unrepresented_public_chat');
+
+        // RULE 2: Simple collection query (sort/filter in JS memory)
+        onSnapshot(
+          chatCol,
+          (snapshot) => {
+            const msgs = [];
+            snapshot.forEach((d) => msgs.push({ id: d.id, ...d.data() }));
+            if (window.__UNREP_ON_REMOTE_CHAT__) {
+              window.__UNREP_ON_REMOTE_CHAT__(msgs, 'LIVE SYNC');
+            }
+          },
+          (err) => {
+            console.warn('Firestore chat sync fallback:', err.message);
+          }
+        );
+
+        window.__UNREP_FB_POST__ = async (msgObj) => {
+          if (!auth.currentUser) return false;
+          try {
+            const { id, ...cleanData } = msgObj;
+            await addDoc(chatCol, { ...cleanData, uid: auth.currentUser.uid });
+            return true;
+          } catch (e) {
+            return false;
+          }
+        };
+
+        window.__UNREP_FB_UPVOTE__ = async (docId, newCount) => {
+          if (!auth.currentUser) return;
+          try {
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'unrepresented_public_chat', docId);
+            await updateDoc(ref, { upvotes: newCount });
+          } catch (e) {}
+        };
+      } catch (err) {
+        console.warn('Firebase init skipped (Local Mode active):', err.message);
+      }
+    }
+
+    bootRealtimeFloor();
+  </script>
+</body>
+</html>
