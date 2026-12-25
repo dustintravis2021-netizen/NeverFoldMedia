@@ -1481,6 +1481,23 @@
         }
       }
 
+      function isCaseRecord(value) {
+        if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+        const fields = ['cause_number', 'county', 'case_style', 'court', 'next_date'];
+        if (!fields.every((key) => value[key] === undefined || typeof value[key] === 'string')) return false;
+        return ['cause_number', 'case_style', 'court'].some((key) =>
+          typeof value[key] === 'string' && value[key].trim().length > 0
+        );
+      }
+
+      function parseCaseImport(value) {
+        const records = Array.isArray(value) ? value : [value];
+        if (records.length === 0 || !records.every(isCaseRecord)) {
+          throw new Error('Expected case records with a cause number, case style, or court');
+        }
+        return records;
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -1658,7 +1675,7 @@
         userName: saved.userName || 'Guest',
         tier: saved.tier || 'FREE',
         tokens: Number(saved.tokens || 0),
-        cases: Array.isArray(saved.cases) ? saved.cases : [],
+        cases: Array.isArray(saved.cases) ? saved.cases.filter(isCaseRecord) : [],
         cart: Array.isArray(saved.cart) ? saved.cart : [],
         gumroadHandle: saved.gumroadHandle || 'neverfoldmedia',
         chatCallsign: saved.chatCallsign || ('TX-' + Math.floor(100 + Math.random() * 899)),
@@ -2253,15 +2270,18 @@
             const raw = decodeURIComponent(window.location.hash.replace('#unrepresented-import=', ''));
             if (raw && raw !== 'clipboard') {
               const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
-              state.cases.unshift(parsed);
+              const records = parseCaseImport(parsed);
+              state.cases = records.concat(state.cases);
               persist();
               renderLocker();
-              history.replaceState(null, '', window.location.pathname);
+              history.replaceState(null, '', window.location.pathname + window.location.search);
               switchSection('sec-locker');
               showToast('IMPORTED DOCKET FROM EXTENSION');
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          showToast('INVALID EXTENSION CASE DATA — LOCKER UNCHANGED');
+        }
 
         // Auto-detect geolocation once on first load if no saved coordinates
         if (!saved.activeHubId && !state.userCoords) {
@@ -2574,14 +2594,14 @@
         document.getElementById('importLockerBtn').onclick = () => {
           try {
             const parsed = JSON.parse(document.getElementById('lkImportText').value.trim());
-            if (Array.isArray(parsed)) state.cases = parsed.concat(state.cases);
-            else state.cases.unshift(parsed);
+            const records = parseCaseImport(parsed);
+            state.cases = records.concat(state.cases);
             document.getElementById('lkImportText').value = '';
             persist();
             renderLocker();
             showToast('IMPORTED CASE JSON');
           } catch (e) {
-            showToast('INVALID JSON FORMAT');
+            showToast('INVALID CASE JSON — USE A CAUSE NUMBER, CASE STYLE, OR COURT');
           }
         };
 

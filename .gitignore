@@ -1,0 +1,10 @@
+# Local configuration and credentials
+.vercel/
+.env
+.env.*
+!.env.example
+mise.local.toml
+
+# Dependencies and OS metadata
+node_modules/
+.DS_Store
