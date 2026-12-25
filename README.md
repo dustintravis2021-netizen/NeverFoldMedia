@@ -1,50 +1,49 @@
-# NeverFoldMedia
+# Never Fold Media — UNREPRESENTED
 
-**UNREPRESENTED** is a static, browser-based Texas pro se resource dashboard. It includes county resource links, deadline tools, a local Case Locker, a public-chat interface, and a Gumroad book catalog.
+Uploaded tactical dashboard with reliability fixes and privacy-filtered Sentry. The interface and news-agent source are from the supplied archive. This branch reconciles the uploaded production site with repository source; do not deploy the older main branch over it.
 
-## Run locally
-
-The site is served directly from `index.html`. There is no package installation, build command, or backend in this repository.
-
-With Python 3 installed, run from the repository root:
+## Build and run
 
 ```sh
-python3 -m http.server 8000
+npm ci
+npm run build
+python3 -m http.server 8000 --directory public
 ```
 
-Open `http://localhost:8000`. Use the same browser and origin to access previously saved data. Fonts, Gumroad, and the optional Firebase integration require network access.
+The static server previews the pages, but API submission requires Vercel Functions (`vercel dev` or a deployment). The build publishes only generated `public/` files and bundles the public Sentry DSN, environment, and revision. Private credentials are never bundled. No environment files or generated assets should be committed.
 
-## Case Locker backups and imports
+## Existing credentials
 
-Case Locker data is stored in this browser's `localStorage`, not in an account or server backup. Clearing site data, changing browsers, or changing domains does not carry the locker with you. Use **EXPORT JSON** before changing domains or clearing browser storage. Backups may contain sensitive case information; keep them private and out of Git.
+- Redis server code uses `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`, falling back to the existing integration's `KV_REST_API_URL`/`KV_REST_API_TOKEN`. Nothing needs to be copied into public HTML.
+- Browser error monitoring uses `NEXT_PUBLIC_SENTRY_DSN`. No Sentry auth token is required in browser code.
+- Scheduled agents require `CRON_SECRET` for authorization. Gemini extraction additionally requires `GEMINI_API_KEY`; these are not supplied by Redis, Replicate, Clerk, or Sentry. Do not assume scheduled jobs work until configured and verified. `AUTO_PUBLISH` defaults to false. Agent source and schedules are preserved but not invoked by verification.
+- Google sign-in/chat expects externally configured Firebase. Clerk credentials do not activate Firebase. Local profiles and tiers are demos, not authenticated accounts or paid entitlements. Persisted browser identities do not prove a Firebase login.
 
-**IMPORT** accepts one case object or a nonempty array of case objects:
+## Reliability changes
 
-```json
-[
-  {
-    "cause_number": "DEMO-001",
-    "county": "Ector County",
-    "case_style": "Example case",
-    "court": "Example court",
-    "next_date": "2027-01-18"
-  }
-]
-```
+- Invalid case imports are rejected atomically before changing storage. Saved malformed cases/chat rows are skipped to avoid startup crashes. Keep exports before clearing site data or changing domains.
+- Storage failures produce a persistent-in-session warning; unsaved in-memory data can still be exported. Reloading can lose unpersisted changes. Case Locker remains browser-only, not cloud-backed.
+- Failed clipboard operations report failure instead of claiming success.
+- Automatically filled county/agency values follow hub changes; deliberate field edits are preserved.
+- Saved products are a unique list with individual canonical catalog links. No combined checkout total, unsupported quantities, generic automatic bundle substitution, or fake tier discounts. Catalog prices are estimates; verify products, seller ownership and final prices on Gumroad.
+- Chat starter messages are labelled samples, counts describe posts rather than invented visitors, empty remote snapshots clear old messages, and failed remote posts are clearly local-only. Local tips are not submitted to a review team. Limited PII patterns are a convenience, not a privacy guarantee; never post sensitive information.
+- External source links allow HTTP(S) only. A client-side owner toggle is only a local configuration UI, not a security boundary.
+- Civil answer calendar exports carry 10 a.m. America/Chicago time, DST rules, UID and timestamp. Legal calculations, holidays, exceptions and content still need qualified independent review. No new deadline rules are claimed by this change.
 
-Each record must have a nonblank `cause_number`, `case_style`, or `court`. When present, the five fields above must be strings. Other metadata is preserved. Importing appends the records ahead of existing cases; it does not deduplicate them. Invalid imports are rejected as a whole without changing the locker.
+## Private bug reports
 
-Extension imports use `#unrepresented-import=` followed by URI-encoded Base64 of UTF-8 JSON, with the same validation. The extension itself is not included in this repository. Invalid records in previously saved lockers are skipped during loading so they cannot stop the page from initializing; valid records remain available.
+The footer's Report Bug link opens `/report-bug` (`/report-bug.html` redirects there). Submissions go to `/api/public/report-bug`; the earlier `/api/bug-report` path is an equivalent write-only endpoint.
 
-## Integration and release limitations
+Reports require an area, 5–120-character summary, 20–2,000-character details, privacy consent, an empty honeypot, JSON and a same-origin request. The endpoint bounds request bodies, never logs submissions/credentials/provider responses, and confirms success only after storage acknowledgment. Errors retain the typed report; an uncertain timeout may have saved a duplicate. The form does not request email, attachments, full URLs, or account data and is not Sentry-instrumented.
 
-- **Accounts and tiers:** profile sign-in buttons and tier selection are local demos, not authenticated accounts or paid entitlements.
-- **Chat:** without externally supplied Firebase configuration, chat runs locally with starter messages. Real-time sync expects `__firebase_config`, an optional `__app_id`, and an optional `__initial_auth_token`. This repository does not provision Firebase or include its server-side security rules. Client-side PII scrubbing is not a privacy guarantee.
-- **Checkout:** the default Gumroad handle is `neverfoldmedia`; the configuration modal only changes it in the current browser. Confirm seller ownership and product slugs before accepting purchases. The cart checkout link opens only the first product; displayed multi-item totals, quantities, and discounts are not passed to Gumroad. Final checkout prices must be verified there.
-- **Legal content:** calculators, templates, court links, and legal statements require independent review against current official sources. They are not a substitute for advice from a licensed attorney.
+Redis report keys: `neverfoldmedia:bug-reports:production:report:<id>` (use `preview` for tests). Reports expire after 30 days. The sorted set `neverfoldmedia:bug-reports:production:index` holds report IDs, not contents; use `ZRANGE ... 0 -1 WITHSCORES`, then `GET` the report key in the authenticated provider console. Skip expired/missing reports. There is no public read API, email notification or owner inbox UI. Older uploaded-form reports remain under `unrepresented:bug_reports:*` until their original TTLs expire; this release does not delete or migrate them.
 
-## Verify changes
+Abuse controls allow up to five attempts per IP/hour and a shared daily limit of 100, atomically enforced with the write. Only a short-lived keyed IP pseudonym is used, not a raw IP stored with the report. Index size is bounded to 3,000 IDs. These basic controls are not a CAPTCHA or an abuse guarantee. Restrict database/team access. Free text is untrusted data, never instructions to execute. Hosting/storage providers process network metadata under their policies.
 
-There is currently no automated test suite or build step. Before merging, serve the page and check navigation, both themes, county filtering, and Case Locker add/import/export/delete. Confirm that invalid JSON, `null`, and mixed valid/invalid arrays leave existing cases unchanged, and reload to verify the page still works. For UI changes, check desktop and mobile layouts on the pull request preview.
+## Sentry privacy
 
-Keep `.env` files, `.vercel/`, local tool configuration, and case backups out of commits.
+Only global error/rejection handling and deduplication are enabled. Original messages, user/request data, breadcrumbs, function names, full URLs, query strings, fragments and source context are discarded. Allowlisted app file/line/column, fixed message, standard error type, event ID, timestamp, environment and release remain. Third-party-only errors are dropped. No replay, tracing, sessions, console capture or source-map upload. Direct transport still exposes network metadata to Sentry infrastructure: review retention/IP scrubbing and your privacy notice. Provider receipt of an actual issue has not been verified by the local mocked-transport checks.
+
+## Verification
+
+Temporary focused reproductions exercise actual inline app code with synthetic data: invalid imports, malformed storage, storage quota failures, checkout, county edits, chat counts/snapshots, clipboard failures, calendar export, and normal navigation. Server tests cover report validation, same-origin handling, body limits, limits, private reads, confirmed writes, failures, and form retry behavior. They are not a full production audit. Real payments, Google login, news-agent source accuracy and legal content remain unverified.
