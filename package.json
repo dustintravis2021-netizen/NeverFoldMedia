@@ -1,0 +1,14 @@
+{
+  "name": "neverfold-unrepresented-command-center",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Never Fold Media // UNREPRESENTED — Autonomous OAOA Weekly Felony Publisher, High-Profile Case Operations Desk, and Tactical Field Terminal.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@upstash/redis": "^1.34.0"
+  }
+}

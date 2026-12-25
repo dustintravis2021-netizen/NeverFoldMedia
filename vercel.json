@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "crons": [
+    {
+      "path": "/api/agents/oaoa-weekly-publisher",
+      "schedule": "30 18 * * 5"
+    },
+    {
+      "path": "/api/agents/oaoa-weekly-publisher",
+      "schedule": "30 0 * * 6"
+    },
+    {
+      "path": "/api/agents/oaoa-weekly-publisher",
+      "schedule": "0 14 * * 1"
+    },
+    {
+      "path": "/api/agents/high-profile-watcher",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/agents/public-accountability-watcher",
+      "schedule": "0 15 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/public/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=300, stale-while-revalidate=3600"
+        }
+      ]
+    }
+  ]
+}
