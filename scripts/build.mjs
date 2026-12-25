@@ -33,6 +33,15 @@ await build({
     __DEPLOYMENT_RELEASE__: JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA || 'local'),
   },
 });
+await build({
+  absWorkingDir: root,
+  entryPoints: ['src/bug-report.js'],
+  outfile: fileURLToPath(new URL('assets/bug-report.js', output)),
+  bundle: true,
+  minify: true,
+  target: ['es2020'],
+});
+await writeFile(new URL('report-bug.html', output), await readFile(new URL('../report-bug.html', import.meta.url)));
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 await writeFile(new URL('index.html', output), html.replace('</head>', '  <script src="/assets/monitoring.js"></script>\n</head>'));
 console.log(`Static site built; Sentry ${dsn ? 'configured' : 'disabled (no public DSN)'}.`);
