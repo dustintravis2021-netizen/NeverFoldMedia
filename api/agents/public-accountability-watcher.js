@@ -122,7 +122,7 @@ async function gatherPublicSources() {
 }
 
 async function extractAccountabilityItems(items) {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || process.env.GEMINI);
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY is not configured');
   }

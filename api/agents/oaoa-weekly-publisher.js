@@ -280,7 +280,7 @@ function getDispositionCategory(rawStatus, rawNote) {
 }
 
 async function extractWithGemini(sourceBundle) {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || process.env.GEMINI);
   if (!apiKey) throw new Error('GEMINI_API_KEY is not configured');
   const model = process.env.GEMINI_MODEL || 'gemini-3.6-flash';
   const ai = new GoogleGenAI({ apiKey });
