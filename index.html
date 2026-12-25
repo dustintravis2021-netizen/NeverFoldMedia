@@ -753,7 +753,6 @@
   </style>
   <link rel="canonical" href="https://neverfoldmedia.vercel.app/" />
   <meta property="og:url" content="https://neverfoldmedia.vercel.app/" />
-  <script src="https://gumroad.com/js/gumroad.js"></script>
 </head>
 <body>
 
@@ -779,7 +778,7 @@
       <div style="display:flex; align-items:center; gap:8px;">
         <button type="button" id="callsignPillBtn" class="btn btn-sm" title="Account &amp; Callsign">👤 <span id="headerCallsignText">GUEST</span></button>
         <button type="button" id="themeToggleBtn" class="btn btn-sm" title="Switch Light / Dark Theme">LIGHT</button>
-        <button type="button" id="openCartBtn" class="btn btn-brass btn-sm">PACK (<span id="cartCount">0</span>)</button>
+        <button type="button" id="openCartBtn" class="btn btn-brass btn-sm">SAVED (<span id="cartCount">0</span>)</button>
       </div>
     </div>
 
@@ -809,7 +808,7 @@
               <span class="badge badge-brass" id="hubGroupBadge">PERMIAN BASIN HUB</span>
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="badge badge-jade" id="hubDistanceBadge">DEFAULT HQ</span>
-                <button type="button" id="jumpToChatBtn" class="btn btn-jade btn-sm" style="min-height:28px; padding:4px 9px; font-size:11px;">[JUMP TO LIVE FLOOR]</button>
+                <button type="button" id="jumpToChatBtn" class="btn btn-jade btn-sm" style="min-height:28px; padding:4px 9px; font-size:11px;">[JUMP TO CHAT]</button>
               </div>
             </div>
 
@@ -884,13 +883,13 @@
         </div>
 
         <!-- RIGHT 5 COLUMNS: PUBLIC REAL-TIME LIVE CHAT ("LIVE TEXAS DOCKET FLOOR") -->
-        <aside id="liveChatCard" class="card card-brass chat-card" aria-label="Live Texas Docket Floor Public Chat">
+        <aside id="liveChatCard" class="card card-brass chat-card" aria-label="Texas Docket Chat">
           <div class="chat-head">
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="live-dot" id="chatLiveDot"></span>
+              <span class="live-dot" id="chatLiveDot" hidden></span>
               <div>
-                <div class="font-display" style="font-size:20px; line-height:1;">LIVE TEXAS DOCKET FLOOR</div>
-                <div class="font-mono" style="font-size:9.5px; color:var(--jade);" id="chatSyncStatus">INITIALIZING SYNC... • <span id="chatFloorCount">14</span> ON FLOOR</div>
+                <div class="font-display" style="font-size:20px; line-height:1;">TEXAS DOCKET CHAT</div>
+                <div class="font-mono" style="font-size:9.5px; color:var(--jade);" id="chatSyncStatus">CHECKING CHAT MODE...</div>
               </div>
             </div>
             <div style="display:flex; gap:5px;">
@@ -908,7 +907,7 @@
           </div>
 
           <div class="chat-compliance">
-            PUBLIC FLOOR — PII AUTO-SCRUBBED (SSN/PHONE/DOB). DO NOT POST CASE CONFESSIONS OR SEALED ART. 39.14 DISCOVERY. LEGAL INFO ONLY (&sect; 81.101(c)).
+            LOCAL ONLY unless live sync is connected. Sample posts are labelled. PII filtering is imperfect: never post personal, confidential, or sealed case information. Live posts are public. Legal information only.
           </div>
 
           <div id="chatStream" class="chat-stream" role="log" aria-live="polite">
@@ -1279,6 +1278,7 @@
           <button type="button" id="openGumroadCfgBtn" class="btn btn-sm" style="margin-left:4px;">[GUMROAD CONFIG]</button>
         </div>
       </div>
+      <p style="color:var(--muted);">Catalog prices are reference estimates. Each product is purchased separately on Gumroad; verify the seller, final price, and any discounts there. Demo tiers do not affect purchases.</p>
       <div class="grid-3" id="booksGrid"></div>
     </section>
 
@@ -1288,8 +1288,8 @@
     <section id="sec-account" class="main-section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
-          <span class="badge badge-brass">TRANSPARENT PLANS // ZERO POPUPS</span>
-          <h2 class="font-display" style="font-size:32px; margin:6px 0 0;">ACCESS TIERS &amp; CLIENT ACCOUNT</h2>
+          <span class="badge badge-brass">LOCAL DEMO // NO BILLING</span>
+          <h2 class="font-display" style="font-size:32px; margin:6px 0 0;">DEMO TIERS &amp; LOCAL PROFILE</h2>
         </div>
         <div class="sub-tabs" style="margin:0;">
           <button type="button" id="billMonthlyBtn" class="sub-tab active">MONTHLY</button>
@@ -1297,29 +1297,30 @@
         </div>
       </div>
 
+      <p style="color:var(--muted);">No payment is taken and no authentication is performed here. Plan prices and features below are previews only, not active subscriptions. Selecting a demo tier does not unlock services or change Gumroad prices.</p>
       <div class="grid-3" style="margin-bottom:20px;">
         <div class="card">
           <span class="badge badge-jade">TIER 0</span>
           <h3 class="font-display" style="font-size:24px; margin:8px 0 4px;">PRO SE CITIZEN</h3>
           <div class="font-mono" style="font-size:26px; font-weight:700; margin-bottom:10px;">$0<span style="font-size:12px; color:var(--muted);">/mo</span></div>
           <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">All 29 Texas hubs, deadline calculators, PIA preservation generator, and local Case Locker.</p>
-          <button type="button" class="btn btn-sm" style="width:100%;" data-set-tier="FREE">SET FREE TIER</button>
+          <button type="button" class="btn btn-sm" style="width:100%;" data-set-tier="FREE">DEMO FREE</button>
         </div>
 
         <div class="card card-brass">
           <span class="badge badge-brass">TIER 1 // POPULAR</span>
           <h3 class="font-display" style="font-size:24px; margin:8px 0 4px;">DOCKET WATCH PRO</h3>
           <div class="font-mono" style="font-size:26px; font-weight:700; color:var(--brass); margin-bottom:10px;" id="proPriceEl">$14<span style="font-size:12px; color:var(--muted);">/mo</span></div>
-          <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">Ad-free experience, weekly Texas legislative &amp; TCJS jail-rule alerts, and priority Case Locker sync.</p>
-          <button type="button" class="btn btn-brass btn-sm" style="width:100%;" data-set-tier="PRO">ACTIVATE PRO</button>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">Proposed features (not active): ad-free browsing, weekly alerts, and Case Locker sync.</p>
+          <button type="button" class="btn btn-brass btn-sm" style="width:100%;" data-set-tier="PRO">DEMO PRO</button>
         </div>
 
         <div class="card" style="border-color:var(--jade);">
           <span class="badge badge-jade">TIER 2 // FULL ARSENAL</span>
           <h3 class="font-display" style="font-size:24px; margin:8px 0 4px;">WAR ROOM ELITE</h3>
           <div class="font-mono" style="font-size:26px; font-weight:700; color:var(--jade); margin-bottom:10px;" id="elitePriceEl">$39<span style="font-size:12px; color:var(--muted);">/mo</span></div>
-          <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">Everything in Pro + 25% off all 15 Books &amp; Motion Vaults + 5 monthly Discovery Audit credits.</p>
-          <button type="button" class="btn btn-jade btn-sm" style="width:100%;" data-set-tier="ELITE">ACTIVATE ELITE</button>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">Proposed features (not active): Pro features and Discovery Audit credits. No purchase discount is applied.</p>
+          <button type="button" class="btn btn-jade btn-sm" style="width:100%;" data-set-tier="ELITE">DEMO ELITE</button>
         </div>
       </div>
 
@@ -1330,19 +1331,19 @@
             <span class="badge badge-brass">CLIENT PROFILE (LOCAL DEMO)</span>
             <span class="badge badge-jade" id="accountStatusBadge">GUEST • FREE</span>
           </div>
-          <h3 class="font-display" style="font-size:24px; margin:8px 0 10px;">SIGN IN OR TEST TIERS</h3>
+          <h3 class="font-display" style="font-size:24px; margin:8px 0 10px;">TRY A LOCAL DEMO PROFILE</h3>
 
           <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:10px;">
-            <button type="button" class="btn btn-sm" data-demo-login="Google User">Google</button>
-            <button type="button" class="btn btn-sm" data-demo-login="+1 (432) SMS">Phone SMS</button>
-            <button type="button" class="btn btn-sm" data-demo-login="Email Client">Email</button>
+            <button type="button" class="btn btn-sm" data-demo-login="Google User">Demo Google</button>
+            <button type="button" class="btn btn-sm" data-demo-login="+1 (432) SMS">Demo SMS</button>
+            <button type="button" class="btn btn-sm" data-demo-login="Email Client">Demo Email</button>
           </div>
 
           <div style="display:flex; gap:8px;">
-            <input type="email" id="demoEmailInput" placeholder="Enter email for local profile..." />
+            <input type="email" id="demoEmailInput" placeholder="Demo email (not verified)..." />
             <button type="button" id="demoEmailBtn" class="btn btn-brass btn-sm">SAVE</button>
           </div>
-          <button type="button" id="signOutBtn" class="btn btn-crimson btn-sm" style="margin-top:10px;">SIGN OUT TO GUEST</button>
+          <button type="button" id="signOutBtn" class="btn btn-crimson btn-sm" style="margin-top:10px;">RESET DEMO PROFILE</button>
         </div>
 
         <!-- Strictly Opt-In 15s Sponsor Briefing Unlock -->
@@ -1351,9 +1352,9 @@
             <span class="badge badge-muted">OPT-IN SPONSOR BRIEFING</span>
             <span class="badge badge-brass" id="tokenCountBadge">TOKENS: 0</span>
           </div>
-          <h3 class="font-display" style="font-size:24px; margin:8px 0 6px;">EARN TOOL TOKENS (NO POPUPS)</h3>
+          <h3 class="font-display" style="font-size:24px; margin:8px 0 6px;">TRY DEMO TOOL TOKENS</h3>
           <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
-            Optional 15-second quiet local sponsor briefing. Pauses automatically if you switch tabs. Awards <strong>+1 Tool Token</strong> upon completion.
+            Optional 15-second quiet local sponsor briefing. Pauses automatically if you switch tabs. Awards <strong>+1 demo token</strong>; tokens have no purchase value and unlock no services.
           </p>
           <div id="briefingBox" style="display:none; padding:12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--brass); margin-bottom:10px;">
             <div class="font-mono" style="font-size:11px; color:var(--brass);" id="briefingTimerText">BRIEFING IN PROGRESS: 0:15</div>
@@ -1387,11 +1388,11 @@
   <!-- Backdrop, Cart Drawer & Legal Modal -->
   <div id="backdrop" class="backdrop"></div>
 
-  <aside id="cartDrawer" class="drawer" aria-label="Litigation Pack Cart">
+  <aside id="cartDrawer" class="drawer" aria-label="Saved product list">
     <div class="panel-head">
       <div>
-        <div class="font-mono" style="font-size:10px; color:var(--brass);">2+ ITEMS: 10% OFF // 3+: 15% // ELITE: 25%</div>
-        <div class="font-display" style="font-size:22px;">LITIGATION PACK</div>
+        <div class="font-mono" style="font-size:10px; color:var(--brass);">SAVED PRODUCTS // PURCHASE SEPARATELY</div>
+        <div class="font-display" style="font-size:22px;">SAVED PRODUCT LIST</div>
       </div>
       <button type="button" class="btn btn-sm" id="closeCartBtn">CLOSE</button>
     </div>
@@ -1411,17 +1412,17 @@
     </div>
   </div>
 
-  <!-- Owner Gumroad Config Modal -->
-  <div id="gumroadModal" class="modal" role="dialog" aria-modal="true" aria-label="Owner Gumroad Config">
+  <!-- Local Gumroad Link Settings Modal -->
+  <div id="gumroadModal" class="modal" role="dialog" aria-modal="true" aria-label="Local Gumroad Link Settings">
     <div class="panel-head">
-      <div class="font-display" style="font-size:22px;">OWNER GUMROAD CONFIG</div>
+      <div class="font-display" style="font-size:22px;">LOCAL GUMROAD LINK SETTINGS</div>
       <button type="button" class="btn btn-sm" id="closeGumroadBtn">CLOSE</button>
     </div>
     <div class="panel-body">
       <label class="field-label" for="gumroadHandleInput">YOUR LIVE GUMROAD SUBDOMAIN / USERNAME</label>
       <input type="text" id="gumroadHandleInput" placeholder="e.g. neverfoldmedia" />
       <p style="font-size:12.5px; color:var(--muted); margin:0;">
-        All 15 SKU checkout buttons and Cart links will route to <code>https://&lt;username&gt;.gumroad.com/l/&lt;slug&gt;</code>.
+        This only changes links in your browser, not the site for other visitors. Confirm the seller before purchasing. Product links will route to <code>https://&lt;username&gt;.gumroad.com/l/&lt;slug&gt;</code>.
       </p>
       <button type="button" id="saveGumroadBtn" class="btn btn-brass btn-sm">SAVE &amp; APPLY LINKS</button>
     </div>
@@ -1676,8 +1677,8 @@
         tier: saved.tier || 'FREE',
         tokens: Number(saved.tokens || 0),
         cases: Array.isArray(saved.cases) ? saved.cases.filter(isCaseRecord) : [],
-        cart: Array.isArray(saved.cart) ? saved.cart : [],
-        gumroadHandle: saved.gumroadHandle || 'neverfoldmedia',
+        cart: Array.isArray(saved.cart) ? CATALOG.filter((item) => saved.cart.some((entry) => entry && entry.sku === item.sku)) : [],
+        gumroadHandle: isGumroadHandle(saved.gumroadHandle) ? saved.gumroadHandle : 'neverfoldmedia',
         chatCallsign: saved.chatCallsign || ('TX-' + Math.floor(100 + Math.random() * 899)),
         chatChannelFilter: 'ALL TEXAS',
         chatMuted: Boolean(saved.chatMuted),
@@ -1907,12 +1908,18 @@
         )).join('');
       }
 
+      function isGumroadHandle(value) {
+        return typeof value === 'string' && /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/.test(value);
+      }
+
+      function gumroadProductUrl(slug) {
+        return 'https://' + state.gumroadHandle + '.gumroad.com/l/' + encodeURIComponent(slug);
+      }
+
       function renderBooks() {
         const list = CATALOG.filter((b) => state.bookFilter === 'ALL' || b.cat === state.bookFilter);
-        const isElite = state.tier === 'ELITE';
         document.getElementById('booksGrid').innerHTML = list.map((b) => {
-          const finalPrice = isElite ? Math.round(b.price * 0.75) : b.price;
-          const url = 'https://' + state.gumroadHandle + '.gumroad.com/l/' + b.slug;
+          const url = gumroadProductUrl(b.slug);
           const mailBtn = b.mailroomToggle
             ? '<button type="button" id="toggleTx07Btn" class="btn btn-sm" style="width:100%; margin-bottom:8px; border-color:var(--jade);">' + (state.tx07Mailroom ? 'BP-03.91 MAILROOM-SAFE COVER: ON' : 'SWITCH TO BP-03.91 COVER') + '</button>'
             : '';
@@ -1921,16 +1928,16 @@
               '<div>' +
                 '<div style="display:flex; justify-content:space-between; align-items:center;">' +
                   '<span class="badge badge-brass">' + escapeHtml(b.sku) + ' // ' + escapeHtml(b.cat) + '</span>' +
-                  '<strong class="font-mono" style="font-size:15px; color:var(--jade);">$' + finalPrice + '</strong>' +
+                  '<strong class="font-mono" style="font-size:15px; color:var(--jade);">$' + b.price + '</strong>' +
                 '</div>' +
                 '<h3 class="font-display" style="font-size:22px; margin:8px 0 4px;">' + escapeHtml(b.title) + '</h3>' +
                 '<p style="font-size:13px; color:var(--muted); margin:0;">' + escapeHtml(b.desc) + '</p>' +
               '</div>' +
               '<div>' +
                 mailBtn +
-                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-                  '<button type="button" class="btn btn-sm" data-add-sku="' + escapeHtml(b.sku) + '">+ PACK</button>' +
-                  '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-sm" data-gumroad-single-product="true">BUY &#8599;</a>' +
+                '<div style="display:grid; grid-template-columns:1fr; gap:8px;">' +
+                  '<button type="button" class="btn btn-sm" data-add-sku="' + escapeHtml(b.sku) + '">+ SAVE</button>' +
+                  '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-sm">VIEW ON GUMROAD &#8599;</a>' +
                 '</div>' +
               '</div>' +
             '</article>'
@@ -1939,39 +1946,29 @@
       }
 
       function renderCart() {
-        const qty = state.cart.reduce((s, i) => s + i.qty, 0);
-        document.getElementById('cartCount').textContent = String(qty);
+        document.getElementById('cartCount').textContent = String(state.cart.length);
         const body = document.getElementById('cartBody');
         const foot = document.getElementById('cartFoot');
         if (state.cart.length === 0) {
-          body.innerHTML = '<div style="color:var(--muted); font-size:13.5px;">Your pack is empty. Add 2 items for 10% off, 3+ for 15% off, or activate Elite for 25% off.</div>';
+          body.innerHTML = '<p>Your saved list is empty. Save products from Books &amp; Vaults to review them here.</p>';
           foot.innerHTML = '';
           return;
         }
-        const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-        const disc = state.tier === 'ELITE' ? 0.25 : qty >= 3 ? 0.15 : qty === 2 ? 0.10 : 0;
         body.innerHTML = state.cart.map((c, idx) => (
-          '<div style="padding:10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
-            '<div><div class="font-mono" style="font-size:10px; color:var(--brass);">' + escapeHtml(c.sku) + ' &times; ' + c.qty + '</div><div style="font-weight:600; font-size:13px;">' + escapeHtml(c.title) + '</div></div>' +
-            '<div style="display:flex; gap:6px; align-items:center;">' +
-              '<button type="button" class="btn btn-sm" data-qty-dec="' + idx + '">-</button>' +
-              '<button type="button" class="btn btn-sm" data-qty-inc="' + idx + '">+</button>' +
-              '<button type="button" class="btn btn-crimson btn-sm" data-rem-cart="' + idx + '">&times;</button>' +
+          '<div style="padding:10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border);">' +
+            '<div class="font-mono" style="font-size:10px; color:var(--brass);">' + escapeHtml(c.sku) + '</div>' +
+            '<div style="font-weight:600; font-size:13px; margin-bottom:8px;">' + escapeHtml(c.title) + '</div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+              '<a href="' + escapeHtml(gumroadProductUrl(c.slug)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-sm">VIEW ' + escapeHtml(c.sku) + ' ON GUMROAD &#8599;</a>' +
+              '<button type="button" class="btn btn-crimson btn-sm" data-rem-cart="' + idx + '" aria-label="Remove ' + escapeHtml(c.sku) + ' from saved list">REMOVE</button>' +
             '</div>' +
           '</div>'
         )).join('');
-
-        foot.innerHTML =
-          '<div style="width:100%; font-family:var(--font-mono); font-size:12px;">' +
-            '<div style="display:flex; justify-content:space-between;"><span>SUBTOTAL:</span><span>$' + sub.toFixed(2) + '</span></div>' +
-            '<div style="display:flex; justify-content:space-between; color:var(--jade);"><span>DISCOUNT (' + Math.round(disc * 100) + '%):</span><span>-$' + (sub * disc).toFixed(2) + '</span></div>' +
-            '<div style="display:flex; justify-content:space-between; font-size:15px; font-weight:700; margin-top:4px;"><span>TOTAL:</span><span>$' + (sub * (1 - disc)).toFixed(2) + '</span></div>' +
-          '</div>' +
-          '<a href="https://' + state.gumroadHandle + '.gumroad.com/l/' + escapeHtml(state.cart[0].slug) + '" target="_blank" rel="noopener noreferrer" class="btn btn-brass" style="width:100%;" data-gumroad-single-product="true">CHECKOUT ON GUMROAD &#8599;</a>';
+        foot.innerHTML = '<p style="font-size:12px; margin:0;">Purchase each product separately on Gumroad. This is a saved list, not a combined checkout. Quantities and demo-tier discounts are not sent; confirm final prices on Gumroad.</p>';
       }
 
       function renderAccount() {
-        document.getElementById('accountStatusBadge').textContent = state.userName.toUpperCase() + ' • ' + state.tier;
+        document.getElementById('accountStatusBadge').textContent = state.userName.toUpperCase() + ' • DEMO ' + state.tier;
         document.getElementById('tokenCountBadge').textContent = 'TOKENS: ' + state.tokens;
         const hc = document.getElementById('headerCallsignText');
         if (hc) hc.textContent = (state.chatCallsign || state.userName || 'GUEST').toUpperCase().slice(0, 14);
@@ -2064,6 +2061,10 @@
       }
 
       function renderChatStream() {
+        const dot = document.getElementById('chatLiveDot');
+        if (dot) dot.hidden = !window.__UNREP_FB_ACTIVE__;
+        const statusEl = document.getElementById('chatSyncStatus');
+        if (statusEl) statusEl.textContent = (window.__UNREP_FB_ACTIVE__ ? 'LIVE SYNC' : 'LOCAL ONLY (THIS BROWSER)') + ' • ' + liveChatMessages.length + ' POSTS';
         const stream = document.getElementById('chatStream');
         if (!stream) return;
         const filtered = liveChatMessages
@@ -2086,7 +2087,7 @@
                   '<span class="badge badge-muted" style="padding:1px 6px; font-size:9px;">' + escapeHtml(m.county || 'TEXAS') + '</span>' +
                   '<span class="badge badge-jade" style="padding:1px 6px; font-size:9px;">' + escapeHtml(m.channel || 'ALL TEXAS') + '</span>' +
                 '</div>' +
-                '<span style="color:var(--muted);">' + escapeHtml(formatRelTime(m.createdAt)) + '</span>' +
+                '<span style="color:var(--muted);">' + (String(m.id).startsWith('seed-') ? '<span data-sample-message>SAMPLE POST</span>' : escapeHtml(formatRelTime(m.createdAt))) + '</span>' +
               '</div>' +
               '<div class="chat-msg-body">' + escapeHtml(m.text) + '</div>' +
               '<div class="chat-msg-actions">' +
@@ -2099,16 +2100,18 @@
         stream.scrollTop = stream.scrollHeight;
       }
 
-      window.__UNREP_ON_REMOTE_CHAT__ = function (msgs, modeLabel) {
-        const statusEl = document.getElementById('chatSyncStatus');
-        if (statusEl) {
-          const count = Math.max(12, msgs.length + 10);
-          statusEl.innerHTML = escapeHtml(modeLabel) + ' • <span id="chatFloorCount">' + count + '</span> ON FLOOR';
-        }
-        if (Array.isArray(msgs) && msgs.length > 0) {
-          liveChatMessages = msgs;
-          renderChatStream();
-        }
+      window.__UNREP_ON_REMOTE_CHAT__ = function (msgs) {
+        if (!Array.isArray(msgs)) return;
+        window.__UNREP_FB_ACTIVE__ = true;
+        liveChatMessages = msgs;
+        renderChatStream();
+      };
+
+      window.__UNREP_ON_CHAT_FALLBACK__ = function () {
+        window.__UNREP_FB_ACTIVE__ = false;
+        liveChatMessages = safeGetLS('unrep_local_chat_v1', STARTER_MESSAGES);
+        if (!Array.isArray(liveChatMessages)) liveChatMessages = STARTER_MESSAGES.slice();
+        renderChatStream();
       };
 
       async function handleChatPost() {
@@ -2146,7 +2149,7 @@
 
         if (scrubbed) showToast('PII AUTO-SCRUBBED BEFORE POSTING');
 
-        if (window.__UNREP_FB_POST__) {
+        if (window.__UNREP_FB_ACTIVE__ && window.__UNREP_FB_POST__) {
           const ok = await window.__UNREP_FB_POST__(newMsg);
           if (ok) {
             persist();
@@ -2154,11 +2157,13 @@
             return;
           }
         }
+        if (window.__UNREP_FB_ACTIVE__) window.__UNREP_ON_CHAT_FALLBACK__();
         liveChatMessages.push(newMsg);
         safeSetLS('unrep_local_chat_v1', liveChatMessages.slice(-80));
         persist();
         renderAccount();
         renderChatStream();
+        showToast('SAVED LOCALLY — NOT POSTED PUBLICLY');
       }
 
       /* ----------------------------------------------------------------------
@@ -2258,10 +2263,6 @@
         if (csInput) csInput.value = state.chatCallsign;
         const muteBtn = document.getElementById('chatMuteBtn');
         if (muteBtn) muteBtn.textContent = state.chatMuted ? '🔕' : '🔔';
-        const syncEl = document.getElementById('chatSyncStatus');
-        if (syncEl && !window.__UNREP_FB_ACTIVE__) {
-          syncEl.innerHTML = 'LOCAL MODE • <span id="chatFloorCount">' + (liveChatMessages.length + 10) + '</span> ON FLOOR';
-        }
         renderChatStream();
 
         // Extension hash auto-import
@@ -2308,32 +2309,15 @@
             const item = CATALOG.find((x) => x.sku === addSku.dataset.addSku);
             if (item) {
               const ex = state.cart.find((c) => c.sku === item.sku);
-              if (ex) ex.qty += 1;
-              else state.cart.push({ sku: item.sku, title: item.title, price: item.price, slug: item.slug, qty: 1 });
+              if (ex) return showToast(item.sku + ' ALREADY SAVED');
+              state.cart.push(item);
               persist();
               renderCart();
-              showToast('ADDED ' + item.sku + ' TO PACK');
+              showToast('ADDED ' + item.sku + ' TO SAVED LIST');
             }
             return;
           }
 
-          const qInc = e.target.closest('[data-qty-inc]');
-          if (qInc) {
-            const i = Number(qInc.dataset.qtyInc);
-            if (state.cart[i]) { state.cart[i].qty += 1; persist(); renderCart(); }
-            return;
-          }
-          const qDec = e.target.closest('[data-qty-dec]');
-          if (qDec) {
-            const i = Number(qDec.dataset.qtyDec);
-            if (state.cart[i]) {
-              state.cart[i].qty -= 1;
-              if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
-              persist();
-              renderCart();
-            }
-            return;
-          }
           const remCart = e.target.closest('[data-rem-cart]');
           if (remCart) {
             state.cart.splice(Number(remCart.dataset.remCart), 1);
@@ -2358,7 +2342,7 @@
             renderAccount();
             renderBooks();
             renderCart();
-            showToast('TIER SET: ' + state.tier);
+            showToast('DEMO TIER: ' + state.tier);
             return;
           }
 
@@ -2367,7 +2351,7 @@
             state.userName = demoLogin.dataset.demoLogin;
             persist();
             renderAccount();
-            showToast('SIGNED IN AS ' + state.userName.toUpperCase());
+            showToast('DEMO PROFILE: ' + state.userName.toUpperCase());
             return;
           }
 
@@ -2441,20 +2425,20 @@
         document.getElementById('openSponsorFooterBtn').onclick = () => openOverlay('sponsorModal');
         document.getElementById('copySponsorEmailModalBtn').onclick = () => copyText('sponsors@neverfoldmedia.com', 'SPONSOR EMAIL');
 
-        // Owner Gumroad Config modal
+        // Local Gumroad Link Settings modal
         document.getElementById('openGumroadCfgBtn').onclick = () => {
           document.getElementById('gumroadHandleInput').value = state.gumroadHandle;
           openOverlay('gumroadModal');
         };
         document.getElementById('saveGumroadBtn').onclick = () => {
-          const val = document.getElementById('gumroadHandleInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-          if (!val) return showToast('ENTER VALID GUMROAD USERNAME');
+          const val = document.getElementById('gumroadHandleInput').value.trim();
+          if (!isGumroadHandle(val)) return showToast('ENTER VALID GUMROAD SUBDOMAIN (LETTERS, NUMBERS, HYPHENS)');
           state.gumroadHandle = val;
           persist();
           renderBooks();
           renderCart();
           closeOverlays();
-          showToast('GUMROAD HANDLE UPDATED: ' + val);
+          showToast('LOCAL GUMROAD LINKS UPDATED: ' + val);
         };
 
         // Live Chat controls
@@ -2641,7 +2625,7 @@
           state.userName = em.split('@')[0];
           persist();
           renderAccount();
-          showToast('PROFILE SAVED');
+          showToast('LOCAL DEMO PROFILE SAVED — NOT AUTHENTICATED');
         };
         document.getElementById('signOutBtn').onclick = () => {
           state.userName = 'Guest';
@@ -2650,7 +2634,7 @@
           renderAccount();
           renderBooks();
           renderCart();
-          showToast('SIGNED OUT TO GUEST');
+          showToast('DEMO PROFILE RESET');
         };
         document.getElementById('startBriefingBtn').onclick = startQuietBriefing;
 
@@ -2692,7 +2676,6 @@
         }
         if (!auth.currentUser) return;
 
-        window.__UNREP_FB_ACTIVE__ = true;
         // RULE 1: Strict public data path
         const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'unrepresented_public_chat');
 
@@ -2707,6 +2690,7 @@
             }
           },
           (err) => {
+            if (window.__UNREP_ON_CHAT_FALLBACK__) window.__UNREP_ON_CHAT_FALLBACK__();
             console.warn('Firestore chat sync fallback:', err.message);
           }
         );
