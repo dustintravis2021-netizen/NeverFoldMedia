@@ -1,14 +1,13 @@
 {
-  "name": "neverfold-unrepresented-command-center",
-  "version": "2.0.0",
+  "name": "neverfold-unrepresented",
+  "version": "2.6.0",
   "private": true,
+  "description": "Never Fold Media / UNREPRESENTED — Texas pro se tactical toolbox, public-record ledger, civil distress pipeline, and Docket-Diff Watcher suite.",
   "type": "module",
-  "description": "Never Fold Media // UNREPRESENTED — Autonomous OAOA Weekly Felony Publisher, High-Profile Case Operations Desk, and Tactical Field Terminal.",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=18.0.0"
   },
-  "dependencies": {
-    "@google/genai": "^1.0.0",
-    "@upstash/redis": "^1.34.0"
+  "scripts": {
+    "check": "node --check api/_lib/redis.js && node --check api/_lib/auth.js && node --check api/_lib/classifier.js && node --check api/agents/oaoa-weekly-publisher.js && node --check api/agents/docket-diff-watcher.js && node --check api/agents/civil-distress-watcher.js && node --check api/public/docket-watch.js && node --check api/public/felony-wire.js && node --check api/public/takedown-request.js && node --check api/public/bug-report.js"
   }
 }

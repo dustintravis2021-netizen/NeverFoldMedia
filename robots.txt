@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/agents/
+
+Sitemap: https://neverfold.digital/sitemap.xml
