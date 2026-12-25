@@ -7,4 +7,5 @@ mise.local.toml
 
 # Dependencies and OS metadata
 node_modules/
+public/
 .DS_Store

@@ -4,7 +4,15 @@
 
 ## Run locally
 
-The site is served directly from `index.html`. There is no package installation, build command, or backend in this repository.
+The site remains a static `index.html` with no backend. You can still serve the source directly for unmonitored local development. The deployment build uses Node.js and npm to bundle Sentry separately, inject its script into a copy of the page, and publish only `public/`:
+
+```sh
+npm ci
+npm run build
+python3 -m http.server 8000 --directory public
+```
+
+The build reads only `NEXT_PUBLIC_SENTRY_DSN`, `VERCEL_ENV`, and `VERCEL_GIT_COMMIT_SHA`. Without the public DSN, monitoring is disabled; no other credential is substituted. Never put Sentry auth tokens or server keys in browser configuration. Generated files and local environment files must not be committed.
 
 With Python 3 installed, run from the repository root:
 
@@ -43,8 +51,16 @@ Extension imports use `#unrepresented-import=` followed by URI-encoded Base64 of
 - **Checkout:** the default Gumroad handle is `neverfoldmedia`; the configuration modal only changes it in the current browser. Confirm seller ownership and product slugs before accepting purchases. The cart checkout link opens only the first product; displayed multi-item totals, quantities, and discounts are not passed to Gumroad. Final checkout prices must be verified there.
 - **Legal content:** calculators, templates, court links, and legal statements require independent review against current official sources. They are not a substitute for advice from a licensed attorney.
 
+## Sentry error monitoring
+
+Sentry captures uncaught errors and unhandled promise rejections only when an application stack frame is available. Only built-in error type, fixed redacted message, app source path, line/column, event ID, timestamp, release, and environment are allowed in the error payload. It drops third-party frames, original error messages, function names, URLs/query strings/fragments, user/request data, breadcrumbs, and additional context. Case Locker contents, case imports, and chat text are not included in these payloads. This deliberately reduces diagnostic detail in exchange for privacy.
+
+Session tracking, console capture, replay, tracing, profiling, and client reports are not enabled. Monitoring transport omits cookies and referrers. As with any direct browser request, Sentry's infrastructure still receives the network source IP and browser HTTP headers; review provider retention, IP scrubbing, and your privacy notice before production use. This is not a guarantee of anonymity.
+
+To verify ingestion after deploying, use browser DevTools on a preview with a disposable local case, then run `setTimeout(() => { throw new Error('Sentry smoke test'); }, 0)` in the page context. Inspect the outgoing Sentry error envelope for redaction and confirm the issue appears in Sentry. Browser console frames may have a synthetic filename and be intentionally dropped; in that case use DevTools Sources to temporarily insert the throw into `index.html`, without committing it. Never use real case details for a test. There is no public error-trigger button or test route. Local privacy/build smoke checks do not prove delivery to the provider.
+
 ## Verify changes
 
-There is currently no automated test suite or build step. Before merging, serve the page and check navigation, both themes, county filtering, and Case Locker add/import/export/delete. Confirm that invalid JSON, `null`, and mixed valid/invalid arrays leave existing cases unchanged, and reload to verify the page still works. For UI changes, check desktop and mobile layouts on the pull request preview.
+There is currently no automated test suite. Run `npm ci` and `npm run build` to check the deployment build. Before merging, serve the generated `public/` page and check navigation, both themes, county filtering, and Case Locker add/import/export/delete. Confirm that invalid JSON, `null`, and mixed valid/invalid arrays leave existing cases unchanged, and reload to verify the page still works. For UI changes, check desktop and mobile layouts on the pull request preview.
 
 Keep `.env` files, `.vercel/`, local tool configuration, and case backups out of commits.
