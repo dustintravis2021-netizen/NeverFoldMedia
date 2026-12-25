@@ -30,6 +30,15 @@ The static server previews the pages, but API submission requires Vercel Functio
 - External source links allow HTTP(S) only. A client-side owner toggle is only a local configuration UI, not a security boundary.
 - Civil answer calendar exports carry 10 a.m. America/Chicago time, DST rules, UID and timestamp. Legal calculations, holidays, exceptions and content still need qualified independent review. No new deadline rules are claimed by this change.
 
+## ZIP 4 dashboard additions
+
+- Intel Wire now includes SVG statutory-range comparisons, published-roll outcome/trend charts, charge-category breakdowns, Chapter 59 summaries, and the supplied transparency resource directory.
+- YTD category and asset summaries use the current UTC year. Recent Roll selects one snapshot; Last 12 Rolls selects up to 12 available snapshots, not necessarily 12 calendar weeks. Trends use the same selected range without clipping later bars.
+- The publisher stores up to 52 run-date snapshots, replacing a snapshot for the same UTC date. With `AUTO_PUBLISH=false`, statistics go only to `unrepresented:stats:staging_timeseries`; public charts read `unrepresented:stats:timeseries`. This change does not enable auto-publication, invoke agents, or migrate historical data.
+- No live data is fabricated in standby mode. The supplied extraction/statistics are not independently verified court totals: source windows can overlap between runs, snapshots may be missing, and the supplied sentence parser treats life as 99 years. Do not use these aggregates as an audited sentencing study or legal advice. Statutory brackets and directory destinations also require independent review.
+- The Toolkit adds courtroom etiquette, hearing-flow reference content, an eight-item browser-local checklist with reset, and a printable pocket reminder. Checklist writes use the same visible storage-failure warning as the rest of the app. A browser/device/domain change does not carry the checklist with you.
+- Existing private reports, Sentry privacy filtering, local-demo labels, case-import validation, and separate product checkout remain intact rather than restoring the ZIP's weaker versions.
+
 ## Private bug reports
 
 The footer's Report Bug link opens `/report-bug` (`/report-bug.html` redirects there). Submissions go to `/api/public/report-bug`; the earlier `/api/bug-report` path is an equivalent write-only endpoint.

@@ -331,7 +331,132 @@
     /* Full-width non-clipping PIA agency inputs */
     .pia-fields-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
     .sku-cover-svg { width: 100%; height: 64px; display: block; border: 1px solid var(--border); background: #0B0E11; margin-bottom: 8px; }
-  </style>
+
+    /* --- THREE-TIER BUTTON SYSTEM & BREATHING ROOM --- */
+    .card { padding: 22px; }
+    .main-section { padding: 22px 0 18px; }
+    .grid-2, .grid-equal, .grid-3 { gap: 18px; }
+
+    /* Tier 2: Secondary Action */
+    .btn {
+      background: #1B222C;
+      border: 1px solid #D8CBB8;
+      color: #F2EFE9;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 11px;
+    }
+    .btn:hover:not(:disabled) { border-color: #E09F3E; color: #E09F3E; background: #232C39; }
+    .btn:disabled { opacity: 0.72; cursor: not-allowed; }
+    .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 10.5px; }
+
+    /* Tier 1: Primary CTAs (Solid primary fills) */
+    .btn-amber { background: #E09F3E; border-color: #E09F3E; color: #0B0E11; }
+    .btn-amber:hover:not(:disabled) { background: #EDB257; border-color: #EDB257; color: #0B0E11; }
+    .btn-crimson { background: #C1121F; border-color: #C1121F; color: #FFFFFF; }
+    .btn-crimson:hover:not(:disabled) { background: #D91B2A; border-color: #D91B2A; color: #FFFFFF; }
+    .btn-olive { background: #4E6E52; border-color: #4E6E52; color: #FFFFFF; }
+    .btn-olive:hover:not(:disabled) { background: #5E8363; border-color: #5E8363; color: #FFFFFF; }
+
+    /* Tier 3: Ghost / Quiet Nav */
+    .nav-tab, .sub-tab, .footer-link {
+      background: transparent;
+      color: #C8C4BC;
+      border: 1px solid transparent;
+    }
+    .nav-tab:hover, .sub-tab:hover, .footer-link:hover {
+      color: #F2EFE9;
+      border-color: #424E5E;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-tab.active, .sub-tab.active {
+      background: #E09F3E;
+      border-color: #E09F3E;
+      color: #0B0E11;
+    }
+
+    /* Light Mode Overrides */
+    html[data-theme="light"] .btn {
+      background: #FFFFFF;
+      border: 1px solid #1A1F26;
+      color: #1A1F26;
+    }
+    html[data-theme="light"] .btn:hover:not(:disabled) {
+      background: #EFECE5;
+      border-color: #9B640E;
+      color: #1A1F26;
+    }
+    html[data-theme="light"] .btn-amber { background: #9B640E; border-color: #9B640E; color: #FFFFFF; }
+    html[data-theme="light"] .btn-amber:hover:not(:disabled) { background: #7E500A; color: #FFFFFF; }
+    html[data-theme="light"] .btn-crimson { background: #A30E19; border-color: #A30E19; color: #FFFFFF; }
+    html[data-theme="light"] .btn-crimson:hover:not(:disabled) { background: #820B14; color: #FFFFFF; }
+    html[data-theme="light"] .btn-olive { background: #335036; border-color: #335036; color: #FFFFFF; }
+    html[data-theme="light"] .btn-olive:hover:not(:disabled) { background: #263C28; color: #FFFFFF; }
+    html[data-theme="light"] .nav-tab,
+    html[data-theme="light"] .sub-tab,
+    html[data-theme="light"] .footer-link { color: #2B313A; }
+    html[data-theme="light"] .nav-tab.active,
+    html[data-theme="light"] .sub-tab.active { background: #9B640E; border-color: #9B640E; color: #FFFFFF; }
+
+    /* Hero KPI Strip & SVG Charts */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .kpi-tile {
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero-chart-svg { width: 100%; height: auto; display: block; background: #0B0E11; border: 1px solid var(--border); }
+    .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    @media (max-width: 780px) {
+      .kpi-strip, .analytics-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+
+      /* Courtroom Survival & Etiquette Guide */
+      .court-acc { border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 8px; }
+      .court-acc summary {
+        cursor: pointer; list-style: none; padding: 11px 14px;
+        font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+        color: var(--text-bright); display: flex; justify-content: space-between; align-items: center;
+      }
+      .court-acc summary::-webkit-details-marker { display: none; }
+      .court-acc summary::after { content: '+'; color: var(--amber); font-size: 14px; }
+      .court-acc[open] summary::after { content: '−'; }
+      .court-acc[open] summary { border-bottom: 1px solid var(--border); color: var(--amber); }
+      .court-acc-body { padding: 12px 14px; font-size: 12.5px; color: var(--text); line-height: 1.5; }
+      .court-acc-body ul { margin: 0; padding-left: 18px; }
+      .court-acc-body li { margin-bottom: 4px; }
+      .court-flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+      .court-step { padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--amber); }
+      .court-chk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+      .court-chk-item {
+        display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px;
+        background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; cursor: pointer;
+      }
+      .pocket-rights-card {
+        padding: 16px; background: #0B0E11; border: 2px solid var(--crimson-bright); color: #E6E2DC;
+      }
+      @media print {
+        body.print-pocket-only * { visibility: hidden !important; }
+        body.print-pocket-only #pocketRightsPrintArea,
+        body.print-pocket-only #pocketRightsPrintArea * { visibility: visible !important; }
+        body.print-pocket-only #pocketRightsPrintArea {
+          position: fixed; left: 0; top: 0; width: 100%; max-width: 460px;
+          border: 2px solid #000 !important; background: #fff !important; color: #000 !important;
+        }
+        body.print-pocket-only .no-print { display: none !important; }
+        body.print-pocket-only #pocketRightsPrintArea * { color: #000 !important; }
+      }
+</style>
   <link rel="canonical" href="https://neverfold.digital/" />
   <meta property="og:url" content="https://neverfold.digital/" />
   <script src="https://gumroad.com/js/gumroad.js"></script>
@@ -395,6 +520,22 @@
               <strong id="readinessLabel" style="color:var(--amber);">18% EXPOSED</strong>
             </div>
             <div class="readiness-track"><div id="readinessFill" class="readiness-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile" style="border-left-color:var(--crimson);">
+            <span class="hud-label">SEX OFFENSE VS. DRUG FOCUS</span>
+            <strong class="font-display" style="font-size:21px;">LIVE SVG COMPARISON</strong>
+            <span class="font-mono" style="font-size:10px; color:var(--muted);">Statutory + Ector County roll stats</span>
+          </div>
+          <div class="kpi-tile" style="border-left-color:var(--amber);">
+            <span class="hud-label">DATA PIPELINE STATUS</span>
+            <strong class="font-display" id="sitrepPipelineStatus" style="font-size:21px;">STANDBY BASELINE</strong>
+            <span class="font-mono" style="font-size:10px; color:var(--muted);">unrepresented:stats:timeseries</span>
+          </div>
+          <div class="kpi-tile" style="border-left-color:var(--olive-bright); justify-content:center;">
+            <button type="button" class="btn btn-amber" data-sec="sec-wire" style="width:100%;">OPEN SENTENCING HERO CHART &#8594;</button>
           </div>
         </div>
 
@@ -480,6 +621,124 @@
 
       <!-- 02 // INTEL WIRE -->
       <section id="sec-wire" class="main-section">
+        <!-- #1 HERO CHART: SEX OFFENSE VS. DRUG SENTENCING COMPARISON -->
+        <div class="card card-amber" id="heroCompareCard" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="badge badge-amber" id="heroDataSourceBadge">STANDBY_STATUTORY_BASELINE</span>
+                <span class="badge badge-crimson">ZERO ASSISTANCE EXCLUSION &bull; AGGREGATE STATS ONLY</span>
+              </div>
+              <h2 class="font-display" style="font-size:32px; margin:6px 0 2px;">ACTIVE DISPOSED SENTENCING: DRUG VS. SEX OFFENSES</h2>
+              <div class="font-mono" style="font-size:10.5px; color:var(--muted);">Real-world Ector County dispositions (<code>LIVE_REDIS</code>) vs. Texas statutory reference brackets (<code>STATUTORY_REF</code>) &bull; Zero Assistance Policy</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <div class="sub-tabs" id="heroRangeTabs" style="margin:0;">
+                <button type="button" class="sub-tab active" data-hrange="YTD">TO-DATE (YTD)</button>
+                <button type="button" class="sub-tab" data-hrange="RECENT">RECENT ROLL</button>
+                <button type="button" class="sub-tab" data-hrange="LAST12">LAST 12 ROLLS</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="heroRefreshWireBtn">REFRESH GRAPH DATA</button>
+            </div>
+          </div>
+
+          <div class="grid-equal" style="margin-bottom:14px;">
+            <div>
+              <label class="field-label" for="heroSexSelect">SEX OFFENSE (STATUTORY BASELINE)</label>
+              <select id="heroSexSelect">
+                <option value="csa">Continuous Sexual Abuse (§ 21.02) — 25–99 / Life, NO PAROLE</option>
+                <option value="asa25">Aggravated Sexual Assault &lt;6 / &lt;14 w/ weapon (§ 22.021)</option>
+                <option value="asa5" selected>Aggravated Sexual Assault (§ 22.021) — 5–99 / Life</option>
+                <option value="sa">Sexual Assault / Indecency w/ Child (§ 22.011 / § 21.11) — 2–20</option>
+                <option value="ie">Indecent Exposure (Class B Misd.) — 0–180 Days</option>
+                <option value="pl">Public Lewdness (Class A Misd.) — 0–1 Year</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="heroDrugSelect">DRUG OFFENSE (PG 1 / 1-B § 481.115)</label>
+              <select id="heroDrugSelect">
+                <option value="d1">&lt; 1 Gram (State Jail) — 180 Days–2 Yrs</option>
+                <option value="d2">1 to &lt; 4 Grams (3rd Degree) — 2–10 Yrs</option>
+                <option value="d3" selected>4 to &lt; 200 Grams (2nd Degree) — 2–20 Yrs</option>
+                <option value="d4">200 to &lt; 400 Grams (1st Degree) — 5–99 / Life</option>
+                <option value="d5">400g+ (Enhanced 1st Deg.) — 10–99 / Life ($100k)</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="font-mono" style="font-size:10.5px; color:var(--muted);">Experimental source-extracted snapshots, not audited court totals; repeated sources may overlap. Life sentences use 99 years in this comparison. Verify legal references and source records independently.</p>
+
+          <!-- High-Contrast Inline SVG Range Comparison Chart -->
+          <div id="heroSvgContainer"></div>
+          <div id="heroLiveSummary" class="font-mono" style="margin-top:10px; padding:10px 12px; background:var(--surface-2); border:1px solid var(--border); font-size:10.5px;"></div>
+
+          <!-- Supporting Timeseries SVG Charts from graph_data -->
+          <div class="analytics-grid">
+            <div style="padding:12px; background:var(--surface-2); border:1px solid var(--border);">
+              <div class="hud-label" style="margin-bottom:6px;">OUTCOME BREAKDOWN (PUBLISHED ROLL)</div>
+              <div id="outcomesSvgWrap"></div>
+            </div>
+            <div style="padding:12px; background:var(--surface-2); border:1px solid var(--border);">
+              <div class="hud-label" style="margin-bottom:6px;">WEEKLY INDICTMENTS VS. DISPOSITIONS &amp; CH. 59</div>
+              <div id="trendSvgWrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TO-DATE TRANSPARENCY & BREAKDOWN LAYER -->
+        <div class="card" id="transparencyBreakdownCard" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="badge badge-amber" id="chargeRangeBadge">RANGE: TO-DATE (YTD)</span>
+                <span class="badge badge-muted">AGGREGATE PUBLIC RECORD</span>
+              </div>
+              <h3 class="font-display" style="font-size:24px; margin:6px 0 2px;">CHARGE CATEGORY DISPOSITION BREAKDOWN</h3>
+              <div class="font-mono" style="font-size:10px; color:var(--muted);">Dismissals %, Deferred/Probation %, TDCJ Prison %, and Plea-Down % across all 5 felony tracking categories.</div>
+            </div>
+            <div class="font-mono" style="font-size:9.5px; color:var(--muted); display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <span><span style="display:inline-block; width:9px; height:9px; background:#7FA382; margin-right:4px;"></span>DISMISSED</span>
+              <span><span style="display:inline-block; width:9px; height:9px; background:#E09F3E; margin-right:4px;"></span>DEFERRED / PROB</span>
+              <span><span style="display:inline-block; width:9px; height:9px; background:#C1121F; margin-right:4px;"></span>TDCJ PRISON</span>
+              <span><span style="display:inline-block; width:9px; height:9px; background:#D8CBB8; margin-right:4px;"></span>PLEA-DOWN</span>
+            </div>
+          </div>
+          <div id="chargeCategoryWrap"></div>
+        </div>
+
+        <!-- CH. 59 ASSETS & SEIZURES STRIP -->
+        <div class="card card-amber" id="ch59AssetsCard" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="badge badge-crimson">TEX. CODE CRIM. PROC. CH. 59</span>
+                <span class="badge badge-muted">CIVIL ASSET FORFEITURE</span>
+              </div>
+              <h3 class="font-display" style="font-size:24px; margin:6px 0 2px;">CH. 59 ASSETS &amp; SEIZURES</h3>
+              <div class="font-mono" style="font-size:10px; color:var(--muted);">Tracked currency and property forfeiture notices from published rolls. Strict answer deadlines apply under TRCP 99(b).</div>
+            </div>
+            <button type="button" class="btn btn-amber btn-sm" data-jump-toolkit="calcCivilBtn">TRCP 99(b) ANSWER CLOCK &#8594;</button>
+          </div>
+          <div id="ch59AssetsWrap"></div>
+        </div>
+
+        <!-- LOCATION & AGENCY TRANSPARENCY DIRECTORY -->
+        <div class="card" id="transparencyDirectoryCard" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="badge badge-olive">TX / PERMIAN RESOURCE PORTALS</span>
+                <span class="badge badge-muted" id="locationRollupBadge">LOCATION ROLLUP: STANDBY</span>
+              </div>
+              <h3 class="font-display" style="font-size:24px; margin:6px 0 2px;">LOCATION &amp; AGENCY TRANSPARENCY DIRECTORY</h3>
+              <div class="font-mono" style="font-size:10px; color:var(--muted);">Origin breakdown (explicitly stated court/city/agency only — never inferred) plus direct official record &amp; complaint portals.</div>
+            </div>
+            <button type="button" class="btn btn-sm" data-jump-toolkit="piaCard">OPEN PIA GENERATOR &#8594;</button>
+          </div>
+          <div id="byLocationRollupWrap" style="margin-bottom:14px;"></div>
+          <div id="transparencyDirectoryGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px;"></div>
+        </div>
+
         <div class="sub-tabs" id="wireTabs">
           <button type="button" class="sub-tab active" data-wire="wire-roll">A: WEEKLY FELONY ROLL</button>
           <button type="button" class="sub-tab" data-wire="wire-official">B: OFFICIAL WATCH</button>
@@ -922,6 +1181,117 @@
             </div>
           </div>
         </div>
+
+        <!-- COURTROOM SURVIVAL & ETIQUETTE GUIDE -->
+        <div class="card card-amber" id="courtroomGuideCard" style="margin-top:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="badge badge-amber">FIELD PROTOCOL</span>
+                <span class="badge badge-muted">TEX. GOV'T CODE § 81.101(c) EDUCATIONAL</span>
+              </div>
+              <h2 class="font-display" style="font-size:28px; margin:6px 0 2px;">COURTROOM SURVIVAL &amp; ETIQUETTE GUIDE</h2>
+              <div class="font-mono" style="font-size:10px; color:var(--muted);">Conduct standards, Texas hearing flow, persisted day-of-court checklist, and printable pocket rights reminder.</div>
+            </div>
+            <span class="badge badge-olive" id="courtChecklistBadge">0 / 8 READY</span>
+          </div>
+
+          <!-- 1. Courtroom Etiquette & Conduct -->
+          <div style="margin-bottom:16px;">
+            <div class="hud-label" style="margin-bottom:8px;">01 // COURTROOM ETIQUETTE &amp; CONDUCT</div>
+            <details class="court-acc" open>
+              <summary>DRESS CODE &amp; ARRIVAL SECURITY</summary>
+              <div class="court-acc-body">
+                <ul>
+                  <li><strong>Dress code:</strong> Covered shoulders, closed-toe shoes if possible, clean collared shirt/slacks or plain conservative attire. <strong>No hats, shorts, tank tops, flip-flops, sunglasses, or graphic/profane tees.</strong></li>
+                  <li><strong>Arrive 30 minutes early</strong> to clear courthouse metal detectors, find the right floor/courtroom, and check your name on the posted docket sheet.</li>
+                  <li><strong>No contraband or weapons:</strong> Leave pocketknives, pepper spray, lighters, and extra bags secured in your vehicle before approaching security.</li>
+                  <li><strong>Silence or power off phones</strong> before entering the courtroom. Do not record audio/video without express judicial permission.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="court-acc">
+              <summary>BENCH PROTOCOL &amp; SPEAKING RULES</summary>
+              <div class="court-acc-body">
+                <ul>
+                  <li><strong>Stand</strong> whenever the judge enters/exits and whenever addressing the bench or answering the judge.</li>
+                  <li>Always address the judge as <strong>&ldquo;Your Honor&rdquo;</strong> — never argue, interrupt the judge or prosecutor, sigh loudly, or gesture in frustration.</li>
+                  <li>Speak <strong>only when called</strong>, keep answers calm and factual, and stay focused on legal issues rather than personal insults.</li>
+                  <li>Bring <strong>3 printed copies</strong> of every filing or exhibit: one for the Court (judge), one for the State/opposing counsel, and one for yourself.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="court-acc">
+              <summary>EXACT SHORT PHRASES FOR PRO SE HEARINGS</summary>
+              <div class="court-acc-body">
+                <ul>
+                  <li><code>&ldquo;Your Honor, may I approach the bench?&rdquo;</code> — Ask before handing documents to the judge or bailiff.</li>
+                  <li><code>&ldquo;Your Honor, I object to hearsay.&rdquo;</code> / <code>&ldquo;...to relevance.&rdquo;</code> — Keep objections brief, stand, and wait for the ruling.</li>
+                  <li><code>&ldquo;May I have a brief moment to review that document, Your Honor?&rdquo;</code> — Never rush to agree to papers you have not read.</li>
+                  <li><code>&ldquo;Your Honor, I do not understand that term — may I request clarification for the record?&rdquo;</code></li>
+                  <li><code>&ldquo;Thank you, Your Honor. I have nothing further at this time.&rdquo;</code> — Respectful close after making your point.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 2. Texas Hearing Flow -->
+          <div style="margin-bottom:16px;">
+            <div class="hud-label" style="margin-bottom:8px;">02 // TEXAS HEARING FLOW (FIRST APPEARANCE &rarr; DISPOSITION)</div>
+            <div class="court-flow-grid">
+              <div class="court-step">
+                <div class="font-mono" style="font-size:9.5px; color:var(--amber); margin-bottom:4px;">STEP 01</div>
+                <div style="font-size:13.5px; font-weight:700; color:var(--text-bright); margin-bottom:4px;">Check-In &amp; Docket Call</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.45;">Locate your courtroom, check in with the bailiff or clerk, sit quietly, and answer &ldquo;Present, Your Honor&rdquo; when your name or cause number is called.</div>
+              </div>
+              <div class="court-step">
+                <div class="font-mono" style="font-size:9.5px; color:var(--amber); margin-bottom:4px;">STEP 02</div>
+                <div style="font-size:13.5px; font-weight:700; color:var(--text-bright); margin-bottom:4px;">Arraignment / Pleas</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.45;">Charges are read and you enter a plea: <strong>Not Guilty</strong> (preserves trial &amp; discovery rights), <strong>Guilty</strong>, or <strong>No Contest</strong> (nolo contendere). Confirm bond conditions and counsel requests.</div>
+              </div>
+              <div class="court-step">
+                <div class="font-mono" style="font-size:9.5px; color:var(--amber); margin-bottom:4px;">STEP 03</div>
+                <div style="font-size:13.5px; font-weight:700; color:var(--text-bright); margin-bottom:4px;">Pretrial / Discovery / Motions</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.45;">Review discovery (Tex. Code Crim. Proc. Art. 39.14), file timely pretrial motions (suppression, continuance, discovery), and preserve objections on the record.</div>
+              </div>
+              <div class="court-step">
+                <div class="font-mono" style="font-size:9.5px; color:var(--amber); margin-bottom:4px;">STEP 04</div>
+                <div style="font-size:13.5px; font-weight:700; color:var(--text-bright); margin-bottom:4px;">Hearing / Trial / Disposition</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.45;">Case resolves by dismissal, deferred adjudication, probation, plea agreement, or bench/jury trial verdict. Obtain a file-stamped copy of the final order before leaving.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Interactive Day-of-Court Checklist -->
+          <div style="margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <div class="hud-label">03 // INTERACTIVE DAY-OF-COURT CHECKLIST (SAVED LOCALLY)</div>
+              <button type="button" class="btn btn-sm" id="resetCourtChecklistBtn">RESET CHECKLIST</button>
+            </div>
+            <div class="court-chk-grid" id="courtChecklistGrid"></div>
+          </div>
+
+          <!-- 4. Pocket Rights Reminder Card -->
+          <div class="pocket-rights-card" id="pocketRightsPrintArea">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <span class="badge badge-crimson">POCKET RIGHTS REMINDER</span>
+                <h3 class="font-display" style="font-size:22px; margin:5px 0 0; color:#F2EFE9;">CONSTITUTIONAL &amp; TEXAS SELF-HELP CARD</h3>
+              </div>
+              <button type="button" class="btn btn-crimson btn-sm no-print" id="printPocketRightsBtn">PRINT POCKET CARD</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:12px; line-height:1.45; color:#E6E2DC;">
+              <div><strong style="color:#E09F3E;">1. Right to Remain Silent:</strong> &ldquo;I am exercising my Fifth Amendment right to remain silent. I wish to speak with an attorney.&rdquo;</div>
+              <div><strong style="color:#E09F3E;">2. No Warrantless Consent:</strong> &ldquo;I do not consent to a search of my person, vehicle, or home.&rdquo; Do not physically interfere.</div>
+              <div><strong style="color:#E09F3E;">3. Detention Check:</strong> Ask calmly: &ldquo;Officer, am I being detained, or am I free to go?&rdquo; If free to go, leave calmly.</div>
+              <div><strong style="color:#E09F3E;">4. Court-Appointed Counsel:</strong> If indigent and facing jail/prison time, request a court-appointed attorney (affidavit of indigency) at your earliest appearance.</div>
+            </div>
+            <div class="font-mono" style="margin-top:10px; padding-top:8px; border-top:1px solid #2A323D; font-size:9.5px; color:#98938B;">
+              DISCLAIMER (Tex. Gov't Code § 81.101(c)): Educational public-record self-help only. Not legal advice and does not create an attorney-client relationship. Consult a licensed Texas attorney regarding your specific case.
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- 04 // ARMORY & SPONSORS -->
@@ -1338,6 +1708,352 @@
         return y >= 99 ? '99/Life' : y + ' yr' + (y === 1 ? '' : 's');
       }
 
+      const DEFAULT_TRANSPARENCY_DIRECTORY = [
+        { id: 'ector-district-clerk', name: 'Ector County District Clerk', location: 'Odessa, TX (Ector County)', category: 'COURT_RECORDS', action_label: 'Public Records & Court Index', phone: '432-498-4290', url: 'https://www.ectorcountytx.gov/243/District-Clerk', description: 'Felony criminal docket, civil/Ch. 59 filings, indictments, and public court records portal.' },
+        { id: 'midland-district-clerk', name: 'Midland County District Clerk', location: 'Midland, TX (Midland County)', category: 'COURT_RECORDS', action_label: 'Docket & Indictment Records', phone: '432-688-4500', url: 'https://www.co.midland.tx.us/199/District-Clerk', description: 'Felony indictments, civil/Ch. 59 filings, expunctions, and appellate clerk records (500 N Loraine St, Ste 300).' },
+        { id: 'ector-commissioners', name: 'Ector County Commissioners Court', location: 'Odessa, TX (Ector County)', category: 'LOCAL_OVERSIGHT', action_label: 'Agendas, Minutes & Budgets', phone: '432-498-4000', url: 'https://www.ectorcountytx.gov/166/Commissioners-Court', description: 'County governance agendas, meeting minutes, budgets, and official rules of procedure.' },
+        { id: 'tcjs-complaints', name: 'Texas Commission on Jail Standards', location: 'Statewide (Austin, TX)', category: 'COMPLAINT_PORTAL', action_label: 'File Jail Complaint', phone: '', url: 'https://www.tcjs.state.tx.us/jail-complaints-inquiries/', description: 'Official online complaint and inquiry portal for Texas county jail conditions and inmate rights.' },
+        { id: 'scjc-complaints', name: 'State Commission on Judicial Conduct', location: 'Statewide (Austin, TX)', category: 'COMPLAINT_PORTAL', action_label: 'Judicial Misconduct Portal', phone: '', url: 'https://scjc.texas.gov/', description: 'Independent Texas agency investigating allegations of judicial misconduct and disability.' },
+        { id: 'tx-oag-pia', name: 'Texas Attorney General — PIA', location: 'Statewide (Austin, TX)', category: 'OPEN_RECORDS', action_label: 'Open Government & PIA Guide', phone: '512-478-6736 / 877-673-6839', url: 'https://www.texasattorneygeneral.gov/open-government/office-attorney-general-and-public-information-act', description: 'Texas Public Information Act rulings, compliance handbooks, and Open Government Hotline.' },
+        { id: 'tx-ethics', name: 'Texas Ethics Commission', location: 'Statewide (Austin, TX)', category: 'OPEN_RECORDS', action_label: 'Campaign Finance & Complaints', phone: '', url: 'https://www.ethics.texas.gov/', description: 'Campaign finance filings, lobby registrations, Form 1295 disclosures, and ethics complaints.' }
+      ];
+
+      const CHARGE_CAT_META = [
+        { key: 'DRUG_OFFENSE', label: 'DRUG OFFENSE', note: 'PG 1/1-B, CS, Man/Del' },
+        { key: 'SEX_OFFENSE_QUARANTINED', label: 'SEX OFFENSE (QUARANTINED)', note: 'Zero Assistance Policy' },
+        { key: 'VIOLENT_ASSAULT_HOMICIDE', label: 'VIOLENT / ASSAULT / HOMICIDE', note: 'Penal Code Ch. 19, 20, 22, 29' },
+        { key: 'PROPERTY_THEFT_BURGLARY', label: 'PROPERTY / THEFT / BURGLARY', note: 'Penal Code Ch. 28, 30, 31' },
+        { key: 'ORGANIZED_FRAUD_OTHER', label: 'ORGANIZED FRAUD / OTHER', note: 'Fraud, white-collar & misc.' }
+      ];
+
+      function sliceGraphDataByRange(gd, rangeKey) {
+        if (!Array.isArray(gd) || !gd.length) return [];
+        if (rangeKey === 'RECENT') return gd.slice(0, 1);
+        if (rangeKey === 'LAST12') return gd.slice(0, 12);
+        const year = new Date().getUTCFullYear().toString();
+        return gd.filter((point) => String(point?.edition_date || '').slice(0, 4) === year);
+      }
+
+      function aggregateClientChargeCategories(points) {
+        const acc = {};
+        CHARGE_CAT_META.forEach((m) => {
+          acc[m.key] = { total: 0, dismissed: 0, deferred: 0, probation: 0, tdcj_prison: 0, plea_down: 0, prison_n: 0, prison_sum: 0 };
+        });
+        points.forEach((pt) => {
+          const bc = pt && pt.by_charge_category;
+          if (!bc || typeof bc !== 'object') return;
+          CHARGE_CAT_META.forEach((m) => {
+            const s = bc[m.key];
+            if (!s) return;
+            acc[m.key].total += Number(s.total || 0);
+            acc[m.key].dismissed += Number(s.dismissed || 0);
+            acc[m.key].deferred += Number(s.deferred || 0);
+            acc[m.key].probation += Number(s.probation || 0);
+            acc[m.key].tdcj_prison += Number(s.tdcj_prison || 0);
+            acc[m.key].plea_down += Number(s.plea_down || 0);
+            const n = Number(s.prison_yrs_n || 0);
+            if (n > 0) {
+              acc[m.key].prison_n += n;
+              acc[m.key].prison_sum += Number(s.prison_yrs_sum || 0);
+            } else if (s.avg_prison_yrs > 0 && s.tdcj_prison > 0) {
+              acc[m.key].prison_n += Number(s.tdcj_prison);
+              acc[m.key].prison_sum += Number(s.avg_prison_yrs) * Number(s.tdcj_prison);
+            }
+          });
+        });
+        const out = {};
+        CHARGE_CAT_META.forEach((m) => {
+          const v = acc[m.key];
+          const t = v.total;
+          out[m.key] = {
+            total: t,
+            dismissed: v.dismissed,
+            deferred: v.deferred,
+            probation: v.probation,
+            tdcj_prison: v.tdcj_prison,
+            plea_down: v.plea_down,
+            dismissed_pct: t ? Number(((v.dismissed / t) * 100).toFixed(1)) : 0,
+            deferred_probation_pct: t ? Number((((v.deferred + v.probation) / t) * 100).toFixed(1)) : 0,
+            tdcj_prison_pct: t ? Number(((v.tdcj_prison / t) * 100).toFixed(1)) : 0,
+            plea_down_pct: t ? Number(((v.plea_down / t) * 100).toFixed(1)) : 0,
+            avg_prison_yrs: v.prison_n ? Number((v.prison_sum / v.prison_n).toFixed(1)) : 0
+          };
+        });
+        return out;
+      }
+
+      function renderTransparencyBreakdown() {
+        const rangeKey = state.heroRange || 'YTD';
+        const rangeLabel = rangeKey === 'RECENT' ? 'RECENT ROLL' : (rangeKey === 'LAST12' ? 'LAST 12 ROLLS' : 'TO-DATE (YTD)');
+        const gd = Array.isArray(state.wireData.graph_data) ? state.wireData.graph_data : [];
+        const isLive = (state.wireData.data_source === 'LIVE_REDIS') && gd.length > 0;
+        const pts = sliceGraphDataByRange(gd, rangeKey);
+
+        const chargeBadge = document.getElementById('chargeRangeBadge');
+        if (chargeBadge) chargeBadge.textContent = 'RANGE: ' + rangeLabel;
+
+        // 1. Charge Category Comparison
+        const catWrap = document.getElementById('chargeCategoryWrap');
+        if (catWrap) {
+          if (!isLive) {
+            catWrap.innerHTML = '<div class="font-mono" style="padding:14px; background:var(--surface-2); border:1px solid var(--border); font-size:10.5px; color:var(--muted);">' +
+              '<strong>STANDBY_STATUTORY_BASELINE</strong> — Awaiting first live Friday roll in <code>unrepresented:stats:timeseries</code>. Zero fabricated category counts are shown.</div>';
+          } else {
+            const agg = aggregateClientChargeCategories(pts);
+            catWrap.innerHTML = '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              CHARGE_CAT_META.map((m) => {
+                const d = agg[m.key] || { total: 0, dismissed_pct: 0, deferred_probation_pct: 0, tdcj_prison_pct: 0, plea_down_pct: 0, avg_prison_yrs: 0 };
+                const isQ = m.key === 'SEX_OFFENSE_QUARANTINED';
+                return '<div style="padding:10px 12px; background:var(--surface-2); border:1px solid ' + (isQ ? 'var(--crimson-bright)' : 'var(--border)') + ';">' +
+                  '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">' +
+                    '<div><strong style="font-size:12px; color:' + (isQ ? 'var(--crimson-bright)' : 'var(--text-bright)') + ';">' + escapeHtml(m.label) + '</strong> ' +
+                    '<span class="font-mono" style="font-size:9.5px; color:var(--muted);">(' + escapeHtml(m.note) + ')</span></div>' +
+                    '<span class="font-mono" style="font-size:10px; color:var(--amber);">n=' + d.total + (d.avg_prison_yrs ? ' &bull; Avg Prison: ' + d.avg_prison_yrs + 'y' : '') + '</span>' +
+                  '</div>' +
+                  '<div style="display:flex; height:14px; width:100%; background:var(--bg); border:1px solid var(--border); overflow:hidden;">' +
+                    '<div title="Dismissed ' + d.dismissed_pct + '%" style="width:' + d.dismissed_pct + '%; background:#7FA382;"></div>' +
+                    '<div title="Deferred/Probation ' + d.deferred_probation_pct + '%" style="width:' + d.deferred_probation_pct + '%; background:#E09F3E;"></div>' +
+                    '<div title="TDCJ Prison ' + d.tdcj_prison_pct + '%" style="width:' + d.tdcj_prison_pct + '%; background:#C1121F;"></div>' +
+                    '<div title="Plea-Down ' + d.plea_down_pct + '%" style="width:' + d.plea_down_pct + '%; background:#D8CBB8;"></div>' +
+                  '</div>' +
+                  '<div class="font-mono" style="font-size:9.5px; color:var(--muted); margin-top:5px; display:flex; gap:14px; flex-wrap:wrap;">' +
+                    '<span>Dismissed: <strong style="color:#7FA382;">' + d.dismissed_pct + '%</strong></span>' +
+                    '<span>Deferred/Prob: <strong style="color:#E09F3E;">' + d.deferred_probation_pct + '%</strong></span>' +
+                    '<span>TDCJ Prison: <strong style="color:#E63946;">' + d.tdcj_prison_pct + '%</strong></span>' +
+                    '<span>Plea-Down: <strong style="color:#D8CBB8;">' + d.plea_down_pct + '%</strong></span>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>';
+          }
+        }
+
+        // 2. Ch. 59 Assets & Seizures Strip
+        const assetsWrap = document.getElementById('ch59AssetsWrap');
+        if (assetsWrap) {
+          const as = state.wireData.assets_summary || { ytd_forfeiture_usd: 0, latest_roll_usd: 0, seizure_count: 0, recent_items: [] };
+          const items = Array.isArray(as.recent_items) ? as.recent_items : [];
+          assetsWrap.innerHTML =
+            '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:' + (items.length ? '12px' : '0') + ';">' +
+              '<div style="padding:12px; background:var(--surface-2); border:1px solid var(--border);"><div class="hud-label">YTD SEIZED (CH. 59)</div><div class="font-display" style="font-size:28px; color:var(--amber);">$' + Number(as.ytd_forfeiture_usd || 0).toLocaleString() + '</div></div>' +
+              '<div style="padding:12px; background:var(--surface-2); border:1px solid var(--border);"><div class="hud-label">LATEST ROLL</div><div class="font-display" style="font-size:28px; color:var(--text-bright);">$' + Number(as.latest_roll_usd || 0).toLocaleString() + '</div></div>' +
+              '<div style="padding:12px; background:var(--surface-2); border:1px solid var(--border);"><div class="hud-label">SEIZURE NOTICES</div><div class="font-display" style="font-size:28px; color:var(--crimson-bright);">' + Number(as.seizure_count || 0) + '</div></div>' +
+            '</div>' +
+            (items.length
+              ? '<div style="display:flex; flex-direction:column; gap:6px;">' + items.slice(0, 6).map((it) =>
+                  '<div class="font-mono" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 10px; background:var(--surface-2); border:1px solid var(--border); font-size:10.5px;">' +
+                    '<span><strong style="color:var(--text-bright);">' + escapeHtml(it.description || 'Ch. 59 Asset') + '</strong> &bull; <span style="color:var(--muted);">' + escapeHtml(it.edition_date || '') + '</span> &bull; <span class="badge badge-muted">' + escapeHtml(it.statute_tag || 'Tex. Code Crim. Proc. Ch. 59') + '</span></span>' +
+                    '<strong style="color:var(--amber);">$' + Number(it.amount_usd || 0).toLocaleString() + '</strong>' +
+                  '</div>'
+                ).join('') + '</div>'
+              : '<div class="font-mono" style="margin-top:10px; font-size:10.5px; color:var(--muted);">Standby — No live Ch. 59 seizure notices recorded yet in Redis. Use the TRCP 99(b) clock above if served with a civil forfeiture citation.</div>');
+        }
+
+        // 3. Location & Agency Rollup + Verified Transparency Directory
+        const locBadge = document.getElementById('locationRollupBadge');
+        const locWrap = document.getElementById('byLocationRollupWrap');
+        const byLoc = state.wireData.by_location && typeof state.wireData.by_location === 'object' ? state.wireData.by_location : {};
+        const locEntries = Object.entries(byLoc);
+        if (locBadge) locBadge.textContent = locEntries.length ? ('LOCATION ROLLUP: ' + locEntries.length + ' ACTIVE') : 'LOCATION ROLLUP: STANDBY';
+        if (locWrap) {
+          if (locEntries.length) {
+            locWrap.innerHTML = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px;">' +
+              locEntries.map(([loc, v]) =>
+                '<div style="padding:10px 12px; background:var(--surface-2); border:1px solid var(--border);">' +
+                  '<div class="font-mono" style="font-size:10.5px; font-weight:700; color:var(--text-bright); margin-bottom:4px;">' + escapeHtml(loc) + '</div>' +
+                  '<div class="font-mono" style="font-size:9.5px; color:var(--muted); display:grid; grid-template-columns:1fr 1fr; gap:3px 8px;">' +
+                    '<span>Indictments: <strong style="color:var(--amber);">' + Number(v.indictments || 0) + '</strong></span>' +
+                    '<span>Dispositions: <strong style="color:var(--olive-bright);">' + Number(v.dispositions || 0) + '</strong></span>' +
+                    '<span>Dismissals: <strong style="color:#7FA382;">' + Number(v.dismissals || 0) + '</strong></span>' +
+                    '<span>Ch. 59: <strong style="color:var(--amber);">$' + Number(v.forfeiture_usd || 0).toLocaleString() + '</strong></span>' +
+                  '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>';
+          } else {
+            locWrap.innerHTML = '<div class="font-mono" style="padding:10px 12px; background:var(--surface-2); border:1px solid var(--border); font-size:10.5px; color:var(--muted);">Origin rollup activates when live rolls list explicit county, court, city, or agency names (no inferred locations).</div>';
+          }
+        }
+
+        const dirGrid = document.getElementById('transparencyDirectoryGrid');
+        if (dirGrid) {
+          const dir = (Array.isArray(state.wireData.transparency_directory) && state.wireData.transparency_directory.length)
+            ? state.wireData.transparency_directory
+            : DEFAULT_TRANSPARENCY_DIRECTORY;
+          dirGrid.innerHTML = dir.map((item) => {
+            const catClass = item.category === 'COMPLAINT_PORTAL' ? 'badge-crimson' : (item.category === 'OPEN_RECORDS' ? 'badge-olive' : 'badge-amber');
+            return '<div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px; padding:14px; background:var(--surface-2); border:1px solid var(--border);">' +
+              '<div>' +
+                '<div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">' +
+                  '<span class="badge ' + catClass + '">' + escapeHtml(String(item.category || '').replace(/_/g, ' ')) + '</span>' +
+                  '<span class="font-mono" style="font-size:9.5px; color:var(--muted);">' + escapeHtml(item.location || '') + '</span>' +
+                '</div>' +
+                '<div style="font-size:14px; font-weight:700; color:var(--text-bright); margin-bottom:4px;">' + escapeHtml(item.name || '') + '</div>' +
+                '<div style="font-size:12px; color:var(--muted); line-height:1.45;">' + escapeHtml(item.description || '') + '</div>' +
+                (item.phone ? '<div class="font-mono" style="font-size:10px; color:var(--khaki); margin-top:6px;">TEL: ' + escapeHtml(item.phone) + '</div>' : '') +
+              '</div>' +
+              '<a href="' + escapeHtml(safeHttpUrl(item.url) || '#') + '" target="_blank" rel="noopener" class="btn btn-sm" style="text-align:center; text-decoration:none;">' + escapeHtml(item.action_label || 'OPEN PORTAL') + ' &#8599;</a>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      function renderHeroCharts() {
+        const svgBox = document.getElementById('heroSvgContainer');
+        const summaryBox = document.getElementById('heroLiveSummary');
+        const dsBadge = document.getElementById('heroDataSourceBadge');
+        const sitrepStatus = document.getElementById('sitrepPipelineStatus');
+        const outWrap = document.getElementById('outcomesSvgWrap');
+        const trendWrap = document.getElementById('trendSvgWrap');
+        if (!svgBox || !summaryBox) return;
+
+        const sex = SEX_OFFENSES[document.getElementById('heroSexSelect').value] || SEX_OFFENSES.asa5;
+        const drug = DRUG_OFFENSES[document.getElementById('heroDrugSelect').value] || DRUG_OFFENSES.d3;
+        const gd = Array.isArray(state.wireData.graph_data) ? state.wireData.graph_data : [];
+        const dataSource = state.wireData.data_source || (gd.length ? 'LIVE_REDIS' : 'STANDBY_STATUTORY_BASELINE');
+        const isLive = dataSource === 'LIVE_REDIS' && gd.length > 0;
+
+        if (dsBadge) {
+          dsBadge.textContent = isLive ? 'LIVE_REDIS — ACTIVE ROLL' : 'AWAITING FIRST LIVE FRIDAY ROLL (STATUTORY_REF)';
+          dsBadge.className = isLive ? 'badge badge-olive' : 'badge badge-amber';
+        }
+        if (sitrepStatus) {
+          sitrepStatus.textContent = isLive ? 'LIVE REDIS (' + gd.length + ' ROLLS)' : 'STANDBY BASELINE';
+        }
+
+        const activeRange = state.heroRange || 'YTD';
+        const slicedGd = sliceGraphDataByRange(gd, activeRange);
+        const latest = isLive ? (slicedGd[0] || gd[0]) : null;
+        // Aggregate sentence years across selected range when live
+        let drugLive = { avg: 0, min: 0, max: 0, n: 0 };
+        let sexLive = { avg: 0, min: 0, max: 0, n: 0 };
+        if (isLive && slicedGd.length) {
+          const aggYears = (field) => {
+            let nSum = 0, weightedSum = 0, minV = Infinity, maxV = 0;
+            slicedGd.forEach((p) => {
+              const s = p && p.sentence_years && p.sentence_years[field];
+              if (s && s.n > 0) {
+                nSum += s.n;
+                weightedSum += s.avg * s.n;
+                if (s.min < minV) minV = s.min;
+                if (s.max > maxV) maxV = s.max;
+              }
+            });
+            return nSum > 0
+              ? { avg: Number((weightedSum / nSum).toFixed(1)), min: Number(minV.toFixed(1)), max: Number(maxV.toFixed(1)), n: nSum }
+              : { avg: 0, min: 0, max: 0, n: 0 };
+          };
+          drugLive = aggYears('drug');
+          sexLive = aggYears('sex_offense_quarantined');
+        }
+
+        // Coordinate helper for 0..99 years SVG
+        const W = 720, x0 = 155, barW = 530;
+        const sx = (y) => x0 + (Math.min(99, Math.max(0, y)) / 99) * barW;
+        const ovMin = Math.max(sex.min, drug.min);
+        const ovMax = Math.min(sex.max, drug.max);
+        const hasOv = ovMax >= ovMin && ovMax > 0;
+
+        const ticks = [0, 20, 40, 60, 80, 99].map((t) =>
+          '<line x1="' + sx(t).toFixed(1) + '" y1="24" x2="' + sx(t).toFixed(1) + '" y2="146" stroke="#2A323D" stroke-dasharray="3,3"/>' +
+          '<text x="' + sx(t).toFixed(1) + '" y="162" text-anchor="middle" fill="#98938B" font-family="Space Mono, monospace" font-size="10">' + (t === 99 ? '99/Life' : t + 'y') + '</text>'
+        ).join('');
+
+        const overlapRect = hasOv
+          ? '<rect x="' + sx(ovMin).toFixed(1) + '" y="30" width="' + Math.max(2, sx(ovMax) - sx(ovMin)).toFixed(1) + '" height="110" fill="rgba(127,163,130,0.16)" stroke="#7FA382" stroke-dasharray="4,2"/>'
+          : '';
+
+        const sexMarker = sexLive.n > 0
+          ? '<circle cx="' + sx(sexLive.avg).toFixed(1) + '" cy="58" r="5" fill="#FFFFFF" stroke="#C1121F" stroke-width="2"/>'
+          : '';
+        const drugMarker = drugLive.n > 0
+          ? '<circle cx="' + sx(drugLive.avg).toFixed(1) + '" cy="112" r="5" fill="#FFFFFF" stroke="#E09F3E" stroke-width="2"/>'
+          : '';
+
+        svgBox.innerHTML =
+          '<svg class="hero-chart-svg" viewBox="0 0 ' + W + ' 176" role="img" aria-label="Sex Offense vs Drug Sentencing Comparison">' +
+            ticks + overlapRect +
+            '<text x="14" y="54" fill="#E6E2DC" font-family="Space Mono, monospace" font-size="10.5" font-weight="700">SEX OFFENSE</text>' +
+            '<text x="14" y="69" fill="#98938B" font-family="Space Mono, monospace" font-size="9">' + fmtYrs(sex.min) + '–' + fmtYrs(sex.max) + '</text>' +
+            '<rect x="' + sx(sex.min).toFixed(1) + '" y="46" width="' + Math.max(4, sx(sex.max) - sx(sex.min)).toFixed(1) + '" height="24" fill="#C1121F"/>' +
+            sexMarker +
+            '<text x="14" y="108" fill="#E6E2DC" font-family="Space Mono, monospace" font-size="10.5" font-weight="700">DRUG PG1/1-B</text>' +
+            '<text x="14" y="123" fill="#98938B" font-family="Space Mono, monospace" font-size="9">' + fmtYrs(drug.min) + '–' + fmtYrs(drug.max) + '</text>' +
+            '<rect x="' + sx(drug.min).toFixed(1) + '" y="100" width="' + Math.max(4, sx(drug.max) - sx(drug.min)).toFixed(1) + '" height="24" fill="#E09F3E"/>' +
+            drugMarker +
+          '</svg>';
+
+        summaryBox.innerHTML =
+          '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">' +
+            '<span><strong style="color:#E63946;">SEX PAROLE:</strong> ' + escapeHtml(sex.parole) + ' | <strong>FINE:</strong> ' + escapeHtml(sex.fine) + '</span>' +
+            '<span><strong style="color:#E09F3E;">DRUG PAROLE:</strong> ' + escapeHtml(drug.parole) + ' | <strong>FINE:</strong> ' + escapeHtml(drug.fine) + '</span>' +
+          '</div>' +
+          '<div style="margin-top:6px; color:#7FA382;">' +
+            (hasOv ? 'OVERLAP WINDOW: ' + fmtYrs(ovMin) + '–' + fmtYrs(ovMax) : 'NO STATUTORY OVERLAP') +
+            ' &bull; LIVE ROLL AVG — Drug: ' + (drugLive.n ? drugLive.avg + 'y (n=' + drugLive.n + ', ' + drugLive.min + '–' + drugLive.max + 'y)' : 'pending Redis') +
+            ' | Sex Quarantined: ' + (sexLive.n ? sexLive.avg + 'y (n=' + sexLive.n + ', ' + sexLive.min + '–' + sexLive.max + 'y)' : 'pending Redis') +
+          '</div>' +
+          (latest && latest.by_judge && Object.keys(latest.by_judge).length
+            ? '<div style="margin-top:6px; color:#D8CBB8;">BY JUDGE / COURT: ' + Object.entries(latest.by_judge).map(([k, v]) => escapeHtml(k) + ' [Drug:' + v.drug_dispositions + ' avg ' + v.drug_avg_yrs + 'y | Sex-Q:' + v.sex_offense_quarantined_dispositions + ' avg ' + v.sex_avg_yrs + 'y | Dism:' + v.dismissed + ' Def:' + v.deferred + ' TDCJ:' + v.tdcj_prison + ']').join(' • ') + '</div>'
+            : '<div style="margin-top:6px; color:#98938B;">JUDGE / COURT BREAKDOWN: Awaiting first live Friday roll (no fabricated judge names).</div>') + '<div>' +
+          '</div>';
+
+        // Outcomes SVG bar chart
+        if (outWrap) {
+          const outObj = { DISMISSED: 0, ACQUITTED: 0, DEFERRED_ADJUDICATION: 0, PROBATION: 0, TDCJ_PRISON: 0, PLEA_DOWN_MISDEMEANOR: 0 };
+          slicedGd.forEach((p) => {
+            const o = p && p.outcomes;
+            if (!o) return;
+            Object.keys(outObj).forEach((k) => { outObj[k] += Number(o[k] || 0); });
+          });
+          const entries = [
+            ['DISMISSED', outObj.DISMISSED || 0, '#7FA382'],
+            ['ACQUITTED', outObj.ACQUITTED || 0, '#7FA382'],
+            ['DEFERRED', outObj.DEFERRED_ADJUDICATION || 0, '#E09F3E'],
+            ['PROBATION', outObj.PROBATION || 0, '#E09F3E'],
+            ['PLEA-DOWN', outObj.PLEA_DOWN_MISDEMEANOR || 0, '#D8CBB8'],
+            ['TDCJ PRISON', outObj.TDCJ_PRISON || 0, '#C1121F']
+          ];
+          const maxV = Math.max(1, ...entries.map((x) => x[1]));
+          outWrap.innerHTML = isLive
+            ? '<svg role="img" aria-label="Published roll outcome counts" viewBox="0 0 320 132" style="width:100%; height:auto; display:block; background:#0B0E11; border:1px solid var(--border);">' +
+                entries.map((r, i) => {
+                  const y = 14 + i * 19;
+                  const w = (r[1] / maxV) * 170;
+                  return '<text x="8" y="' + (y + 9) + '" fill="#E6E2DC" font-family="Space Mono, monospace" font-size="8.5">' + r[0] + '</text>' +
+                    '<rect x="96" y="' + y + '" width="' + Math.max(0, w).toFixed(1) + '" height="11" fill="' + r[2] + '"/>' +
+                    '<text x="' + (102 + w).toFixed(1) + '" y="' + (y + 9) + '" fill="#D8CBB8" font-family="Space Mono, monospace" font-size="8.5">' + r[1] + '</text>';
+                }).join('') +
+              '</svg>'
+            : '<div class="font-mono" style="font-size:10.5px; color:var(--muted); padding:18px 0;">Standby — awaiting first <code>unrepresented:stats:timeseries</code> run in Redis.</div>';
+        }
+
+        // Trend SVG strip
+        if (trendWrap) {
+          if (isLive) {
+            const pts = slicedGd.slice().reverse();
+            const trendWidth = Math.max(320, 36 * pts.length + 36);
+            const maxT = Math.max(1, ...pts.flatMap((p) => [p.indictments_total || 0, p.dispositions_total || 0]));
+            const totalForf = pts.reduce((s, p) => s + (p.forfeiture_total_usd || 0), 0);
+            const totalQ = pts.reduce((s, p) => s + (p.quarantined_count || 0), 0);
+            const bars = pts.map((p, i) => {
+              const x = 18 + i * 36;
+              const hInd = ((p.indictments_total || 0) / maxT) * 68;
+              const hDis = ((p.dispositions_total || 0) / maxT) * 68;
+              return '<rect x="' + x + '" y="' + (82 - hInd).toFixed(1) + '" width="11" height="' + hInd.toFixed(1) + '" fill="#E09F3E"/>' +
+                '<rect x="' + (x + 13) + '" y="' + (82 - hDis).toFixed(1) + '" width="11" height="' + hDis.toFixed(1) + '" fill="#7FA382"/>' +
+                '<text x="' + (x + 12) + '" y="95" text-anchor="middle" fill="#98938B" font-family="Space Mono, monospace" font-size="7">' + String(p.edition_date || '').slice(5) + '</text>';
+            }).join('');
+            trendWrap.innerHTML =
+              '<svg role="img" aria-label="Published roll indictment and disposition counts" viewBox="0 0 ' + trendWidth + ' 106" style="width:100%; height:auto; display:block; background:#0B0E11; border:1px solid var(--border);">' + bars + '</svg>' +
+              '<div class="font-mono" style="font-size:9.5px; color:var(--muted); margin-top:6px;">Ch. 59 Seizures: <strong style="color:#E09F3E;">$' + totalForf.toLocaleString() + '</strong> &bull; Quarantined: <strong style="color:#E63946;">' + totalQ + '</strong></div>';
+          } else {
+            trendWrap.innerHTML = '<div class="font-mono" style="font-size:10.5px; color:var(--muted); padding:18px 0;">Standby — Indictments (amber) vs. Dispositions (olive) + Ch. 59 USD render once Redis timeseries populates.</div>';
+          }
+        }
+        renderTransparencyBreakdown();
+      }
+
       function renderSentenceComparison() {
         const wrap = document.getElementById('cmpBarsWrap');
         const statsBox = document.getElementById('cmpLiveStatsBox');
@@ -1544,7 +2260,13 @@
             weekly_rolls: Array.isArray(data.weekly_rolls) ? data.weekly_rolls : [],
             high_profile_cases: Array.isArray(data.high_profile_cases) ? data.high_profile_cases : [],
             official_watch: Array.isArray(data.official_watch) ? data.official_watch : [],
-            comms_feed: Array.isArray(data.comms_feed) ? data.comms_feed : []
+            comms_feed: Array.isArray(data.comms_feed) ? data.comms_feed : [],
+            graph_data: Array.isArray(data.graph_data) ? data.graph_data : [],
+            by_charge_category: data.by_charge_category || null,
+            assets_summary: data.assets_summary || null,
+            by_location: data.by_location || {},
+            transparency_directory: Array.isArray(data.transparency_directory) ? data.transparency_directory : [],
+            data_source: data.data_source || 'STANDBY_STATUTORY_BASELINE'
           };
           modeBadge.textContent = data.mode === 'LIVE_REDIS' ? 'LIVE REDIS SYNC' : 'OFFLINE / REDIS PENDING';
           topBadge.textContent = data.mode === 'LIVE_REDIS' ? 'WIRE: LIVE' : 'WIRE: STANDBY';
@@ -1556,6 +2278,7 @@
         renderFelonyRoll();
         renderOfficialWatch();
         renderHighProfileDossiers();
+        renderHeroCharts();
         renderSentenceComparison();
         mergeRemoteCommsFeed();
         renderChatStream();
@@ -1944,7 +2667,7 @@
         renderGeo(); renderHubDirectory(); renderTraffic(); renderProbate(); renderAuthUI();
         document.getElementById('paroleOutput').textContent = PAROLE_DATA['FI-1'];
         document.getElementById('psychGrid').innerHTML = PSYCH_SCRIPTS.map((p) => '<article class="card"><span class="badge badge-amber">' + p.tag + '</span><h3 class="font-display" style="font-size:20px; margin:6px 0 4px;">' + p.title + '</h3><div class="font-mono" style="font-size:11px; padding:8px; background:var(--surface-2); border-left:3px solid var(--amber);">' + p.script + '</div></article>').join('');
-        renderLocker(); renderBooks(); renderCart(); updateReadiness(); renderSentenceComparison(); renderChatStream(); fetchFelonyWire();
+        renderLocker(); renderBooks(); renderCart(); updateReadiness(); renderHeroCharts(); renderSentenceComparison(); renderChatStream(); fetchFelonyWire();
 
         document.addEventListener('click', (e) => {
           const sec = e.target.closest('[data-sec]'); if (sec) return switchSection(sec.dataset.sec);
@@ -2106,6 +2829,82 @@
         document.getElementById('chatExpandBtn').onclick = () => { const exp = document.getElementById('liveChatCard').classList.toggle('expanded'); document.getElementById('backdrop').classList.toggle('open', exp); };
 
         // Calculators, Locker & PIA Generator
+        document.getElementById('heroSexSelect').addEventListener('change', renderHeroCharts);
+        document.getElementById('heroDrugSelect').addEventListener('change', renderHeroCharts);
+        document.getElementById('heroRefreshWireBtn').onclick = fetchFelonyWire;
+        // Courtroom Survival Checklist (localStorage persisted)
+        const COURT_CHECKLIST_KEY = 'unrepresented_court_checklist_v1';
+        const COURT_CHECKLIST_ITEMS = [
+          { id: 'filings3', label: 'Printed filings & exhibits ×3 (Judge / State / Self)' },
+          { id: 'photoId', label: 'Valid government photo ID' },
+          { id: 'causeNum', label: 'Cause number & courtroom written down' },
+          { id: 'evidence', label: 'Witness list & numbered evidence index' },
+          { id: 'penPad', label: 'Black pen + lined notepad for notes' },
+          { id: 'timeBuf', label: '30-minute parking & security buffer planned' },
+          { id: 'phoneOff', label: 'Phone silenced / powered off before entry' },
+          { id: 'noContra', label: 'No contraband, knives, lighters, or weapons' }
+        ];
+        function readCourtChecklist() {
+          const value = safeGetLS(COURT_CHECKLIST_KEY, {});
+          return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+        }
+        function renderCourtChecklist() {
+          const grid = document.getElementById('courtChecklistGrid');
+          const badge = document.getElementById('courtChecklistBadge');
+          if (!grid) return;
+          const saved = readCourtChecklist();
+          let done = 0;
+          grid.innerHTML = COURT_CHECKLIST_ITEMS.map((it) => {
+            const chk = Boolean(saved[it.id]);
+            if (chk) done += 1;
+            return '<label class="court-chk-item">' +
+              '<input type="checkbox" data-cchk="' + it.id + '"' + (chk ? ' checked' : '') + ' />' +
+              '<span>' + escapeHtml(it.label) + '</span>' +
+            '</label>';
+          }).join('');
+          if (badge) {
+            badge.textContent = done + ' / ' + COURT_CHECKLIST_ITEMS.length + ' READY';
+            badge.className = done === COURT_CHECKLIST_ITEMS.length ? 'badge badge-olive' : 'badge badge-amber';
+          }
+        }
+        renderCourtChecklist();
+        const courtGridEl = document.getElementById('courtChecklistGrid');
+        if (courtGridEl) {
+          courtGridEl.addEventListener('change', (e) => {
+            const cb = e.target.closest('input[data-cchk]');
+            if (!cb) return;
+            const saved = readCourtChecklist();
+            saved[cb.dataset.cchk] = cb.checked;
+            safeSetLS(COURT_CHECKLIST_KEY, saved);
+            renderCourtChecklist();
+          });
+        }
+        const resetCourtBtn = document.getElementById('resetCourtChecklistBtn');
+        if (resetCourtBtn) {
+          resetCourtBtn.onclick = () => {
+            safeSetLS(COURT_CHECKLIST_KEY, {});
+            renderCourtChecklist();
+          };
+        }
+        const printPocketBtn = document.getElementById('printPocketRightsBtn');
+        if (printPocketBtn) {
+          printPocketBtn.onclick = () => {
+            document.body.classList.add('print-pocket-only');
+            window.print();
+            setTimeout(() => document.body.classList.remove('print-pocket-only'), 500);
+          };
+        }
+
+        const heroRangeTabs = document.getElementById('heroRangeTabs');
+        if (heroRangeTabs) {
+          heroRangeTabs.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-hrange]');
+            if (!btn) return;
+            state.heroRange = btn.dataset.hrange || 'YTD';
+            heroRangeTabs.querySelectorAll('[data-hrange]').forEach((b) => b.classList.toggle('active', b === btn));
+            renderHeroCharts();
+          });
+        }
         document.getElementById('cmpSexSelect').addEventListener('change', renderSentenceComparison);
         document.getElementById('cmpDrugSelect').addEventListener('change', renderSentenceComparison);
 
