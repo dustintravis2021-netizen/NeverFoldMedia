@@ -1,0 +1,14 @@
+{
+  "name": "neverfoldmedia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@sentry/browser": "11.29.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

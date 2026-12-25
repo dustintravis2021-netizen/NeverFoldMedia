@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Report a bug — Never Fold Media</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0a0d12; color: #e8ebef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px 48px; }
+    main { max-width: 640px; margin: 0 auto; }
+    a { color: #e2c784; }
+    h1 { font-size: 2rem; margin-bottom: 12px; }
+    p { line-height: 1.6; }
+    .notice { border: 1px solid #b29a62; border-radius: 8px; padding: 16px; background: #171c25; }
+    label { display: block; margin: 20px 0 8px; font-weight: 650; }
+    input, select, textarea, button { font: inherit; font-size: 16px; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #778396; border-radius: 6px; background: #141b26; color: #fff; }
+    textarea { resize: vertical; min-height: 180px; }
+    button { border: 0; border-radius: 6px; padding: 13px 20px; cursor: pointer; background: #e2c784; color: #151515; font-weight: 700; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 3px solid #81c9fa; outline-offset: 3px; }
+    .consent { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; line-height: 1.5; }
+    .consent input { width: 22px; height: 22px; flex-shrink: 0; }
+    .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    #reportStatus { min-height: 3em; overflow-wrap: anywhere; }
+  </style>
+  <script defer src="/assets/bug-report.js"></script>
+</head>
+<body>
+<main>
+  <a href="/">← Back to the site</a>
+  <h1>Report a bug</h1>
+  <p>Something not working? Tell us what happened and how to reproduce it. This form is for software problems—not legal advice, emergencies, or deadline reminders.</p>
+  <div class="notice" id="privacyNotice">
+    <strong>Keep your report free of sensitive information.</strong>
+    <p>Do not include names, case numbers, legal documents, passwords, contact details, or confidential facts. Describe the problem using made-up examples. Your text is stored privately in our Redis database for up to 30 days for review by the site team; it is not posted publicly. No email address or account is required.</p>
+    <p>Basic spam limits use a short-lived, keyed IP pseudonym. Our hosting and storage providers also process network metadata under their own policies. Submissions do not guarantee a response or a fix.</p>
+  </div>
+  <form id="bugReportForm" aria-describedby="privacyNotice">
+    <label for="bugArea">Where did the problem happen?</label>
+    <select id="bugArea" name="area" required>
+      <option value="">Choose an area</option>
+      <option value="navigation">Navigation / layout</option>
+      <option value="case-locker">Case Locker</option>
+      <option value="books-checkout">Books / checkout</option>
+      <option value="chat">Chat</option>
+      <option value="accounts">Accounts / tiers</option>
+      <option value="calculators">Calculators / calendar</option>
+      <option value="other">Other</option>
+    </select>
+    <label for="bugSummary">Short summary</label>
+    <input id="bugSummary" name="summary" type="text" minlength="5" maxlength="120" required placeholder="Example: County does not update after switching hubs" />
+    <label for="bugDetails">Steps to reproduce, expected result, and actual result</label>
+    <textarea id="bugDetails" name="details" minlength="20" maxlength="2000" required placeholder="1. I clicked…&#10;2. I expected…&#10;3. Instead…&#10;Optional: browser/device name, without identifying details."></textarea>
+    <div class="trap" aria-hidden="true"><label for="bugWebsite">Leave empty</label><input id="bugWebsite" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <label class="consent"><input id="bugConsent" name="consent" type="checkbox" required /><span>I removed sensitive information and agree to private storage of this report for up to 30 days.</span></label>
+    <button id="bugSubmit" type="submit">Send bug report</button>
+    <p id="reportStatus" role="status" aria-live="polite"></p>
+    <noscript><p>JavaScript is required to submit this form. Your report has not been sent.</p></noscript>
+  </form>
+</main>
+</body>
+</html>
