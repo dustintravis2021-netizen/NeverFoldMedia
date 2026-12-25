@@ -32,8 +32,8 @@ const PUBLIC_RECORD_STAMP =
   'PUBLIC RECORD SUMMARY: Source-attributed public information only. Allegations and pending indictments do not establish guilt; every individual is presumed innocent until proven guilty in a court of law.';
 
 function getRedisClient() {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL);
+  const token = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN);
   if (!url || !token) return null;
   return new Redis({ url, token });
 }
