@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="tactical">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report a Defect // UNREPRESENTED — Never Fold Media</title>
+  <link rel="canonical" href="https://neverfold.digital/report-bug" />
+  <meta property="og:url" content="https://neverfold.digital/report-bug" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0B0E11;
+      --surface: #11151B;
+      --surface-2: #181E26;
+      --border: #2A323D;
+      --border-hi: #424E5E;
+      --text: #E6E2DC;
+      --muted: #98938B;
+      --amber: #E09F3E;
+      --amber-hover: #EDB257;
+      --crimson: #C1121F;
+      --olive: #4E6E52;
+      --chamfer: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      --chamfer-sm: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      --font-display: 'Bebas Neue', Impact, sans-serif;
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body, textarea, select {
+      scrollbar-width: thin;
+      scrollbar-color: #3A4452 #0B0E11;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0E11; }
+    ::-webkit-scrollbar-thumb { background: #3A4452; border: 1px solid #0B0E11; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(224, 159, 62, 0.06), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 17, 0.94);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .wordmark-un {
+      background: var(--amber);
+      color: #0B0E11;
+      padding: 2px 7px;
+      clip-path: var(--chamfer-sm);
+    }
+
+    .wrap { max-width: 820px; margin: 28px auto; padding: 0 20px 48px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--amber);
+      padding: 24px;
+      clip-path: var(--chamfer);
+    }
+    .font-display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.05; font-weight: 400; }
+    .font-mono { font-family: var(--font-mono); }
+
+    label.field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      color-scheme: dark;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hi);
+      background: var(--bg);
+      color: var(--text);
+      clip-path: var(--chamfer-sm);
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--amber); outline: none; }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23E09F3E' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 16px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      clip-path: var(--chamfer-sm);
+    }
+    .btn:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #0B0E11; }
+    .btn-amber:hover { background: var(--amber-hover); color: #0B0E11; }
+
+    .notice {
+      padding: 11px 13px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--olive);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .status {
+      display: block;
+      overflow-wrap: anywhere;
+      margin-top: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      clip-path: var(--chamfer-sm);
+    }
+    .status.ok { display: block; background: rgba(78, 110, 82, 0.25); border: 1px solid var(--olive); color: #E6E2DC; }
+    .status.err { display: block; background: rgba(193, 18, 31, 0.18); border: 1px solid var(--crimson); color: #E6E2DC; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="wordmark">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#E09F3E" d="M12 2L4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2zm0 2.2l6 2.6v4.5c0 4-2.6 7.7-6 8.7-3.4-1-6-4.7-6-8.7V6.8l6-2.6z"/>
+          <path fill="#E6E2DC" d="M11 7h2v7.2l2.2-1.4 1 1.6L12 17l-4.2-2.6 1-1.6L11 14.2V7z"/>
+        </svg>
+        <span class="wordmark-un">UN</span><span>REPRESENTED</span>
+      </a>
+      <a href="/" class="btn">&larr; BACK TO TERMINAL</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="font-mono" style="font-size:10px; color:var(--amber); font-weight:700; letter-spacing:0.08em;">FIELD SUPPORT // NEVER FOLD MEDIA</div>
+      <h1 class="font-display" style="font-size:34px; margin:6px 0 10px;">REPORT A SITE OR DATA DEFECT</h1>
+
+      <div class="notice">
+        PRIVACY NOTICE: Reports are private to the site team and expire after <strong>30 days</strong>. Do not include names, case numbers, contact details, passwords, sealed discovery, or confidential facts. Use made-up examples. No email or account is required. Basic abuse limits use a short-lived keyed IP pseudonym; hosting and storage providers process network metadata. No response or fix is guaranteed.
+      </div>
+
+      <form id="bugForm" style="display:grid; gap:14px;">
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="bugCategory">DEFECT CATEGORY</label>
+            <select id="bugCategory" required>
+              <option value="books-checkout">Broken Link / Gumroad Checkout</option>
+              <option value="other">Intel Wire / Public Record Error</option>
+              <option value="calculators">Deadline / Sentencing Calculator</option>
+              <option value="navigation">UI / Mobile Layout</option>
+              <option value="chat">Comms Rail / Sign-In</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div>
+          <label class="field-label" for="bugSummary">SHORT SUMMARY</label>
+          <input type="text" id="bugSummary" minlength="5" maxlength="120" required placeholder="Concise description of what broke" />
+        </div>
+
+        <div>
+          <label class="field-label" for="bugDetails">STEPS TO REPRODUCE / DETAILS</label>
+          <textarea id="bugDetails" rows="5" minlength="20" maxlength="2000" required placeholder="Browser, device, what you clicked, and what happened instead..."></textarea>
+        </div>
+
+        <label style="display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5;"><input id="bugConsent" type="checkbox" required style="width:22px; height:22px; flex-shrink:0;" /> I removed sensitive information and agree to private storage for up to 30 days.</label>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;"><label for="bugWebsite">Leave empty</label><input id="bugWebsite" type="text" tabindex="-1" autocomplete="off" /></div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="submit" id="submitBugBtn" class="btn btn-amber">TRANSMIT REPORT</button>
+          <span class="font-mono" style="font-size:10px; color:var(--muted);">BASIC SPAM LIMITS APPLY</span>
+        </div>
+      </form>
+
+      <div id="bugStatus" class="status" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script defer src="/assets/bug-report.js"></script>
+</body>
+</html>
