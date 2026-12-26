@@ -1,3 +1,4 @@
+import { isLiveRecord } from '../_lib/live-data.js';
 import { verifyCronAuth, sendJson, getPolicyMode } from '../_lib/auth.js';
 import { isRedisConfigured, redisSetJson } from '../_lib/redis.js';
 import {
@@ -41,7 +42,7 @@ export function buildRollup(rawRecords = []) {
     [DISPOSITIONS.PENDING]: 0
   };
 
-  const sanitized = rawRecords.map((row) => {
+  const sanitized = rawRecords.filter(isLiveRecord).map((row) => {
     const chargeCategory = classifyCharge(row.charge || '');
     const disposition = classifyDisposition(row.disposition_text || row.disposition || '');
 
@@ -124,7 +125,8 @@ export default async function handler(req, res) {
       return sendJson(res, 502, { ok: false, error: `Upstream feed HTTP ${feedRes.status}` });
     }
     const data = await feedRes.json();
-    const rawRecords = Array.isArray(data) ? data : Array.isArray(data.records) ? data.records : [];
+    const rawRecords = Array.isArray(data) ? data : Array.isArray(data.records) ? data.records : Array.isArray(data.dockets) ? data.dockets : null;
+    if (!rawRecords) return sendJson(res, 502, { ok: false, error: 'Expected a JSON array, records array, or dockets array.' });
     const rollup = buildRollup(rawRecords);
 
     if (isRedisConfigured() && autoPublish) {
@@ -133,7 +135,7 @@ export default async function handler(req, res) {
 
     return sendJson(res, 200, {
       ok: true,
-      mode: autoPublish ? 'PUBLISHED' : 'STAGED_DRY_RUN',
+      mode: autoPublish && isRedisConfigured() ? 'PUBLISHED' : autoPublish ? 'STANDBY_NO_REDIS' : 'STAGED_DRY_RUN',
       policy_mode: rollup.policy_mode,
       total_records: rollup.total_records,
       disposition_totals: rollup.disposition_totals,

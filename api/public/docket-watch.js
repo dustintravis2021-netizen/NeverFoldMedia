@@ -1,50 +1,12 @@
+import { isLiveRecord } from '../_lib/live-data.js';
 import crypto from 'node:crypto';
 import { checkRateLimit, readJsonBody, sendJson, getPolicyMode } from '../_lib/auth.js';
-import { isRedisConfigured, redisCmd, redisReadJsonList, redisPushJson } from '../_lib/redis.js';
+import { isRedisConfigured, redisCmd, redisReadJsonList, redisPushJson, redisGetJson } from '../_lib/redis.js';
 
 const WATCHLIST_KEY = 'docket:watchlist';
 const MOVES_PREFIX = 'docket:moves:';
 const ALERTS_QUEUE_KEY = 'docket:alerts:queue';
 const SUBS_KEY = 'docket:subscriptions';
-
-const SAMPLE_TIMELINES = [
-  {
-    id: 'SAMPLE-MV-01',
-    case_key: 'tx-ector:26-1410-CR',
-    case_number: '26-1410-CR',
-    court: 'Ector County 358th District Court',
-    detected_at: '2026-12-23T14:15:00Z',
-    movement_types: ['CONTINUANCE', 'HEARING_DATE_CHANGE'],
-    summary: '[SAMPLE PREVIEW] Pre-trial reset entered; announcement hearing moved from 2027-01-08 to 2027-02-05.',
-    content_hash: 'sample-sha256-9a3f1c7e',
-    quarantined: false,
-    is_sample: true
-  },
-  {
-    id: 'SAMPLE-MV-02',
-    case_key: 'tx-ector:26-1288-CR',
-    case_number: '26-1288-CR',
-    court: 'Ector County 161st District Court',
-    detected_at: '2026-12-22T18:40:00Z',
-    movement_types: ['BOND_CHANGE', 'NEW_FILING'],
-    summary: '[SAMPLE PREVIEW] Surety bond condition amended after defense motion; order filed on docket.',
-    content_hash: 'sample-sha256-4d82b10c',
-    quarantined: false,
-    is_sample: true
-  },
-  {
-    id: 'SAMPLE-MV-03',
-    case_key: 'txwd:7-26-BK-70114',
-    case_number: '7:26-bk-70114',
-    court: 'W.D. Tex. Bankruptcy (Midland-Odessa)',
-    detected_at: '2026-12-21T11:05:00Z',
-    movement_types: ['NEW_FILING'],
-    summary: '[SAMPLE PREVIEW] Chapter 13 voluntary petition docketed; 11 U.S.C. § 362 automatic stay triggered.',
-    content_hash: 'sample-sha256-71e0c9b4',
-    quarantined: false,
-    is_sample: true
-  }
-];
 
 function makeCaseKey(court = 'tx-ector', caseNumber = '') {
   const cleanCourt = String(court).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '') || 'tx-ector';
@@ -60,17 +22,19 @@ export default async function handler(req, res) {
     if (!isRedisConfigured()) {
       return sendJson(res, 200, {
         ok: true,
-        mode: 'SAMPLE_PREVIEW',
+        mode: 'STANDBY_NO_REDIS',
+        adapters: { courtlistener: Boolean(process.env.COURTLISTENER_API_TOKEN), ector_public_feed: Boolean(process.env.ECTOR_DOCKET_FEED_URL) },
+        ingestion: null,
         policy_mode: getPolicyMode(),
         notice: 'Connect UPSTASH_REDIS_REST_URL/TOKEN and feed adapters for live diffs. Zero subscriber emails exposed.',
-        timelines: SAMPLE_TIMELINES
+        timelines: []
       });
     }
 
     try {
       if (requestedCase) {
         const key = makeCaseKey(requestedCourt, requestedCase);
-        const moves = await redisReadJsonList(`${MOVES_PREFIX}${key}`, 0, 29);
+        const moves = (await redisReadJsonList(`${MOVES_PREFIX}${key}`, 0, 29)).filter(isLiveRecord);
         return sendJson(res, 200, {
           ok: true,
           mode: moves.length ? 'LIVE' : 'EMPTY_WATCH_TIMELINE',
@@ -80,11 +44,13 @@ export default async function handler(req, res) {
         });
       }
 
-      const recentAlerts = await redisReadJsonList(ALERTS_QUEUE_KEY, 0, 24);
-      const timelines = recentAlerts.length > 0 ? recentAlerts : SAMPLE_TIMELINES;
+      const timelines = (await redisReadJsonList(ALERTS_QUEUE_KEY, 0, 24)).filter(isLiveRecord);
+      const ingestion = await redisGetJson('docket:ingestion:status');
       return sendJson(res, 200, {
         ok: true,
-        mode: recentAlerts.length > 0 ? 'LIVE' : 'SAMPLE_PREVIEW',
+        mode: timelines.length ? 'LIVE' : 'AWAITING_DOCKET_MOVEMENTS',
+        adapters: { courtlistener: Boolean(process.env.COURTLISTENER_API_TOKEN), ector_public_feed: Boolean(process.env.ECTOR_DOCKET_FEED_URL) },
+        ingestion,
         policy_mode: getPolicyMode(),
         timelines
       });
@@ -119,6 +85,10 @@ export default async function handler(req, res) {
 
     if (emailRaw && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)) {
       return sendJson(res, 400, { ok: false, error: 'Provide a valid email address or leave email blank.' });
+    }
+
+    if (!isRedisConfigured()) {
+      return sendJson(res, 503, { ok: false, error: 'Watch storage is not configured. No watch was saved.' });
     }
 
     const caseKey = makeCaseKey(adapter === 'courtlistener' ? 'txwd' : 'tx-ector', caseNumber);
@@ -167,9 +137,7 @@ export default async function handler(req, res) {
       court,
       adapter,
       stored_live: isRedisConfigured(),
-      message: isRedisConfigured()
-        ? `Watching ${caseNumber} (${court}). Diff alerts queue only when real docket movement posts.`
-        : `Validated ${caseNumber} (${court}). Connect Upstash Redis env vars to persist live watches.`
+      message: `Saved watch for ${caseNumber} (${court}). Collection requires a configured source and a successful scheduled run; alerts appear only after a baseline changes.`
     });
   }
 

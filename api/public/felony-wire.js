@@ -1,3 +1,4 @@
+import { isLiveRecord } from '../_lib/live-data.js';
 import { getPolicyMode, sendJson } from '../_lib/auth.js';
 import { isRedisConfigured, redisGetJson, redisReadJsonList } from '../_lib/redis.js';
 import { applySexOffenseQuarantine, classifyCharge, classifyDisposition } from '../_lib/classifier.js';
@@ -49,7 +50,7 @@ export default async function handler(req, res) {
     ]);
 
     const safeRecords = Array.isArray(roll?.records)
-      ? roll.records.map((r) =>
+      ? roll.records.filter(isLiveRecord).map((r) =>
           applySexOffenseQuarantine({
             ...r,
             charge_category: r.charge_category || classifyCharge(r.charge || ''),
@@ -60,7 +61,7 @@ export default async function handler(req, res) {
 
     return sendJson(res, 200, {
       ok: true,
-      mode: 'LIVE',
+      mode: roll?.generated_at || civil?.updated_at ? 'STORED_FEED_DATA' : 'STANDBY_AWAITING_FEED',
       policy_mode: policyMode,
       felony_roll: roll
         ? { ...roll, records: safeRecords }
@@ -69,8 +70,8 @@ export default async function handler(req, res) {
             disposition_totals: { CONVICTED: 0, DEFERRED: 0, DISMISSED: 0, ACQUITTED: 0, PENDING: 0 },
             records: []
           },
-      civil_distress: civil || DEFAULT_CIVIL_FALLBACK,
-      docket_watch_recent: recentMoves || []
+      civil_distress: civil ? { ...civil, rows: (civil.rows || []).filter(isLiveRecord) } : DEFAULT_CIVIL_FALLBACK,
+      docket_watch_recent: (recentMoves || []).filter(isLiveRecord)
     });
   } catch (err) {
     return sendJson(res, 500, { ok: false, error: err.message });

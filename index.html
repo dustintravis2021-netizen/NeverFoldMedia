@@ -611,22 +611,22 @@
       <div class="telemetry-strip" style="margin-bottom:16px;">
         <div class="t-cell">
           <div class="t-lbl">Drug Avg Sentence</div>
-          <div class="t-val display" style="color:var(--amber);">4.2 YRS</div>
+          <div id="drugAverage" class="t-val display" style="color:var(--amber);">—</div>
           <div class="muted mono" style="font-size:11px;">TX § 481.115 ref.</div>
         </div>
         <div class="t-cell">
           <div class="t-lbl">Sex Crime Avg [Quarantined]</div>
-          <div class="t-val display" style="color:var(--crimson);">22.5 YRS</div>
+          <div id="sexAverage" class="t-val display" style="color:var(--crimson);">—</div>
           <div class="mono" style="font-size:10px; color:var(--crimson);">ZERO ASSISTANCE</div>
         </div>
         <div class="t-cell">
           <div class="t-lbl">Dismissed (Separate)</div>
-          <div class="t-val display">28.4%</div>
+          <div id="dismissedRate" class="t-val display">—</div>
           <div class="muted mono" style="font-size:11px;">No-bill / Nolle</div>
         </div>
         <div class="t-cell">
           <div class="t-lbl">Acquitted / Not Guilty</div>
-          <div class="t-val display" style="color:var(--olive);">3.1%</div>
+          <div id="acquittedRate" class="t-val display" style="color:var(--olive);">—</div>
           <div class="muted mono" style="font-size:11px;">Distinct from dismissed</div>
         </div>
         <div class="t-cell">
@@ -761,6 +761,7 @@
         </div>
       </div>
 
+      <p id="feedStatus" class="mono muted" role="status">Loading stored docket feed…</p>
       <!-- Timeframe + Drugs vs Sex Crimes SVG Comparison -->
       <div class="panel" style="margin-bottom:16px;">
         <div class="between" style="margin-bottom:10px;">
@@ -770,7 +771,7 @@
           </div>
           <div class="row">
             <button type="button" class="btn btn-amber btn-sm" data-range="TO-DATE">To-Date</button>
-            <button type="button" class="btn btn-sm" data-range="RECENT">Recent</button>
+            <button type="button" class="btn btn-sm" data-range="RECENT">Last 30 Days</button>
             <button type="button" class="btn btn-sm" data-range="12WKS">12 Wks</button>
           </div>
         </div>
@@ -846,23 +847,6 @@
         <div id="recordsDocketPreview" class="stack" style="margin-top:10px;"></div>
       </div>
 
-      <!-- TX DPS 2024 Baseline Reference -->
-      <div class="panel" style="margin-top:16px;">
-        <div class="eyebrow">Benchmark Context</div>
-        <h3 class="display" style="font-size:24px; margin:0 0 8px;">TX DPS 2024 PUBLISHED BASELINE RATES</h3>
-        <div class="table-wrap">
-          <table style="min-width:480px;">
-            <thead>
-              <tr><th>Metric</th><th>Texas Statewide Ref.</th><th>Category Note</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Index Violent Crime</td><td class="mono">406.0 / 100k</td><td>TX DPS annual baseline benchmark</td></tr>
-              <tr><td>Index Property Crime</td><td class="mono">2,148.5 / 100k</td><td>Distinct from controlled-substance offenses</td></tr>
-              <tr><td>Drug / Narcotic Arrests</td><td class="mono">H&amp;S Code Ch. 481</td><td>PG 1 / 1-B enhancements tracked separately</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== 5. INTEL ==================== -->
@@ -888,6 +872,7 @@
             </div>
             <span class="badge" id="dwModeBadge">LOADING</span>
           </div>
+          <p id="docketIngestionStatus" class="mono muted" role="status">Checking docket ingestion…</p>
           <div id="docketTimelineList" class="stack"></div>
           <div class="mono muted" style="font-size:11px; margin-top:10px;">
             Adapters: Federal CourtListener/RECAP + Texas county public-feed hook. Zero blind mass-scraping.
@@ -911,7 +896,8 @@
               <select id="dwCourt">
                 <option value="Ector County District Court">Ector County District Court (TX Feed)</option>
                 <option value="Midland County Court">Midland County Court (TX Feed)</option>
-                <option value="W.D. Tex. Bankruptcy (Midland-Odessa)">W.D. Tex. Federal / Bankruptcy (CourtListener)</option>
+                <option value="W.D. Tex. District Court">W.D. Tex. District Court (CourtListener)</option>
+                <option value="W.D. Tex. Bankruptcy (Midland-Odessa)">W.D. Tex. Bankruptcy (CourtListener)</option>
               </select>
             </div>
             <div>
@@ -986,7 +972,7 @@
                 <th>Summary</th>
                 <th>Date</th>
                 <th>Statutory Leverage</th>
-                <th>Playbook</th>
+                <th>Source</th>
               </tr>
             </thead>
             <tbody id="civilTbody"></tbody>
@@ -1077,12 +1063,12 @@
         <button type="button" class="btn btn-sm" id="closeCommsBtn">Close</button>
       </div>
       <div class="muted" style="font-size:12px; margin-bottom:10px;">
-        Messages are scrubbed locally for emails, phone numbers, and SSNs. Do not share sealed juvenile records or private defense strategy.
+        Notes stay in this browser only; they are not sent to the agent or other visitors. Basic email, phone, and SSN redaction is not a privacy guarantee. Do not share sealed juvenile records or private defense strategy.
       </div>
       <div id="commsFeed" class="stack" style="flex:1; overflow-y:auto; margin-bottom:12px; padding-right:4px;"></div>
       <form id="commsForm" class="stack">
-        <textarea id="commsInput" style="min-height:80px;" placeholder="Post a verified courthouse tip or deadline check..."></textarea>
-        <button type="submit" class="btn btn-amber">Post to Comms Feed</button>
+        <textarea id="commsInput" style="min-height:80px;" placeholder="Write a local note…"></textarea>
+        <button type="submit" class="btn btn-amber">Save Local Note</button>
       </form>
     </div>
   </div>
@@ -1171,14 +1157,14 @@
         <button type="button" class="btn btn-sm" id="closeCsvGateBtn">Close</button>
       </div>
       <p class="muted" style="font-size:13px;">
-        Full weekly Ector/Midland drops require <strong>Data Pro ($25–$49 single drop or $49–$99/mo)</strong>. Preview sample rows are exportable below once you attest to non-FCRA B2B research use.
+        Export the currently loaded civil records after attesting to non-FCRA B2B research use. No synthetic records are included; an empty feed cannot be exported.
       </p>
       <label class="row" style="font-size:13px; margin:12px 0; cursor:pointer;">
         <input type="checkbox" id="fcraCheck" />
         <span>I attest under penalty of account termination that this data will <strong>NOT</strong> be used for tenant screening, employment screening, credit eligibility, or any FCRA consumer-reporting purpose.</span>
       </label>
       <div class="row">
-        <button type="button" class="btn btn-amber" id="confirmCsvExportBtn">Download Preview CSV</button>
+        <button type="button" class="btn btn-amber" id="confirmCsvExportBtn">Download Loaded Records CSV</button>
         <a href="https://neverfoldmedia.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-olive">Unlock Full Data Pro ($49/mo) ↗</a>
       </div>
       <div id="csvGateStatus" class="mono" style="font-size:12px; margin-top:8px;"></div>
@@ -1488,7 +1474,6 @@
           bodyHtml = `
             <div class="between" style="margin-bottom:8px;">
               <p class="muted" style="margin:0; font-size:13px;">Stored strictly in <strong>your browser's localStorage</strong> — zero server upload.</p>
-              <button type="button" class="btn btn-sm admin-only" id="demoCaseBtn">Load Demo Case</button>
             </div>
             <div class="form-grid" style="margin-bottom:10px;">
               <div><label class="field-label" for="clNum">Case #</label><input type="text" id="clNum" placeholder="26-1410-CR" /></div>
@@ -1669,14 +1654,6 @@
             navigator.clipboard?.writeText(data);
             toast('Case Locker JSON copied');
           });
-          const demoBtn = document.getElementById('demoCaseBtn');
-          if (demoBtn) {
-            demoBtn.addEventListener('click', () => {
-              localStorage.setItem('nfm_cases', JSON.stringify([{ num: '26-1661-CCL', court: 'Ector County', date: '2027-01-18' }]));
-              renderCl();
-              toast('Loaded admin demo case');
-            });
-          }
           renderCl();
         }
         if (tool.id === 'pia-letter') {
@@ -1733,14 +1710,18 @@
       goToSector('command');
 
       /* ===== RECORDS (PR #6 Fixes: Fixed Charge Regex + Acquitted vs Dismissed + Quarantine) ===== */
-      const RECORDS_DATA = [
-        { case_number: '26-1410-CR', court: '358th Dist.', charge: 'Possession of Controlled Substance PG 1 (4g–200g)', charge_category: 'DRUG_OFFENSE', disposition: 'CONVICTED', years: 4.5, quarantined: false, sku: 'TX-02' },
-        { case_number: '26-1399-CR', court: '161st Dist.', charge: 'Unlawful Possession of Firearm by Felon', charge_category: 'WEAPONS_FIREARM', disposition: 'PENDING', years: null, quarantined: false, sku: 'TX-01' },
-        { case_number: '26-1372-CR', court: '70th Dist.', charge: 'Possession of Stolen Property / Theft', charge_category: 'PROPERTY_THEFT', disposition: 'ACQUITTED', years: 0, quarantined: false, sku: 'TX-02' },
-        { case_number: '26-1350-CR', court: '244th Dist.', charge: 'Aggravated Sexual Assault (Ch. 22)', charge_category: 'SEX_OFFENSE', disposition: 'CONVICTED', years: 25, quarantined: true, sku: null },
-        { case_number: '26-1315-CR', court: '358th Dist.', charge: 'Aggravated Assault Family Violence', charge_category: 'VIOLENT_HOMICIDE', disposition: 'DISMISSED', years: 0, quarantined: false, sku: 'TX-01' },
-        { case_number: '26-1290-CR', court: '446th Dist.', charge: 'Tampering with Government Record / Fraud', charge_category: 'FRAUD_MISCONDUCT', disposition: 'DEFERRED', years: 3, quarantined: false, sku: 'TX-03' }
-      ];
+      let RECORDS_DATA = [];
+      let recordsStatus = 'Loading stored records…';
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+      }
+      function safeSourceUrl(value) {
+        try { const url = new URL(value); return /^https?:$/.test(url.protocol) ? escapeHtml(url.href) : ''; } catch { return ''; }
+      }
+      function averageYears(category, rows = RECORDS_DATA) {
+        const values = rows.filter((row) => row.charge_category === category && row.disposition === 'CONVICTED' && Number.isFinite(row.years) && row.years >= 0).map((row) => row.years);
+        return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+      }
 
       function renderRecords() {
         const q = document.getElementById('recSearch').value.trim().toLowerCase();
@@ -1758,26 +1739,26 @@
         RECORDS_DATA.forEach((r) => { totals[r.disposition] = (totals[r.disposition] || 0) + 1; });
 
         document.getElementById('dispositionStatCards').innerHTML = `
-          <div class="panel"><div class="t-lbl">Convicted</div><div class="t-val display">${totals.CONVICTED}</div></div>
-          <div class="panel"><div class="t-lbl">Deferred</div><div class="t-val display" style="color:var(--amber);">${totals.DEFERRED}</div></div>
-          <div class="panel"><div class="t-lbl">Dismissed (Separate)</div><div class="t-val display">${totals.DISMISSED}</div></div>
-          <div class="panel panel-olive"><div class="t-lbl">Acquitted / Not Guilty</div><div class="t-val display" style="color:var(--olive);">${totals.ACQUITTED}</div></div>
+          <div class="panel"><div class="t-lbl">Convicted</div><div class="t-val display">${RECORDS_DATA.length ? totals.CONVICTED : '—'}</div></div>
+          <div class="panel"><div class="t-lbl">Deferred</div><div class="t-val display" style="color:var(--amber);">${RECORDS_DATA.length ? totals.DEFERRED : '—'}</div></div>
+          <div class="panel"><div class="t-lbl">Dismissed (Separate)</div><div class="t-val display">${RECORDS_DATA.length ? totals.DISMISSED : '—'}</div></div>
+          <div class="panel panel-olive"><div class="t-lbl">Acquitted / Not Guilty</div><div class="t-val display" style="color:var(--olive);">${RECORDS_DATA.length ? totals.ACQUITTED : '—'}</div></div>
         `;
 
         document.getElementById('recordsTbody').innerHTML = filtered.map((r) => `
           <tr class="${r.quarantined ? 'quarantined-row' : ''}">
-            <td class="mono">${r.case_number}</td>
-            <td>${r.court}</td>
-            <td>${r.charge}</td>
-            <td><span class="badge ${r.quarantined ? 'badge-crimson' : r.charge_category === 'WEAPONS_FIREARM' ? 'badge-blue' : ''}">${r.charge_category}</span></td>
-            <td><span class="badge ${r.disposition === 'ACQUITTED' ? 'badge-olive' : r.disposition === 'DISMISSED' ? 'badge-amber' : ''}">${r.disposition}</span></td>
-            <td class="mono">${r.years !== null ? r.years : '—'}</td>
+            <td class="mono">${safeSourceUrl(r.source_url) ? `<a href="${safeSourceUrl(r.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.case_number)} ↗</a>` : escapeHtml(r.case_number)}</td>
+            <td>${escapeHtml(r.court)}</td>
+            <td>${escapeHtml(r.charge)}</td>
+            <td><span class="badge ${r.quarantined ? 'badge-crimson' : r.charge_category === 'WEAPONS_FIREARM' ? 'badge-blue' : ''}">${escapeHtml(r.charge_category)}</span></td>
+            <td><span class="badge ${r.disposition === 'ACQUITTED' ? 'badge-olive' : r.disposition === 'DISMISSED' ? 'badge-amber' : ''}">${escapeHtml(r.disposition)}</span></td>
+            <td class="mono">${Number.isFinite(r.years) ? r.years : '—'}</td>
             <td>${r.quarantined
               ? '<span class="badge badge-crimson">ZERO ASSISTANCE</span>'
-              : `<button type="button" class="btn btn-amber btn-sm" data-rec-sku="${r.sku}">Playbook →</button>`
+              : SKUS.some((sku) => sku.id === r.sku) ? `<button type="button" class="btn btn-amber btn-sm" data-rec-sku="${escapeHtml(r.sku)}">Playbook →</button>` : '—'
             }</td>
           </tr>
-        `).join('');
+        `).join('') || `<tr><td colspan="7" class="muted">${escapeHtml(RECORDS_DATA.length ? 'No matching records.' : recordsStatus)}</td></tr>`;
 
         document.querySelectorAll('[data-rec-sku]').forEach((b) => {
           b.addEventListener('click', () => {
@@ -1794,28 +1775,29 @@
 
       /* ===== SENTENCING SVG CHART ===== */
       let activeRange = 'TO-DATE';
-      const RANGE_DATA = {
-        'TO-DATE': { drug: 4.2, sex: 22.5 },
-        'RECENT': { drug: 3.8, sex: 19.0 },
-        '12WKS': { drug: 4.6, sex: 24.0 }
-      };
       function renderSentencingChart(range) {
         activeRange = range;
-        const d = RANGE_DATA[range] || RANGE_DATA['TO-DATE'];
+        const days = range === 'RECENT' ? 30 : range === '12WKS' ? 84 : null;
+        const now = Date.now();
+        const rows = days ? RECORDS_DATA.filter((row) => {
+          const date = Date.parse(row.filed_date);
+          return Number.isFinite(date) && date <= now && date >= now - days * 86400000;
+        }) : RECORDS_DATA;
+        const d = { drug: averageYears('DRUG_OFFENSE', rows), sex: averageYears('SEX_OFFENSE', rows) };
         const isDark = root.getAttribute('data-theme') === 'dark';
         const ink = isDark ? '#ECE8DF' : '#111316';
         const muted = isDark ? '#A9A59B' : '#4A4841';
-        const max = 30;
+        const max = Math.max(30, d.drug || 0, d.sex || 0);
         const drugW = Math.round((d.drug / max) * 480);
         const sexW = Math.round((d.sex / max) * 480);
         document.getElementById('sentencingChart').innerHTML = `
-          <text x="18" y="34" fill="${muted}" font-family="IBM Plex Mono, monospace" font-size="11">AVG SENTENCE (YEARS) — ${range}</text>
+          <text x="18" y="34" fill="${muted}" font-family="IBM Plex Mono, monospace" font-size="11">CONVICTED ROWS — FILED-DATE RANGE: ${range}</text>
           <text x="18" y="70" fill="${ink}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">DRUG (§ 481.115)</text>
           <rect x="200" y="54" width="${drugW}" height="24" fill="#E09F3E" />
-          <text x="${210 + drugW}" y="71" fill="${ink}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">${d.drug} yrs</text>
+          <text x="${210 + drugW}" y="71" fill="${ink}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">${d.drug === null ? 'No data' : d.drug.toFixed(1) + ' yrs'}</text>
           <text x="18" y="116" fill="${ink}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">SEX CRIME [QUAR.]</text>
           <rect x="200" y="100" width="${sexW}" height="24" fill="#C1121F" />
-          <text x="${210 + sexW}" y="117" fill="${ink}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">${d.sex} yrs</text>
+          <text x="${210 + sexW}" y="117" fill="${ink}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">${d.sex === null ? 'No data' : d.sex.toFixed(1) + ' yrs'}</text>
         `;
       }
       document.querySelectorAll('[data-range]').forEach((b) => {
@@ -1828,33 +1810,23 @@
       renderSentencingChart('TO-DATE');
 
       /* ===== CIVIL DISTRESS LISTS ===== */
-      const CIVIL_ROWS = [
-        { type: 'FORECLOSURE', county: 'Ector County', id: 'NT-2026-0412', summary: 'Sample Trustee Sale Notice — Odessa TX', date: '2027-01-05', note: 'Tex. Prop. Code § 51.002 (21-day notice / 1st Tue)', sku: 'TX-04' },
-        { type: 'BANKRUPTCY', county: 'W.D. Tex. (Midland-Odessa)', id: '7:26-bk-70114', summary: 'Sample Ch. 13 Voluntary Petition', date: '2026-12-21', note: '11 U.S.C. § 362 Automatic Stay', sku: 'TX-04' },
-        { type: 'EVICTION', county: 'Ector JP Pct. 2', id: 'JP2-26-0881', summary: 'Sample Forcible Detainer Filing', date: '2026-12-19', note: 'Tex. Prop. Code Ch. 24 / 5-day appeal', sku: 'TX-07' },
-        { type: 'CH59', county: 'Ector County', id: '26-CV-0912', summary: 'Sample Ch. 59 Seized Currency Notice', date: '2026-12-15', note: 'TRCP 99(b) Monday-after-20-days answer', sku: 'TX-04' }
-      ];
+      let CIVIL_ROWS = [];
+      let civilStatus = 'Loading stored civil records…';
       let currentCivilFilter = 'ALL';
       function renderCivil(filter = 'ALL') {
         currentCivilFilter = filter;
         const rows = filter === 'ALL' ? CIVIL_ROWS : CIVIL_ROWS.filter((r) => r.type === filter);
         document.getElementById('civilTbody').innerHTML = rows.map((r) => `
           <tr>
-            <td><span class="badge ${r.type === 'CH59' ? 'badge-crimson' : 'badge-amber'}">${r.type}</span></td>
-            <td>${r.county}</td>
-            <td class="mono">${r.id}</td>
-            <td>${r.summary}</td>
-            <td class="mono">${r.date}</td>
-            <td style="font-size:12px;">${r.note}</td>
-            <td><button type="button" class="btn btn-amber btn-sm" data-civ-sku="${r.sku}">Playbook →</button></td>
+            <td><span class="badge ${r.type === 'CH59' ? 'badge-crimson' : 'badge-amber'}">${escapeHtml(r.type)}</span></td>
+            <td>${escapeHtml(r.county)}</td>
+            <td class="mono">${escapeHtml(r.id)}</td>
+            <td>${escapeHtml(r.summary)}</td>
+            <td class="mono">${escapeHtml(r.date)}</td>
+            <td style="font-size:12px;">${escapeHtml(r.note)}</td>
+            <td>${safeSourceUrl(r.source_url) ? `<a href="${safeSourceUrl(r.source_url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : '—'}</td>
           </tr>
-        `).join('');
-        document.querySelectorAll('[data-civ-sku]').forEach((b) => {
-          b.addEventListener('click', () => {
-            addToPack(b.getAttribute('data-civ-sku'));
-            document.getElementById('packDrawer').classList.add('open');
-          });
-        });
+        `).join('') || `<tr><td colspan="7" class="muted">${escapeHtml(CIVIL_ROWS.length ? 'No matching civil records.' : civilStatus)}</td></tr>`;
       }
       document.querySelectorAll('[data-civil]').forEach((b) => {
         b.addEventListener('click', () => {
@@ -1865,6 +1837,39 @@
       });
       renderCivil('ALL');
 
+      async function loadStoredFeeds() {
+        const status = document.getElementById('feedStatus');
+        try {
+          const res = await fetch('/api/public/felony-wire');
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error('Feed unavailable');
+          RECORDS_DATA = (Array.isArray(data.felony_roll?.records) ? data.felony_roll.records : []).map((row) => ({
+            ...row, years: row.sentence_years ?? null, sku: row.playbook_sku
+          }));
+          CIVIL_ROWS = (Array.isArray(data.civil_distress?.rows) ? data.civil_distress.rows : []).map((row) => ({
+            type: row.record_type, county: row.county, id: row.case_or_notice_id,
+            summary: row.party_or_address_summary, date: row.filing_or_sale_date,
+            note: row.statutory_deadline_note, source_url: row.source_url
+          }));
+          recordsStatus = 'No published docket records available. A configured source and a successful publisher run are required.';
+          civilStatus = 'No civil records have been collected from a configured source.';
+          status.textContent = `${data.mode}: ${RECORDS_DATA.length} stored case records, ${CIVIL_ROWS.length} civil records. Last felony publication: ${data.felony_roll?.generated_at || 'never'}; civil update: ${data.civil_distress?.updated_at || 'never'}.`;
+        } catch {
+          RECORDS_DATA = []; CIVIL_ROWS = [];
+          recordsStatus = civilStatus = 'Data feed unavailable. No records are being displayed.';
+          status.textContent = recordsStatus;
+        }
+        renderRecords(); renderCivil(currentCivilFilter); renderSentencingChart(activeRange);
+        const drug = averageYears('DRUG_OFFENSE'); const sex = averageYears('SEX_OFFENSE');
+        document.getElementById('drugAverage').textContent = drug === null ? '—' : `${drug.toFixed(1)} YRS`;
+        document.getElementById('sexAverage').textContent = sex === null ? '—' : `${sex.toFixed(1)} YRS`;
+        ['dismissed', 'acquitted'].forEach((key) => {
+          document.getElementById(`${key}Rate`).textContent = RECORDS_DATA.length
+            ? `${(100 * RECORDS_DATA.filter((row) => row.disposition === key.toUpperCase()).length / RECORDS_DATA.length).toFixed(1)}%` : '—';
+        });
+      }
+      loadStoredFeeds();
+
       /* ===== DOCKET WATCH API INTEGRATION ===== */
       async function loadDocketWatch() {
         const listEl = document.getElementById('docketTimelineList');
@@ -1873,31 +1878,39 @@
         try {
           const res = await fetch('/api/public/docket-watch');
           const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error('Docket feed unavailable');
           const items = Array.isArray(data.timelines) ? data.timelines : [];
           badgeEl.textContent = data.mode || 'STANDBY';
+          const adapters = data.adapters || {};
+          const ingestion = data.ingestion;
+          document.getElementById('docketIngestionStatus').textContent = ingestion
+            ? `Last run: ${ingestion.ran_at}. ${ingestion.mode}: ${ingestion.fetched || 0} docket(s) fetched, ${ingestion.failed || 0} failed, ${ingestion.diffs_recorded || 0} changes. ${(ingestion.errors || []).join(', ')}`
+            : `No recorded ingestion status. County feed: ${adapters.ector_public_feed ? 'configured' : 'not configured'}; CourtListener: ${adapters.courtlistener ? 'configured' : 'not configured'}.`;
           const html = items.map((m) => `
             <div class="panel ${m.quarantined ? 'panel-crimson' : 'panel-olive'}" style="background:var(--bg); padding:10px 12px;">
               <div class="between">
-                <span class="mono" style="font-size:12px; font-weight:700;">${m.case_number} · ${m.court}</span>
-                <span class="mono muted" style="font-size:10px;">${(m.detected_at || '').slice(0, 10)}</span>
+                <span class="mono" style="font-size:12px; font-weight:700;">${escapeHtml(m.case_number)} · ${escapeHtml(m.court)}</span>
+                <span class="mono muted" style="font-size:10px;">${escapeHtml((m.detected_at || '').slice(0, 10))}</span>
               </div>
               <div class="row" style="margin:6px 0;">
-                ${(m.movement_types || []).map((t) => `<span class="badge">${t}</span>`).join('')}
+                ${(m.movement_types || []).map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join('')}
                 ${m.quarantined ? '<span class="badge badge-crimson">ZERO ASSISTANCE</span>' : ''}
               </div>
-              <div style="font-size:13px;">${m.summary}</div>
+              <div style="font-size:13px;">${escapeHtml(m.summary)}</div>
+              ${safeSourceUrl(m.source_url) ? `<a href="${safeSourceUrl(m.source_url)}" target="_blank" rel="noopener noreferrer">Docket source ↗</a>` : ''}
             </div>
           `).join('');
           listEl.innerHTML = html || '<div class="muted mono" style="font-size:12px;">No docket movements recorded yet.</div>';
           previewEl.innerHTML = items.slice(0, 2).map((m) => `
             <div class="between" style="border-bottom:1px solid var(--border); padding-bottom:6px;">
-              <div><strong class="mono">${m.case_number}</strong> — ${m.summary}</div>
-              <span class="badge">${(m.movement_types || ['UPDATE'])[0]}</span>
+              <div><strong class="mono">${escapeHtml(m.case_number)}</strong> — ${escapeHtml(m.summary)}</div>
+              <span class="badge">${escapeHtml((m.movement_types || ['UPDATE'])[0])}</span>
             </div>
-          `).join('');
+          `).join('') || '<div class="muted">No docket movements recorded yet.</div>';
         } catch {
-          badgeEl.textContent = 'OFFLINE PREVIEW';
-          listEl.innerHTML = '<div class="muted mono" style="font-size:12px;">Docket Watch API unreachable in local preview.</div>';
+          badgeEl.textContent = 'UNAVAILABLE';
+          document.getElementById('docketIngestionStatus').textContent = 'Ingestion status unavailable.';
+          listEl.textContent = previewEl.textContent = 'Docket feed unavailable. No movements can be verified.';
         }
       }
       loadDocketWatch();
@@ -1943,10 +1956,10 @@
           .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[REDACTED-EMAIL]')
           .replace(/\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g, '[REDACTED-PHONE]');
       }
-      const commsMsgs = JSON.parse(localStorage.getItem('nfm_comms') || '["[SYSTEM] Welcome to UNREPRESENTED Comms. PII is scrubbed client-side."]');
+      const commsMsgs = JSON.parse(localStorage.getItem('nfm_comms') || '[]').filter((message) => message !== '[SYSTEM] Welcome to UNREPRESENTED Comms. PII is scrubbed client-side.');
       function renderComms() {
         document.getElementById('commsFeed').innerHTML = commsMsgs.map((m) => `
-          <div class="panel" style="background:var(--bg); padding:8px 10px; font-size:13px;">${m}</div>
+          <div class="panel" style="background:var(--bg); padding:8px 10px; font-size:13px;">${escapeHtml(m)}</div>
         `).join('');
       }
       renderComms();
@@ -2018,8 +2031,10 @@
           return;
         }
         const rows = currentCivilFilter === 'ALL' ? CIVIL_ROWS : CIVIL_ROWS.filter((r) => r.type === currentCivilFilter);
+        if (!rows.length) { status.textContent = 'No collected records to export.'; return; }
+        const cell = (value) => '"' + String(value ?? '').replace(/^[=+@-]/, (prefix) => "'" + prefix).replace(/"/g, '""') + '"';
         const header = 'type,county,case_or_notice_id,summary,date,statutory_note\n';
-        const csv = header + rows.map((r) => [r.type, r.county, r.id, `"${r.summary}"`, r.date, `"${r.note}"`].join(',')).join('\n');
+        const csv = header + rows.map((r) => [r.type, r.county, r.id, r.summary, r.date, r.note].map(cell).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2028,7 +2043,7 @@
         a.click();
         URL.revokeObjectURL(url);
         status.style.color = 'var(--olive)';
-        status.textContent = 'Preview CSV downloaded under non-FCRA B2B terms.';
+        status.textContent = 'Loaded records CSV downloaded under non-FCRA B2B terms.';
       });
 
       /* ===== SPONSOR MODAL ===== */
