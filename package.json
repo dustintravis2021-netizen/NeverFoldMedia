@@ -9,5 +9,8 @@
   },
   "scripts": {
     "check": "node --check api/_lib/redis.js && node --check api/_lib/auth.js && node --check api/_lib/classifier.js && node --check api/agents/oaoa-weekly-publisher.js && node --check api/agents/docket-diff-watcher.js && node --check api/agents/civil-distress-watcher.js && node --check api/public/docket-watch.js && node --check api/public/felony-wire.js && node --check api/public/takedown-request.js && node --check api/public/bug-report.js"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
   }
 }
