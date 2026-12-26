@@ -1,3 +1,4 @@
+import { isLiveRecord } from '../_lib/live-data.js';
 import crypto from 'node:crypto';
 import { verifyCronAuth, sendJson, getPolicyMode } from '../_lib/auth.js';
 import {
@@ -23,7 +24,7 @@ function sleep(ms) {
 
 function makeCaseKey(court = 'tx-ector', caseNumber = '') {
   const cleanCourt = String(court).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
-  const cleanNum = String(caseNumber).toUpperCase().replace(/[^A-Z0-9-]+/g, '').trim();
+  const cleanNum = String(caseNumber).toUpperCase().replace(/[^A-Z0-9:-]+/g, '').trim();
   return `${cleanCourt}:${cleanNum}`;
 }
 
@@ -45,7 +46,8 @@ function normalizeSnapshot(raw = {}) {
   const normalized = {
     case_number: String(raw.case_number || '').toUpperCase().trim(),
     court: String(raw.court || 'Ector County').trim(),
-    source_adapter: String(raw.source_adapter || 'manual').trim(),
+    source_adapter: String(raw.source_adapter || '').trim(),
+    source_url: String(raw.source_url || '').trim(),
     status: String(raw.status || 'PENDING').trim(),
     disposition,
     charge_category: chargeCategory,
@@ -179,104 +181,97 @@ async function summarizeDiffWithOptionalAI(caseKey, moveTypes, prev, next) {
 /**
  * Adapter A: Federal CourtListener / RECAP API (polite timeout + auth token).
  */
+function sameCase(a, b) {
+  return String(a || '').toUpperCase().replace(/[^A-Z0-9]/g, '') ===
+    String(b || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
 async function fetchFederalCourtListenerDocket(target) {
   const token = process.env.COURTLISTENER_API_TOKEN;
-  if (!token) return null;
-
+  if (!token) throw new Error('COURTLISTENER_NOT_CONFIGURED');
+  const court = /bankruptcy|\bbk\b/i.test(`${target.court} ${target.case_number}`) ? 'txwb' : 'txwd';
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const headers = { Authorization: `Token ${token}`, 'User-Agent': 'NeverFoldMedia-DocketDiffWatcher/2.6' };
+  async function getJson(url) {
+    const response = await fetch(url, { headers, signal: controller.signal });
+    if (!response.ok) throw new Error(`COURTLISTENER_HTTP_${response.status}`);
+    return response.json();
+  }
   try {
-    const q = encodeURIComponent(target.case_number);
-    const url = `https://www.courtlistener.com/api/rest/v4/search/?q=${q}&type=r&court=txwd`;
-    const res = await fetch(url, {
-      headers: {
-        Authorization: `Token ${token}`,
-        'User-Agent': 'NeverFoldMedia-DocketDiffWatcher/2.6'
-      },
-      signal: controller.signal
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const match = Array.isArray(data.results) ? data.results[0] : null;
-    if (!match) return null;
+    const query = encodeURIComponent(`docketNumber:"${target.case_number}"`);
+    const data = await getJson(`https://www.courtlistener.com/api/rest/v4/search/?q=${query}&type=r&court=${court}`);
+    const matches = (data.results || []).filter((row) => sameCase(row.docketNumber, target.case_number));
+    if (matches.length !== 1) return null; // Never use the first unrelated/ambiguous search result.
+    const match = matches[0];
+    if (!/^\d+$/.test(String(match.docket_id || ''))) throw new Error('COURTLISTENER_DOCKET_ID_MISSING');
 
+    // Search metadata alone does not include new filings. Read the actual docket entries.
+    // This API requires CourtListener docket-entry access in addition to a token.
+    let next = `https://www.courtlistener.com/api/rest/v4/docket-entries/?docket=${match.docket_id}&order_by=recap_sequence_number,entry_number`;
+    const events = [];
+    for (let page = 0; next; page += 1) {
+      if (page >= 25) throw new Error('COURTLISTENER_PAGINATION_LIMIT');
+      const url = new URL(next, 'https://www.courtlistener.com');
+      if (url.origin !== 'https://www.courtlistener.com' || url.pathname !== '/api/rest/v4/docket-entries/') {
+        throw new Error('COURTLISTENER_INVALID_PAGE');
+      }
+      const entries = await getJson(url.href);
+      if (!Array.isArray(entries.results)) throw new Error('COURTLISTENER_INVALID_ENTRIES');
+      events.push(...entries.results.map((entry) => ({
+        date: entry.date_filed || '',
+        code: String(entry.entry_number ?? entry.id ?? ''),
+        description: String(entry.description || '')
+      })));
+      next = entries.next;
+    }
     return {
-      case_number: match.docketNumber || target.case_number,
-      court: match.court || target.court || 'W.D. Tex. (Midland-Odessa)',
+      case_number: match.docketNumber,
+      court: target.court,
       source_adapter: 'courtlistener',
+      source_url: `https://www.courtlistener.com/docket/${match.docket_id}/`,
       status: match.dateTerminated ? 'TERMINATED' : 'ACTIVE',
-      charge: match.caseName || '',
-      next_hearing_date: '',
-      bond_amount: '',
-      events: match.dateFiled
-        ? [{ date: String(match.dateFiled).slice(0, 10), code: 'FILED', description: String(match.caseName || 'Federal Docket Entry').slice(0, 180) }]
-        : []
+      charge: '', // A case name is not a criminal charge.
+      events
     };
-  } catch {
-    return null;
   } finally {
     clearTimeout(timer);
   }
 }
 
-/**
- * Adapter B: Texas County public-feed hook (ECTOR_DOCKET_FEED_URL).
- * Supports clean JSON array/object feeds or basic fallback metadata parsing without mass scraping.
- */
+/** County adapter accepts structured docket JSON only, not unverified portal HTML. */
 async function fetchTexasCountyFeedDocket(target) {
   const feedUrl = process.env.ECTOR_DOCKET_FEED_URL;
-  if (!feedUrl) return null;
-
+  if (!feedUrl) throw new Error('COUNTY_FEED_NOT_CONFIGURED');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const sep = feedUrl.includes('?') ? '&' : '?';
-    const url = `${feedUrl}${sep}case=${encodeURIComponent(target.case_number)}`;
+    const url = new URL(feedUrl);
+    url.searchParams.set('case', target.case_number);
     const res = await fetch(url, {
       headers: { 'User-Agent': 'NeverFoldMedia-DocketDiffWatcher/2.6' },
       signal: controller.signal
     });
-    if (!res.ok) return null;
-    const contentType = res.headers.get('content-type') || '';
-
-    if (contentType.includes('application/json')) {
-      const json = await res.json();
-      const list = Array.isArray(json) ? json : Array.isArray(json.dockets) ? json.dockets : [json];
-      const match = list.find(
-        (item) => String(item.case_number || '').toUpperCase().trim() === String(target.case_number).toUpperCase().trim()
-      ) || list[0];
-      if (!match || !match.case_number) return null;
-
-      return {
-        case_number: match.case_number,
-        court: match.court || target.court || 'Ector County',
-        source_adapter: 'ector_public_feed',
-        status: match.status || 'PENDING',
-        charge: match.charge || '',
-        next_hearing_date: match.next_hearing_date || '',
-        bond_amount: match.bond_amount || '',
-        events: Array.isArray(match.events) ? match.events : []
-      };
+    if (!res.ok) throw new Error(`COUNTY_FEED_HTTP_${res.status}`);
+    if (!(res.headers.get('content-type') || '').includes('application/json')) {
+      throw new Error('COUNTY_FEED_EXPECTED_JSON');
     }
-
-    // Minimal deterministic HTML-text fallback when a public feed serves HTML
-    const html = await res.text();
-    const statusMatch = html.match(/Status[:\s]*<[^>]*>([^<]{2,60})/i) || html.match(/Status:\s*([A-Z _-]{3,40})/i);
-    const hearingMatch = html.match(/(?:Next Hearing|Hearing Date)[:\s]*(\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})/i);
-    if (!statusMatch && !hearingMatch) return null;
-
+    const json = await res.json();
+    const list = Array.isArray(json) ? json : Array.isArray(json.dockets) ? json.dockets : Array.isArray(json.records) ? json.records : [json];
+    const matches = list.filter((item) => isLiveRecord(item) && sameCase(item.case_number, target.case_number));
+    if (matches.length !== 1) return null;
+    const match = matches[0];
     return {
-      case_number: target.case_number,
-      court: target.court || 'Ector County',
-      source_adapter: 'ector_public_html',
-      status: statusMatch ? statusMatch[1].trim() : 'PENDING',
-      charge: '',
-      next_hearing_date: hearingMatch ? hearingMatch[1].trim() : '',
-      bond_amount: '',
-      events: []
+      case_number: match.case_number,
+      court: match.court || target.court || 'Ector County',
+      source_adapter: 'ector_public_feed',
+      source_url: match.source_url || '',
+      status: match.status || match.disposition || 'PENDING',
+      charge: match.charge || '',
+      next_hearing_date: match.next_hearing_date || '',
+      bond_amount: match.bond_amount ?? '',
+      events: Array.isArray(match.events) ? match.events : []
     };
-  } catch {
-    return null;
   } finally {
     clearTimeout(timer);
   }
@@ -324,6 +319,10 @@ export default async function handler(req, res) {
   const batch = watchlist.slice(0, 25);
   let checked = 0;
   let diffsRecorded = 0;
+  let fetched = 0;
+  let noMatch = 0;
+  let failed = 0;
+  const errors = new Set();
   const nowIso = new Date().toISOString();
 
   for (const target of batch) {
@@ -331,16 +330,24 @@ export default async function handler(req, res) {
     const caseKey = target.case_key || makeCaseKey(target.court, target.case_number);
     let raw = null;
 
-    if (String(target.adapter || '').toLowerCase() === 'courtlistener' || String(target.court || '').toLowerCase().includes('w.d. tex')) {
-      raw = await fetchFederalCourtListenerDocket(target);
-    } else {
-      raw = await fetchTexasCountyFeedDocket(target);
+    try {
+      if (String(target.adapter || '').toLowerCase() === 'courtlistener' || /w\.d\. tex/i.test(target.court || '')) {
+        raw = await fetchFederalCourtListenerDocket(target);
+      } else {
+        raw = await fetchTexasCountyFeedDocket(target);
+      }
+    } catch (error) {
+      failed += 1;
+      // Fixed adapter codes only; never expose feed URLs or authorization values.
+      errors.add(/^(COURTLISTENER|COUNTY_FEED)_[A-Z0-9_]+$/.test(error.message) ? error.message : 'UPSTREAM_REQUEST_FAILED');
+      continue;
     }
-
     if (!raw) {
+      noMatch += 1;
       await sleep(200);
       continue;
     }
+    fetched += 1;
 
     const nextSnap = normalizeSnapshot(raw);
     const prevSnap = await redisGetJson(`${SNAP_PREFIX}${caseKey}`);
@@ -355,6 +362,7 @@ export default async function handler(req, res) {
         case_number: nextSnap.case_number,
         court: nextSnap.court,
         source_adapter: nextSnap.source_adapter,
+        source_url: nextSnap.source_url,
         detected_at: nowIso,
         movement_types: moveTypes,
         content_hash: nextSnap.content_hash,
@@ -365,7 +373,6 @@ export default async function handler(req, res) {
         policy_badge: nextSnap.quarantined ? 'ZERO ASSISTANCE' : null
       };
 
-      await redisSetJson(`${SNAP_PREFIX}${caseKey}`, { ...nextSnap, last_checked_at: nowIso });
       await redisPushJson(`${MOVES_PREFIX}${caseKey}`, moveEntry, 100);
 
       // Push non-baseline real diffs into Newsroom / Press Wire subscriber alert queue
@@ -375,12 +382,13 @@ export default async function handler(req, res) {
       }
     }
 
+    await redisSetJson(`${SNAP_PREFIX}${caseKey}`, { ...nextSnap, last_checked_at: nowIso });
     await sleep(ADAPTER_DELAY_MS);
   }
 
-  return sendJson(res, 200, {
+  const result = {
     ok: true,
-    mode: hasCourtListener || hasCountyFeed ? 'ACTIVE' : 'STANDBY_AWAITING_FEED',
+    mode: !hasCourtListener && !hasCountyFeed ? 'STANDBY_AWAITING_FEED' : !batch.length ? 'NO_WATCHES' : failed ? 'DEGRADED' : fetched ? 'ACTIVE' : 'NO_MATCHING_DOCKETS',
     policy_mode: policyMode,
     auto_publish: String(process.env.AUTO_PUBLISH || 'false').toLowerCase() === 'true',
     adapters: {
@@ -390,7 +398,14 @@ export default async function handler(req, res) {
     },
     watchlist_total: watchlist.length,
     checked,
+    fetched,
+    no_match: noMatch,
+    failed,
+    errors: [...errors],
     diffs_recorded: diffsRecorded,
     ran_at: nowIso
-  });
+  };
+  await redisSetJson('docket:ingestion:status', result);
+  console.info('Docket ingestion', JSON.stringify(result));
+  return sendJson(res, 200, result);
 }
